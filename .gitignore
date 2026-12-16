@@ -1,0 +1,22 @@
+.build/
+build/
+.swiftpm/
+.DS_Store
+__pycache__/
+*.pyc
+# Bench and check outputs are generated on each Mac.
+bench/results/*
+!bench/results/.gitkeep
+docs/screens/
+docs/*.png
+TRIAL-RESULTS.md
+KADE-FIRST-RUN.md
+# Secrets and the local leak-check denylist never go in.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.bak*
+*.orig
+denylist.txt

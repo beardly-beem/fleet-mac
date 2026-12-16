@@ -1,0 +1,555 @@
+{
+  "api_version": 1,
+  "approval": {
+    "mode": "verify",
+    "signed_choices": [
+      "Approve plan",
+      "Push and open draft PR",
+      "Force-push onto my PR",
+      "Apply patch"
+    ]
+  },
+  "attack": {
+    "headline": "Two sends and one plan to approve lead.",
+    "items": [
+      {
+        "card": "fx-slack-thread",
+        "effort": "quick",
+        "title": "Reply to Dana",
+        "when": "Today",
+        "why": "She asked twice."
+      },
+      {
+        "card": "fx-choice-task",
+        "effort": "focus",
+        "title": "Approve the plan",
+        "when": "10am",
+        "why": "Blocks the rollout."
+      },
+      {
+        "card": "fx-big-brief",
+        "effort": "focus",
+        "title": "Read the brief",
+        "when": "Today",
+        "why": "Numbers changed."
+      },
+      {
+        "card": "fx-sent",
+        "effort": "quick",
+        "title": "Send the note",
+        "when": "Today",
+        "why": "Done already."
+      }
+    ],
+    "later": [],
+    "updated": "2026-12-07T15:00:00Z",
+    "waiting": [
+      {
+        "card": "fx-email-reply",
+        "context": "Robin said **Friday**.",
+        "expect": "2026-12-01T17:00:00Z",
+        "person": "Robin",
+        "since": "2026-11-20T17:00:00Z",
+        "url": "https://example.com/thread",
+        "what": "Signed order form"
+      },
+      {
+        "card": null,
+        "context": "",
+        "person": "IT",
+        "since": "2026-12-02T20:30:00Z",
+        "what": "A separate API key"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "background": "Background for Watcher source failing.",
+      "choice": null,
+      "choices": [
+        "Retry",
+        "Ignore"
+      ],
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "found": "What I found for Watcher source failing.",
+      "id": "fx-watcher",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "send failed: sample"
+        }
+      ],
+      "recommendation": "Recommendation for Watcher source failing.",
+      "snooze_until": null,
+      "source": "watcher",
+      "source_url": "https://example.com/watcher-source-failing",
+      "status": "failed",
+      "title": "Watcher source failing",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Command to rotate the key.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "op item get \"Sample Key\" --fields password",
+        "draft_sha256": "41cb0e5a6a6abc8c4a3a6bbd4688e64c27eaf6d04f92ed9bcde41bff3a8ad9e3",
+        "kind": "text"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "focus",
+      "found": "What I found for Command to rotate the key.",
+      "id": "fx-text-copy",
+      "invalid": [],
+      "log": [],
+      "recommendation": "Recommendation for Command to rotate the key.",
+      "snooze_until": null,
+      "source": "linear",
+      "source_url": "https://example.com/command-to-rotate-the-key",
+      "status": "open",
+      "title": "Command to rotate the key",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Snoozed follow up.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Snoozed follow up.",
+      "id": "fx-snoozed",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "snoozed until 2099-01-01T15:00:00Z"
+        }
+      ],
+      "recommendation": "Recommendation for Snoozed follow up.",
+      "snooze_until": "2099-01-01T15:00:00Z",
+      "source": "promise",
+      "source_url": "https://example.com/snoozed-follow-up",
+      "status": "snoozed",
+      "title": "Snoozed follow up",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Reply to Dana in the rollout thread.",
+      "choice": null,
+      "choices": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "Thanks Dana. The export is ready, link in the doc.",
+        "channel_id": "C0000000001",
+        "channel_label": "#rollout",
+        "draft_sha256": "0f69a176518ee5846957aa96424721d41fd979ca705de5d7d3084c4a62826e19",
+        "kind": "slack",
+        "thread_ts": "1765000000.000100"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Reply to Dana in the rollout thread.",
+      "id": "fx-slack-thread",
+      "invalid": [],
+      "log": [],
+      "project": {
+        "name": "Sample rollout",
+        "url": "https://linear.app/example/project/sample-rollout-0a1b2c3d4e5f"
+      },
+      "recommendation": "Recommendation for Reply to Dana in the rollout thread.",
+      "snooze_until": null,
+      "source": "slack",
+      "source_url": "https://example.com/reply-to-dana-in-the-rollout-t",
+      "status": "open",
+      "title": "Reply to Dana in the rollout thread",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Already sent Slack note.",
+      "choice": null,
+      "closed_at": "2026-12-01T09:05:00Z",
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "Done, thanks.",
+        "channel_id": "C0000000001",
+        "channel_label": "#rollout",
+        "draft_sha256": "847fd6ad2deeb4285ed080395c02f95ed3c781b2ecf54f094b1d250f85b4ae5f",
+        "kind": "slack"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Already sent Slack note.",
+      "id": "fx-sent",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "send started (slack)"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "slack sent"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "sent https://example.com/sent"
+        }
+      ],
+      "recommendation": "Recommendation for Already sent Slack note.",
+      "snooze_until": null,
+      "source": "slack",
+      "source_url": "https://example.com/already-sent-slack-note",
+      "status": "sent",
+      "title": "Already sent Slack note",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "id": "fx-legacy",
+      "legacy_markdown": "# Legacy markdown card\n\nAn old card written as Markdown.\n\n- one\n- two\n",
+      "log": [],
+      "snooze_until": null,
+      "source": "card",
+      "status": "open",
+      "title": "Legacy markdown card"
+    },
+    {
+      "background": "Background for Three review replies on the sync PR.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": [
+        {
+          "body": "Fixed in the last push.",
+          "draft_sha256": "db5ac5cf3f6af433379ea941442a3aab10b9d7b61ba2161fadcaec2f7c747f93",
+          "edited": false,
+          "error": "",
+          "kind": "github",
+          "label": "Reply on retries",
+          "pr": 102,
+          "reply_to": 9001,
+          "repo": "Example-Org/sample",
+          "status": "sent",
+          "url": "https://github.com/Example-Org/sample/pull/102#discussion_r1"
+        },
+        {
+          "body": "Kept the name, it matches the API.",
+          "draft_sha256": "717fa530807c1ca0381e8c35917a916a1cb5860c6d3128fd0ffb47f22660d2c4",
+          "edited": false,
+          "error": "review thread not found",
+          "kind": "github",
+          "label": "Reply on naming",
+          "pr": 102,
+          "reply_to": 9002,
+          "repo": "Example-Org/sample",
+          "resolve": false,
+          "status": "failed",
+          "url": ""
+        },
+        {
+          "body": "Review replies are up on 102, thanks.",
+          "channel_id": "C0000000002",
+          "channel_label": "#eng",
+          "draft_sha256": "eed63d2f1ec1b9365bc0e15fd249c5a29d3ffb634b80567527c2ccebda66e3db",
+          "edited": true,
+          "error": "",
+          "kind": "slack",
+          "label": "Ping in channel",
+          "status": "open",
+          "url": ""
+        }
+      ],
+      "edited": false,
+      "effort": "focus",
+      "found": "What I found for Three review replies on the sync PR.",
+      "id": "fx-github-multi",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 1 sent"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 2 send failed: review thread not found"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 3 edited"
+        }
+      ],
+      "project": {
+        "name": "Sample rollout",
+        "url": "https://linear.app/example/project/sample-rollout-0a1b2c3d4e5f"
+      },
+      "recommendation": "Recommendation for Three review replies on the sync PR.",
+      "snooze_until": null,
+      "source": "github",
+      "source_url": "https://example.com/three-review-replies-on-the-sy",
+      "status": "open",
+      "title": "Three review replies on the sync PR",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Inline note on the parser PR.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "This branch never closes the file.",
+        "commit_id": "0123456789abcdef0123456789abcdef01234567",
+        "draft_sha256": "9c67ccd2817e425b081991ae8ff8ff2d82a6c30155ba944bbb3270138df1b6a2",
+        "kind": "github",
+        "line": 42,
+        "path": "src/parser.py",
+        "pr": 101,
+        "repo": "Example-Org/sample",
+        "side": "RIGHT"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Inline note on the parser PR.",
+      "id": "fx-github-inline",
+      "invalid": [],
+      "log": [],
+      "recommendation": "Recommendation for Inline note on the parser PR.",
+      "snooze_until": null,
+      "source": "github",
+      "source_url": "https://example.com/inline-note-on-the-parser-pr",
+      "status": "open",
+      "title": "Inline note on the parser PR",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Reply all on the renewal thread.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "Hi both,\n\nFriday works.\n\nKade",
+        "draft_sha256": "dfd42c75df0f791268b5de111abe8852687c55dbb6c389c5403b465427647aa6",
+        "kind": "email_reply",
+        "message_id": "msg-0001",
+        "reply_all": true,
+        "thread_id": "thread-0001",
+        "to_label": "Pat, Robin"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "focus",
+      "found": "What I found for Reply all on the renewal thread.",
+      "id": "fx-email-reply",
+      "invalid": [],
+      "log": [],
+      "recommendation": "Recommendation for Reply all on the renewal thread.",
+      "snooze_until": null,
+      "source": "email",
+      "source_url": "https://example.com/reply-all-on-the-renewal-threa",
+      "status": "open",
+      "title": "Reply all on the renewal thread",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Intro email to the data team.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "Hi Sam,\n\nMeet Lee, who runs the data team.\n\nKade",
+        "cc": [
+          "lee@example.com"
+        ],
+        "draft_sha256": "58515f6a40173a63da693c07b7f83eb256c4fa1a1b496736afafad2f7def95c3",
+        "kind": "email_new",
+        "subject": "Intro: Sam meet Lee",
+        "to": [
+          "sam@example.com"
+        ]
+      },
+      "drafts": null,
+      "edited": true,
+      "effort": "quick",
+      "found": "What I found for Intro email to the data team.",
+      "id": "fx-email-new",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "draft edited"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "Kade: make the subject friendlier"
+        }
+      ],
+      "recommendation": "Recommendation for Intro email to the data team.",
+      "snooze_until": null,
+      "source": "gmail",
+      "source_url": "https://example.com/intro-email-to-the-data-team",
+      "status": "open",
+      "title": "Intro email to the data team",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Dismissed calendar card.",
+      "choice": null,
+      "closed_at": "2026-12-01T09:06:00Z",
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Dismissed calendar card.",
+      "id": "fx-dismissed",
+      "invalid": [],
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "dismiss"
+        }
+      ],
+      "recommendation": "Recommendation for Dismissed calendar card.",
+      "snooze_until": null,
+      "source": "calendar",
+      "source_url": "https://example.com/dismissed-calendar-card",
+      "status": "dismissed",
+      "title": "Dismissed calendar card",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Approve the plan for ABC-1000.",
+      "choice": null,
+      "choices": [
+        "Approve plan",
+        "Cancel"
+      ],
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "effort": "focus",
+      "found": "What I found for Approve the plan for ABC-1000.",
+      "id": "fx-choice-task",
+      "invalid": [],
+      "log": [],
+      "onto": {
+        "branch": "kade/abc-1000-sample",
+        "lease": "abc1234",
+        "pr": "https://github.com/Example-Org/sample/pull/103"
+      },
+      "owner": {
+        "at": "2026-12-01T10:00:00Z",
+        "session": "events"
+      },
+      "patch": "out/patches/sample-patch.py",
+      "patch_args": [
+        "--dry-run"
+      ],
+      "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "project": {
+        "name": "Sample rollout"
+      },
+      "recommendation": "Recommendation for Approve the plan for ABC-1000.",
+      "snooze_until": null,
+      "source": "linear",
+      "source_url": "https://example.com/approve-the-plan-for-abc-1000",
+      "status": "open",
+      "task": "tk_00aa11",
+      "thread": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "text": "Plan is ready. See fx-big-brief for the numbers."
+        }
+      ],
+      "title": "Approve the plan for ABC-1000",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Large brief with tables and code.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": null,
+      "drafts": null,
+      "edited": false,
+      "effort": "focus",
+      "found": "## Numbers\n\n| Metric | Before | After |\n|:---|---:|:---:|\n| row 1 with a \\| pipe | 3 | 7 |\n| row 2 with a \\| pipe | 6 | 14 |\n| row 3 with a \\| pipe | 9 | 21 |\n| row 4 with a \\| pipe | 12 | 28 |\n| row 5 with a \\| pipe | 15 | 35 |\n| row 6 with a \\| pipe | 18 | 42 |\n| row 7 with a \\| pipe | 21 | 49 |\n| row 8 with a \\| pipe | 24 | 56 |\n| row 9 with a \\| pipe | 27 | 63 |\n| row 10 with a \\| pipe | 30 | 70 |\n| row 11 with a \\| pipe | 33 | 77 |\n| row 12 with a \\| pipe | 36 | 84 |\n| row 13 with a \\| pipe | 39 | 91 |\n| row 14 with a \\| pipe | 42 | 98 |\n| row 15 with a \\| pipe | 45 | 105 |\n| row 16 with a \\| pipe | 48 | 112 |\n| row 17 with a \\| pipe | 51 | 119 |\n| row 18 with a \\| pipe | 54 | 126 |\n| row 19 with a \\| pipe | 57 | 133 |\n| row 20 with a \\| pipe | 60 | 140 |\n| row 21 with a \\| pipe | 63 | 147 |\n| row 22 with a \\| pipe | 66 | 154 |\n| row 23 with a \\| pipe | 69 | 161 |\n| row 24 with a \\| pipe | 72 | 168 |\n| row 25 with a \\| pipe | 75 | 175 |\n| row 26 with a \\| pipe | 78 | 182 |\n| row 27 with a \\| pipe | 81 | 189 |\n| row 28 with a \\| pipe | 84 | 196 |\n| row 29 with a \\| pipe | 87 | 203 |\n| row 30 with a \\| pipe | 90 | 210 |\n| row 31 with a \\| pipe | 93 | 217 |\n| row 32 with a \\| pipe | 96 | 224 |\n| row 33 with a \\| pipe | 99 | 231 |\n| row 34 with a \\| pipe | 102 | 238 |\n| row 35 with a \\| pipe | 105 | 245 |\n| row 36 with a \\| pipe | 108 | 252 |\n| row 37 with a \\| pipe | 111 | 259 |\n| row 38 with a \\| pipe | 114 | 266 |\n| row 39 with a \\| pipe | 117 | 273 |\n| row 40 with a \\| pipe | 120 | 280 |\n\n## Code\n\n```python\ndef step_1(x):\n    return x * 1  # step 1\ndef step_2(x):\n    return x * 2  # step 2\ndef step_3(x):\n    return x * 3  # step 3\ndef step_4(x):\n    return x * 4  # step 4\ndef step_5(x):\n    return x * 5  # step 5\ndef step_6(x):\n    return x * 6  # step 6\ndef step_7(x):\n    return x * 7  # step 7\ndef step_8(x):\n    return x * 8  # step 8\ndef step_9(x):\n    return x * 9  # step 9\ndef step_10(x):\n    return x * 10  # step 10\ndef step_11(x):\n    return x * 11  # step 11\ndef step_12(x):\n    return x * 12  # step 12\ndef step_13(x):\n    return x * 13  # step 13\ndef step_14(x):\n    return x * 14  # step 14\ndef step_15(x):\n    return x * 15  # step 15\ndef step_16(x):\n    return x * 16  # step 16\ndef step_17(x):\n    return x * 17  # step 17\ndef step_18(x):\n    return x * 18  # step 18\ndef step_19(x):\n    return x * 19  # step 19\ndef step_20(x):\n    return x * 20  # step 20\ndef step_21(x):\n    return x * 21  # step 21\ndef step_22(x):\n    return x * 22  # step 22\ndef step_23(x):\n    return x * 23  # step 23\ndef step_24(x):\n    return x * 24  # step 24\ndef step_25(x):\n    return x * 25  # step 25\ndef step_26(x):\n    return x * 26  # step 26\ndef step_27(x):\n    return x * 27  # step 27\ndef step_28(x):\n    return x * 28  # step 28\ndef step_29(x):\n    return x * 29  # step 29\ndef step_30(x):\n    return x * 30  # step 30\ndef step_31(x):\n    return x * 31  # step 31\ndef step_32(x):\n    return x * 32  # step 32\ndef step_33(x):\n    return x * 33  # step 33\ndef step_34(x):\n    return x * 34  # step 34\ndef step_35(x):\n    return x * 35  # step 35\ndef step_36(x):\n    return x * 36  # step 36\ndef step_37(x):\n    return x * 37  # step 37\ndef step_38(x):\n    return x * 38  # step 38\ndef step_39(x):\n    return x * 39  # step 39\ndef step_40(x):\n    return x * 40  # step 40\n```\n\n- Point 1: see ABC-1001 and https://example.com/1\n- Point 2: see ABC-1002 and https://example.com/2\n- Point 3: see ABC-1003 and https://example.com/3\n- Point 4: see ABC-1004 and https://example.com/4\n- Point 5: see ABC-1005 and https://example.com/5\n- Point 6: see ABC-1006 and https://example.com/6\n- Point 7: see ABC-1007 and https://example.com/7\n- Point 8: see ABC-1008 and https://example.com/8\n- Point 9: see ABC-1009 and https://example.com/9\n- Point 10: see ABC-1010 and https://example.com/10\n- Point 11: see ABC-1011 and https://example.com/11\n- Point 12: see ABC-1012 and https://example.com/12\n- Point 13: see ABC-1013 and https://example.com/13\n- Point 14: see ABC-1014 and https://example.com/14\n- Point 15: see ABC-1015 and https://example.com/15\n- Point 16: see ABC-1016 and https://example.com/16\n- Point 17: see ABC-1017 and https://example.com/17\n- Point 18: see ABC-1018 and https://example.com/18\n- Point 19: see ABC-1019 and https://example.com/19\n- Point 20: see ABC-1020 and https://example.com/20\n- Point 21: see ABC-1021 and https://example.com/21\n- Point 22: see ABC-1022 and https://example.com/22\n- Point 23: see ABC-1023 and https://example.com/23\n- Point 24: see ABC-1024 and https://example.com/24\n- Point 25: see ABC-1025 and https://example.com/25\n- Point 26: see ABC-1026 and https://example.com/26\n- Point 27: see ABC-1027 and https://example.com/27\n- Point 28: see ABC-1028 and https://example.com/28\n- Point 29: see ABC-1029 and https://example.com/29\n- Point 30: see ABC-1030 and https://example.com/30",
+      "id": "fx-big-brief",
+      "invalid": [],
+      "log": [],
+      "project": {
+        "name": "Sample rollout",
+        "url": "https://linear.app/example/project/sample-rollout-0a1b2c3d4e5f"
+      },
+      "recommendation": "1. **Ship** the change\n2. *Watch* the dashboard\n\n> Keep the old path for a week.\n\n| Metric | Before | After |\n|:---|---:|:---:|\n| row 1 with a \\| pipe | 3 | 7 |\n| row 2 with a \\| pipe | 6 | 14 |\n| row 3 with a \\| pipe | 9 | 21 |\n| row 4 with a \\| pipe | 12 | 28 |\n| row 5 with a \\| pipe | 15 | 35 |\n| row 6 with a \\| pipe | 18 | 42 |\n| row 7 with a \\| pipe | 21 | 49 |\n| row 8 with a \\| pipe | 24 | 56 |\n| row 9 with a \\| pipe | 27 | 63 |\n| row 10 with a \\| pipe | 30 | 70 |\n| row 11 with a \\| pipe | 33 | 77 |\n| row 12 with a \\| pipe | 36 | 84 |\n| row 13 with a \\| pipe | 39 | 91 |\n| row 14 with a \\| pipe | 42 | 98 |\n| row 15 with a \\| pipe | 45 | 105 |\n| row 16 with a \\| pipe | 48 | 112 |\n| row 17 with a \\| pipe | 51 | 119 |\n| row 18 with a \\| pipe | 54 | 126 |\n| row 19 with a \\| pipe | 57 | 133 |\n| row 20 with a \\| pipe | 60 | 140 |\n| row 21 with a \\| pipe | 63 | 147 |\n| row 22 with a \\| pipe | 66 | 154 |\n| row 23 with a \\| pipe | 69 | 161 |\n| row 24 with a \\| pipe | 72 | 168 |\n| row 25 with a \\| pipe | 75 | 175 |\n| row 26 with a \\| pipe | 78 | 182 |\n| row 27 with a \\| pipe | 81 | 189 |\n| row 28 with a \\| pipe | 84 | 196 |\n| row 29 with a \\| pipe | 87 | 203 |\n| row 30 with a \\| pipe | 90 | 210 |\n| row 31 with a \\| pipe | 93 | 217 |\n| row 32 with a \\| pipe | 96 | 224 |\n| row 33 with a \\| pipe | 99 | 231 |\n| row 34 with a \\| pipe | 102 | 238 |\n| row 35 with a \\| pipe | 105 | 245 |\n| row 36 with a \\| pipe | 108 | 252 |\n| row 37 with a \\| pipe | 111 | 259 |\n| row 38 with a \\| pipe | 114 | 266 |\n| row 39 with a \\| pipe | 117 | 273 |\n| row 40 with a \\| pipe | 120 | 280 |",
+      "snooze_until": null,
+      "source": "other",
+      "source_url": "https://example.com/large-brief-with-tables-and-co",
+      "status": "open",
+      "title": "Large brief with tables and code",
+      "updated": "2026-12-07T18:50:06Z"
+    },
+    {
+      "background": "Background for Benchmark send target.",
+      "choice": null,
+      "closed_at": null,
+      "created": "2026-12-07T18:50:06Z",
+      "draft": {
+        "body": "Benchmark send.",
+        "channel_id": "C0000000003",
+        "channel_label": "#sandbox",
+        "draft_sha256": "64228ce19cb305150e1ea230a0be3ad17d4eac0094b0e94a4d747f6874c241bc",
+        "kind": "slack"
+      },
+      "drafts": null,
+      "edited": false,
+      "effort": "quick",
+      "found": "What I found for Benchmark send target.",
+      "id": "fx-bench-send",
+      "invalid": [],
+      "log": [],
+      "recommendation": "Recommendation for Benchmark send target.",
+      "snooze_until": null,
+      "source": "slack",
+      "source_url": "https://example.com/benchmark-send-target",
+      "status": "open",
+      "title": "Benchmark send target",
+      "updated": "2026-12-07T18:50:06Z"
+    }
+  ],
+  "claude_usage": {
+    "at": "2026-12-07T15:00:00Z",
+    "five_hour": null,
+    "seven_day": {
+      "resets_at": 1796673600,
+      "used_percentage": 72
+    }
+  },
+  "now": "2026-12-07T18:50:06Z",
+  "replying": {
+    "fx-choice-task": true,
+    "fx-text-copy": false
+  },
+  "watcher_last_run": "2026-12-07T18:50:06Z"
+}

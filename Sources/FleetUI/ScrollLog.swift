@@ -1,0 +1,12 @@
+import os
+
+/// Why a scrolling log moved when Kade did not move it, in the system log, so a jump he reports
+/// can be traced on his Mac without a debugger:
+/// `log show --last 15m --predicate 'subsystem == "com.kadebeem.chloe" AND category == "scroll"'`.
+/// Only the rare events are logged (a jump, a pin to the end, a new scroll view, a phase change),
+/// never each frame, so it costs nothing while he scrolls.
+enum ScrollLog {
+    static let log = Logger(subsystem: "com.kadebeem.chloe", category: "scroll")
+    /// A move bigger than this in one geometry change, with no scroll of Kade's under way, is a jump.
+    static let jump: Double = 40
+}

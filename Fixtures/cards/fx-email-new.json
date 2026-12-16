@@ -1,0 +1,20 @@
+{
+  "title": "Intro email to the data team",
+  "source": "gmail",
+  "source_url": "https://example.com/intro-email-to-the-data-team",
+  "background": "Background for Intro email to the data team.",
+  "found": "What I found for Intro email to the data team.",
+  "recommendation": "Recommendation for Intro email to the data team.",
+  "effort": "quick",
+  "draft": {
+    "kind": "email_new",
+    "to": [
+      "sam@example.com"
+    ],
+    "cc": [
+      "lee@example.com"
+    ],
+    "subject": "Intro: data team",
+    "body": "Hi Sam,\n\nMeet Lee, who runs the data team.\n\nKade"
+  }
+}

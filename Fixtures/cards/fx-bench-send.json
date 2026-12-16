@@ -1,0 +1,15 @@
+{
+  "title": "Benchmark send target",
+  "source": "slack",
+  "source_url": "https://example.com/benchmark-send-target",
+  "background": "Background for Benchmark send target.",
+  "found": "What I found for Benchmark send target.",
+  "recommendation": "Recommendation for Benchmark send target.",
+  "effort": "quick",
+  "draft": {
+    "kind": "slack",
+    "channel_id": "C0000000003",
+    "channel_label": "#sandbox",
+    "body": "Benchmark send."
+  }
+}

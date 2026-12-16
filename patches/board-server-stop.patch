@@ -1,0 +1,67 @@
+--- a/board/server.py
++++ b/board/server.py
+@@ -169,6 +169,45 @@
+         role="chat",
+     )
+     return {"ok": True, "message": rec, "delivered": woke}
++
++
++# Stop patch: the Stop button in the chat and on a card's queued note.
++STOP_REPEAT_S = 3.0
++_stop_lock = threading.Lock()
++_last_stop: list[float | None] = [None]  # monotonic time of the last Esc, None before the first
++
++
++class AlreadyDelivered(Exception):
++    """The note is with Chloe already, so it can no longer be cancelled."""
++
++
++def do_chat_stop() -> dict:
++    """One Esc to the chat pane, never the events pane. A repeat within STOP_REPEAT_S seconds
++    is ignored, so a double press cannot open Claude Code's rewind menu."""
++    with _stop_lock:
++        t = time.monotonic()
++        if _last_stop[0] is not None and t - _last_stop[0] < STOP_REPEAT_S:
++            return {"ok": True, "stopped": False, "repeat": True}
++        _last_stop[0] = t
++    stopped = fl.interrupt_chat()
++    log("chat stop: Esc sent to the chat pane" if stopped else "chat stop: no chat pane open")
++    return {"ok": True, "stopped": stopped}
++
++
++def cancel_reply(cid: str) -> dict:
++    """Close Kade's Tell Chloe notes on a card that the chief has not been given yet."""
++    notes = [e for e in fl.open_events()
++             if e["source"] == "board" and e["kind"] == "reply" and e["key"].split("|")[2] == cid]
++    if not notes:
++        raise LookupError(f"no open note on card {cid}")
++    if any(e["delivered_at"] for e in notes):
++        raise AlreadyDelivered("Chloe already has this note, so it cannot be cancelled")
++    for e in notes:
++        fl.close_event(e["id"], "no_effect", "Kade cancelled this note on the board before Chloe had it.")
++    with board_state() as st:
++        add_log(entry(st, cid), "Kade cancelled a note before Chloe had it")
++    log(f"cancelled {len(notes)} queued note(s) on card {cid}")
++    return {"ok": True, "cancelled": len(notes)}
+ 
+ 
+ def log(msg: str) -> None:
+@@ -1006,6 +1045,18 @@
+             except Exception as err:  # never take the server down
+                 log(f"error on {self.path}: {err}")
+                 return self._json(500, {"error": str(err)})
++        stop = re.fullmatch(r"/api/chat/stop|/api/cards/([A-Za-z0-9_.-]+)/reply/cancel", self.path)
++        if stop:
++            # Neither one sends anything outward, so neither needs Touch ID.
++            try:
++                return self._json(200, do_chat_stop() if stop.group(1) is None else cancel_reply(stop.group(1)))
++            except LookupError as err:
++                return self._json(404, {"error": str(err)})
++            except AlreadyDelivered as err:
++                return self._json(409, {"error": str(err), "delivered": True})
++            except Exception as err:  # never take the server down
++                log(f"error on {self.path}: {err}")
++                return self._json(500, {"error": str(err)})
+         m = re.fullmatch(r"/api/cards/([A-Za-z0-9_.-]+)/(send|save|done|dismiss|reopen|snooze|reply|choose)", self.path)
+         if not m:
+             return self._json(404, {"error": "not found"})

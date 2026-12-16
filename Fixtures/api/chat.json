@@ -1,0 +1,27 @@
+{
+  "messages": [
+    {
+      "at": "2026-12-07T14:00:00Z",
+      "files": [],
+      "from": "kade",
+      "id": "c00000000001",
+      "text": "What is left for today?"
+    },
+    {
+      "at": "2026-12-07T14:00:30Z",
+      "files": [],
+      "from": "chloe",
+      "id": "c00000000002",
+      "text": "Two sends and **one plan**. See fx-choice-task."
+    },
+    {
+      "at": "2026-12-07T14:02:00Z",
+      "files": [
+        "uploads/chat/20261207T140200-abc123-shot.png"
+      ],
+      "from": "kade",
+      "id": "c00000000003",
+      "text": "Here is the screenshot."
+    }
+  ]
+}

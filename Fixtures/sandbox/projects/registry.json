@@ -1,0 +1,11 @@
+{
+ "_about": "Sandbox project list. Names differ from the cards and from Linear on purpose.",
+ "updated": "2026-12-07",
+ "initiatives": [
+  {"id": "I-1", "name": "Sample initiative", "url": "https://linear.app/example/initiative/sample-initiative-aa11bb22cc33", "target": "2027-01-31"}
+ ],
+ "projects": [
+  {"id": "P-EX-1", "name": "Rollout (sample)", "url": "https://linear.app/example/project/sample-rollout-0a1b2c3d4e5f", "team": "EX", "role": "lead", "target": "2026-12-19", "brief": null},
+  {"id": "P-EX-2", "name": "Data export", "url": "https://linear.app/example/project/data-export-1b2c3d4e5f60", "team": "EX", "role": "member", "target": null, "brief": null}
+ ]
+}

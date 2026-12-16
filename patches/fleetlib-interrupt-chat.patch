@@ -1,0 +1,20 @@
+--- a/lib/fleetlib.py
++++ b/lib/fleetlib.py
+@@ -413,6 +413,17 @@
+     flat = " ".join(text.split())
+     rex("send", "-s", cfg["rex_session"], "-w", wid, flat)
+     rex("send-key", "-s", cfg["rex_session"], "-w", wid, "enter")
++    return True
++
++
++def interrupt_chat() -> bool:
++    """Press Esc once in Kade's chat pane, as he would to stop Chloe's turn. Only the chat
++    pane: the events pane may be in the middle of other work. False when it is not open."""
++    cfg = load_config()
++    wid = chief_window("chat")
++    if not wid:
++        return False
++    rex("send-key", "-s", cfg["rex_session"], "-w", wid, "escape")
+     return True
+ 
+ 

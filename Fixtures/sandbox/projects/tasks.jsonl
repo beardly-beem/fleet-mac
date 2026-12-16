@@ -1,0 +1,4 @@
+{"type": "task", "id": "tk_fx0001", "at": "2026-12-06T16:00:00Z", "linear": "EX-101", "state": "running", "title": "Export the rollout list", "project": "0a1b2c3d4e5f", "project_name": "Sample Rollout Program", "last_activity": "2026-12-07T15:00:00Z"}
+{"type": "task", "id": "tk_fx0002", "at": "2026-12-05T16:00:00Z", "linear": "EX-102", "state": "pr_open", "title": "A task for a project not in the list", "project": "9f8e7d6c5b4a", "project_name": "Side quest"}
+{"type": "task", "id": "tk_fx0003", "at": "2026-12-04T16:00:00Z", "linear": "EX-103", "state": "running", "title": "A task with no project", "project": "", "project_name": ""}
+{"type": "task", "id": "tk_fx0004", "at": "2026-12-01T16:00:00Z", "linear": "EX-104", "state": "done", "title": "A finished task", "project": "0a1b2c3d4e5f", "project_name": "Sample Rollout Program"}

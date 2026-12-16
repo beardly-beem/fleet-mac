@@ -1,0 +1,17 @@
+{
+ "fetched_at": "2026-12-07T18:00:00Z",
+ "error": null,
+ "error_at": null,
+ "projects": [
+  {"slugId": "0a1b2c3d4e5f", "name": "Sample rollout", "url": "https://linear.app/example/project/sample-rollout-0a1b2c3d4e5f",
+   "health": "atRisk", "targetDate": "2026-12-19", "updatedAt": "2026-12-07T17:30:00Z", "status": {"name": "In Progress"},
+   "projectMilestones": {"nodes": [
+     {"name": "Pilot", "targetDate": "2026-12-01", "progress": 1, "sortOrder": 1},
+     {"name": "General release", "targetDate": "2026-12-19", "progress": 0.4, "sortOrder": 2}]},
+   "issues": {"nodes": [
+     {"identifier": "EX-101", "title": "Export the rollout list", "url": "https://linear.app/example/issue/EX-101", "updatedAt": "2026-12-07T15:00:00Z", "assignee": {"name": "Sample Person"}, "state": {"name": "In Progress"}}]}},
+  {"slugId": "1b2c3d4e5f60", "name": "Data export v2", "url": "https://linear.app/example/project/data-export-1b2c3d4e5f60",
+   "health": "onTrack", "targetDate": null, "updatedAt": "2026-12-03T10:00:00Z", "status": {"name": "Planned"},
+   "projectMilestones": {"nodes": []}, "issues": {"nodes": []}}
+ ]
+}

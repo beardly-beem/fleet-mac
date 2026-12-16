@@ -1,0 +1,37 @@
+{
+  "title": "Approve the plan for ABC-1000",
+  "source": "linear",
+  "source_url": "https://example.com/approve-the-plan-for-abc-1000",
+  "background": "Background for Approve the plan for ABC-1000.",
+  "found": "What I found for Approve the plan for ABC-1000.",
+  "recommendation": "Recommendation for Approve the plan for ABC-1000.",
+  "effort": "focus",
+  "project": {
+    "name": "Sample rollout"
+  },
+  "choices": [
+    "Approve plan",
+    "Cancel"
+  ],
+  "task": "tk_00aa11",
+  "patch": "out/patches/sample-patch.py",
+  "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "patch_args": [
+    "--dry-run"
+  ],
+  "onto": {
+    "branch": "kade/abc-1000-sample",
+    "lease": "abc1234",
+    "pr": "https://github.com/Example-Org/sample/pull/103"
+  },
+  "owner": {
+    "session": "events",
+    "at": "2026-12-01T10:00:00Z"
+  },
+  "thread": [
+    {
+      "at": "2026-12-01T10:05:00Z",
+      "text": "Plan is ready. See fx-big-brief for the numbers."
+    }
+  ]
+}

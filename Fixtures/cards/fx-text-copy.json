@@ -1,0 +1,13 @@
+{
+  "title": "Command to rotate the key",
+  "source": "linear",
+  "source_url": "https://example.com/command-to-rotate-the-key",
+  "background": "Background for Command to rotate the key.",
+  "found": "What I found for Command to rotate the key.",
+  "recommendation": "Recommendation for Command to rotate the key.",
+  "effort": "focus",
+  "draft": {
+    "kind": "text",
+    "body": "op item get \"Sample Key\" --fields password"
+  }
+}

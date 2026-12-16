@@ -1,0 +1,19 @@
+{
+  "title": "Inline note on the parser PR",
+  "source": "github",
+  "source_url": "https://example.com/inline-note-on-the-parser-pr",
+  "background": "Background for Inline note on the parser PR.",
+  "found": "What I found for Inline note on the parser PR.",
+  "recommendation": "Recommendation for Inline note on the parser PR.",
+  "effort": "quick",
+  "draft": {
+    "kind": "github",
+    "repo": "Example-Org/sample",
+    "pr": 101,
+    "path": "src/parser.py",
+    "line": 42,
+    "side": "RIGHT",
+    "commit_id": "0123456789abcdef0123456789abcdef01234567",
+    "body": "This branch never closes the file."
+  }
+}

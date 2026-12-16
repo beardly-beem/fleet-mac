@@ -1,0 +1,17 @@
+{
+  "title": "Reply all on the renewal thread",
+  "source": "email",
+  "source_url": "https://example.com/reply-all-on-the-renewal-threa",
+  "background": "Background for Reply all on the renewal thread.",
+  "found": "What I found for Reply all on the renewal thread.",
+  "recommendation": "Recommendation for Reply all on the renewal thread.",
+  "effort": "focus",
+  "draft": {
+    "kind": "email_reply",
+    "thread_id": "thread-0001",
+    "message_id": "msg-0001",
+    "reply_all": true,
+    "to_label": "Pat, Robin",
+    "body": "Hi both,\n\nFriday works.\n\nKade"
+  }
+}

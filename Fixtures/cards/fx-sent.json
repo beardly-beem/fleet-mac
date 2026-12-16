@@ -1,0 +1,15 @@
+{
+  "title": "Already sent Slack note",
+  "source": "slack",
+  "source_url": "https://example.com/already-sent-slack-note",
+  "background": "Background for Already sent Slack note.",
+  "found": "What I found for Already sent Slack note.",
+  "recommendation": "Recommendation for Already sent Slack note.",
+  "effort": "quick",
+  "draft": {
+    "kind": "slack",
+    "channel_id": "C0000000001",
+    "channel_label": "#rollout",
+    "body": "Done, thanks."
+  }
+}

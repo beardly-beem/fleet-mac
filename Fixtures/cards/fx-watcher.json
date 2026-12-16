@@ -1,0 +1,12 @@
+{
+  "title": "Watcher source failing",
+  "source": "watcher",
+  "source_url": "https://example.com/watcher-source-failing",
+  "background": "Background for Watcher source failing.",
+  "found": "What I found for Watcher source failing.",
+  "recommendation": "Recommendation for Watcher source failing.",
+  "choices": [
+    "Retry",
+    "Ignore"
+  ]
+}

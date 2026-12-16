@@ -1,0 +1,3 @@
+{"at": "2026-12-01T09:20:00Z", "detail": "", "id": "ev_fx0001", "key": "board|reply|fx-choice-task|2026-12-01T09:20:00Z", "kind": "reply", "source": "board", "title": "Kade replied", "type": "event", "url": ""}
+{"at": "2026-12-01T09:20:05Z", "ids": ["ev_fx0001"], "type": "delivered"}
+{"at": "2026-12-01T09:21:00Z", "detail": "", "id": "ev_fx0002", "key": "board|reply|fx-text-copy|2026-12-01T09:21:00Z", "kind": "reply", "source": "board", "title": "Kade replied", "type": "event", "url": ""}

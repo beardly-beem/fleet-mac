@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-07T15:00:00Z",
+  "headline": "Two sends and one plan to approve lead.",
+  "items": [
+    {
+      "card": "fx-slack-thread",
+      "title": "Reply to Dana",
+      "why": "She asked twice.",
+      "when": "Today",
+      "effort": "quick"
+    },
+    {
+      "card": "fx-choice-task",
+      "title": "Approve the plan",
+      "why": "Blocks the rollout.",
+      "when": "10am",
+      "effort": "focus"
+    },
+    {
+      "card": "fx-big-brief",
+      "title": "Read the brief",
+      "why": "Numbers changed.",
+      "when": "Today",
+      "effort": "focus"
+    },
+    {
+      "card": "fx-sent",
+      "title": "Send the note",
+      "why": "Done already.",
+      "when": "Today",
+      "effort": "quick"
+    }
+  ],
+  "waiting": [
+    {
+      "person": "Robin",
+      "what": "Signed order form",
+      "since": "2026-11-20T17:00:00Z",
+      "expect": "2026-12-01T17:00:00Z",
+      "card": "fx-email-reply",
+      "context": "Robin said **Friday**.",
+      "url": "https://example.com/thread"
+    },
+    {
+      "person": "IT",
+      "what": "A separate API key",
+      "since": "2026-12-02T20:30:00Z",
+      "card": null,
+      "context": ""
+    }
+  ],
+  "later": []
+}

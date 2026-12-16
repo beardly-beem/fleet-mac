@@ -1,0 +1,197 @@
+--- a/board/index.html	2026-12-07 15:57:25
++++ b/board/index.html	2026-12-07 15:57:25
+@@ -390,6 +390,17 @@
+ }
+ @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+ 
++/* Projects view (the Mac app's, for the phone) */
++.pj-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; color: var(--eg-fg-subtle); font-size: 13px; }
++.pj-bar { display: inline-block; width: 120px; max-width: 30vw; height: 4px; border-radius: 2px; background: var(--eg-border); vertical-align: middle; }
++.pj-bar i { display: block; height: 100%; border-radius: 2px; background: var(--eg-blue-fg); }
++.pj-item, .pj-wait { margin-top: 3px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.pj-wait { color: var(--eg-orange-fg); }
++.pj-items { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
++.pj-items a, .pj-items button { display: block; text-align: left; padding: 6px 8px; border-radius: 6px; background: none; border: 0; color: var(--eg-blue-fg); font: inherit; cursor: pointer; text-decoration: none; }
++.pj-items a:hover, .pj-items button:hover { background: var(--eg-border); }
++.pj-items .plain { color: inherit; cursor: default; }
++.pj-items small { display: block; color: var(--eg-fg-subtle); font-size: 12px; }
+ @media (max-width: 860px) {
+   .layout, .layout.no-side { grid-template-columns: minmax(0, 1fr); height: auto; }
+   .side { top: auto; left: 0; width: 100%; height: min(85vh, 85dvh); border-left: 0; border-top: 1px solid var(--eg-border-emphasized); border-radius: 14px 14px 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }
+@@ -576,7 +587,7 @@
+ }
+ async function refresh(force) {
+   try {
+-    const data = await api("/api/cards");
++    const [data] = await Promise.all([api("/api/cards"), loadProjects()]);
+     cards = data.cards;
+     attack = data.attack || null;
+     renderUsage(data.claude_usage);
+@@ -638,9 +649,10 @@
+   waiting: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+   closed: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
+   chat: '<path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
++  projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ };
+ const icon = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+-const VIEW_ORDER = ["now", "quick", "focus", "all", "snoozed", "waiting", "closed", "chat"];
++const VIEW_ORDER = ["now", "quick", "focus", "all", "snoozed", "waiting", "closed", "chat", "projects"];
+ let view = null;
+ try { view = localStorage.getItem("board-view"); } catch (e) {}
+ if (!VIEW_ORDER.includes(view)) view = null;
+@@ -671,6 +683,7 @@
+   if (v === "now") return D.now.length ? D.now[0].card : null;
+   if (v === "waiting") return D.waiting.length ? "w:0" : null;
+   if (v === "chat") return "chat";
++  if (v === "projects") { const r = projects ? pjRows(projects) : []; return r.length ? "p:" + r[0].key : null; }
+   return D[v].length ? D[v][0].id : null;
+ }
+ function viewOf(c) {
+@@ -754,6 +767,7 @@
+     ["waiting", "Waiting on people", `${D.waiting.length} waiting${lateN ? ` · ${lateN} late` : ""}`, lateN ? "late" : ""],
+     ["closed", "Closed this week", `${D.closed.length} closed`, ""],
+     ["chat", "Chat with Chloe", chatUnread ? `${chatUnread} new from Chloe` : "Anything, no card needed", chatUnread ? "new" : ""],
++    ["projects", "Projects", projects === null ? "Loading" : projects === false ? "Not on this board" : `${pjRows(projects).filter((p) => p.key !== "other").length} open`, ""],
+   ];
+   let html = `<div class="nav" role="tablist" aria-label="Views">`;
+   primary.forEach(([id, label, sub, count], i) => {
+@@ -788,6 +802,8 @@
+     if (D.qs.length && !D.now.length) html += `<div class="empty">Quest log cleared. Zoe is very proud of you.</div>`;
+   } else if (view === "chat") {
+     html += `<div class="empty">Ask Chloe anything here. Messages go straight to her chat window and she answers on this page. Paste or attach screenshots and files.</div>`;
++  } else if (view === "projects") {
++    html += pjListHtml();
+   } else if (view === "waiting") {
+     if (!D.waiting.length) html += `<div class="empty">Nobody owes you anything right now.</div>`;
+     for (const p of [...new Set(D.waiting.map((w) => w.person))]) {
+@@ -837,6 +853,122 @@
+   if (i >= 1 && i <= VIEW_ORDER.length) { e.preventDefault(); switchView(VIEW_ORDER[i - 1]); }
+ });
+ 
++/* ---------- projects (the Mac app's Projects view, for the phone) ---------- */
++/* The board's GET /api/projects: null while loading, false when the board has none. */
++let projects = null;
++async function loadProjects() {
++  try {
++    const r = await fetch("/api/projects", { cache: "no-store" });
++    if (r.status === 404) projects = false;
++    else if (r.ok) projects = await r.json();
++  } catch (e) {}
++}
++const PJ_FINISHED = ["completed", "canceled", "cancelled"];
++const PJ_STALE_AFTER = 30 * 60;
++const PJ_HEALTH = { onTrack: ["On track", "green"], atRisk: ["At risk", "orange"], offTrack: ["Off track", "red"] };
++const PJ_KINDS = [["issue", "Linear issues in progress"], ["task", "Tasks"], ["card", "Cards"], ["waiting", "Waiting on people"]];
++/* What matched no project, as a project of its own, or null. */
++function pjOther(s) {
++  const o = s.other || {}, cs = o.cards || [], ts = o.tasks || [], ws = o.waiting || [];
++  if (!cs.length && !ts.length && !ws.length) return null;
++  return { key: "other", name: "Other", kind: "other", cards: cs, tasks: ts, waiting: ws, linear: null };
++}
++/* Open projects in the board's order, then Other. */
++function pjRows(s) {
++  const rows = (s.projects || []).filter((p) => !PJ_FINISHED.includes(((p.linear || {}).status || "").toLowerCase()));
++  const o = pjOther(s);
++  return o ? rows.concat([o]) : rows;
++}
++function pjFind(key) {
++  if (!projects) return null;
++  return key === "other" ? pjOther(projects) : (projects.projects || []).find((p) => p.key === key) || null;
++}
++function pjDuration(sec) { return sec < 3600 ? Math.max(1, Math.floor(sec / 60)) + "m" : sec < 86400 ? Math.floor(sec / 3600) + "h" : Math.floor(sec / 86400) + "d"; }
++function pjStale(f) {
++  f = f || {};
++  const failed = f.error ? ` The last refresh failed: ${f.error}` : "";
++  if (f.age_seconds == null) return "No Linear data yet." + failed;
++  if (f.age_seconds <= PJ_STALE_AFTER && !f.error) return null;
++  return `Linear data ${pjDuration(f.age_seconds)} old.` + failed;
++}
++/* One project's row: the same fields as the app's ProjectRow. */
++function pjRow(p) {
++  const L = p.linear || {}, ms = L.milestone || {}, issues = L.in_progress || [];
++  const t = L.target || p.target;
++  const n = (k, w) => (k ? `${k} ${w}${k === 1 ? "" : "s"}` : null);
++  const counts = [n(p.cards.length, "card"), n(p.tasks.length, "task"), n(issues.length, "issue")].filter(Boolean).join(" · ") || "Nothing open";
++  const names = [...issues.map((i) => i.title), ...p.tasks.map((x) => x.title), ...p.cards.map((c) => c.title)].filter(Boolean);
++  return {
++    key: p.key, name: p.name, kind: p.kind === "initiative" ? "Initiative" : null, status: L.status || null,
++    health: L.health ? PJ_HEALTH[L.health] || [L.health, ""] : null,
++    target: t ? "Target " + new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : null,
++    milestone: ms.name || null, progress: ms.name && typeof ms.progress === "number" ? ms.progress : null,
++    counts, items: [...new Set(names)].slice(0, 3),
++    waiting: p.waiting.map((w) => [w.person, w.what].filter(Boolean).join(": ")),
++    last: p.last_change ? ago(p.last_change) : null,
++  };
++}
++function pjChips(r) {
++  return (r.kind ? `<span class="chip">${esc(r.kind)}</span>` : "") + (r.status ? `<span class="chip blue">${esc(r.status)}</span>` : "")
++    + (r.health ? `<span class="chip ${r.health[1]}">${esc(r.health[0])}</span>` : "") + (r.target ? `<span class="pj-target">${esc(r.target)}</span>` : "");
++}
++function pjBar(p) { return `<span class="pj-bar"><i style="width:${Math.round(p * 100)}%"></i></span><span class="pj-pct">${Math.round(p * 100)}%</span>`; }
++function pjListHtml() {
++  if (projects === null) return `<div class="empty">Loading projects.</div>`;
++  if (projects === false) return `<div class="empty">This board has no project summary yet. It comes with the projects patch.</div>`;
++  const rows = pjRows(projects).map(pjRow);
++  if (!rows.length) return `<div class="empty">No open projects.</div>`;
++  const note = pjStale(projects.linear);
++  return (note ? `<div class="quest-sub pj-note">${esc(note)}</div>` : "") + rows.map((r) => `<button class="item pj-row ${selected === "p:" + r.key ? "selected" : ""}" data-id="p:${esc(r.key)}">
++    <div class="t"><span class="pj-name">${esc(r.name)}</span>${r.last ? ` <span class="pj-last" style="float:right;font-weight:400;font-size:12px;color:var(--eg-fg-subtle)">${esc(r.last)}</span>` : ""}</div>
++    <div class="pj-line">${pjChips(r)}</div>
++    ${r.milestone ? `<div class="pj-line"><span class="pj-ms">${esc(r.milestone)}</span>${r.progress === null ? "" : pjBar(r.progress)}</div>` : ""}
++    <div class="pj-line pj-counts">${esc(r.counts)}</div>
++    ${r.items.map((x) => `<div class="pj-item">${esc(x)}</div>`).join("")}${r.waiting.map((x) => `<div class="pj-wait">${esc(x)}</div>`).join("")}
++  </button>`).join("");
++}
++/* Everything in a project, as the app's ProjectDetail lists it. */
++function pjItems(p) {
++  const issues = (p.linear || {}).in_progress || [];
++  const issueURL = (id) => (id ? ((issues.find((i) => i.id === id) || {}).url || ((linearIdRe("") || { test: () => false }).test(id) ? linearURL(id) : null)) : null);
++  const ws = (attack && attack.waiting) || [];
++  return [
++    ...issues.map((i) => ({ kind: "issue", title: i.title || i.id || "Issue", detail: [i.id, i.state, i.assignee].filter(Boolean).join(" · "), url: i.url || null })),
++    ...p.tasks.map((t) => ({ kind: "task", title: t.title || t.id, detail: [t.linear, t.state && t.state.replace(/_/g, " ")].filter(Boolean).join(" · "), url: issueURL(t.linear) })),
++    ...p.cards.map((c) => ({ kind: "card", title: c.title || c.id, detail: c.status || "", card: c.id })),
++    ...p.waiting.map((w) => {
++      const d = w.since ? daysSince(w.since) : null;
++      const i = ws.findIndex((x) => x.person === w.person && x.what === w.what);
++      return { kind: "waiting", title: w.what || "", detail: [w.person, d === null ? null : d === 0 ? "since today" : d + "d"].filter(Boolean).join(" · "), wait: w.person && w.what && i >= 0 ? i : null };
++    }),
++  ];
++}
++function renderProject(el, key) {
++  const p = pjFind(key);
++  if (!p) { el.innerHTML = '<div class="placeholder">That item is gone. Chloe may have closed it.</div>'; return; }
++  const r = pjRow(p), items = pjItems(p);
++  const note = key === "other" ? null : pjStale(projects.linear);
++  const itemHtml = (it) => {
++    const inner = `${esc(it.title)}${it.detail ? `<small>${esc(it.detail)}</small>` : ""}`;
++    if (it.url) return `<a class="pj-detail-item" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}</a>`;
++    if (it.card) return `<a class="pj-detail-item" href="#" data-card="${esc(it.card)}">${inner}</a>`;
++    if (it.wait !== null && it.wait !== undefined) return `<button class="pj-detail-item" data-wait="${it.wait}">${inner}</button>`;
++    return `<div class="pj-detail-item plain">${inner}</div>`;
++  };
++  el.innerHTML = `
++    <article class="card">
++      <h2 class="d-title">${esc(r.name)}</h2>
++      <div class="d-meta">${pjChips(r)}${r.last ? `<span class="pj-last">Changed ${esc(r.last)}</span>` : ""}</div>
++      ${r.milestone ? `<div class="section"><h3>Milestone</h3><div class="pj-line"><span class="pj-ms">${esc(r.milestone)}</span>${r.progress === null ? "" : pjBar(r.progress)}</div></div>` : ""}
++      ${note ? `<div class="warn pj-note">${esc(note)}</div>` : ""}
++      ${p.url ? `<div class="actions" style="margin-top:16px"><a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">Open in Linear</a></div>` : ""}
++    </article>
++    ${items.length ? "" : `<article class="card"><div class="empty">Nothing open in this project.</div></article>`}
++    ${PJ_KINDS.filter(([k]) => items.some((it) => it.kind === k)).map(([k, label]) => `<article class="card"><div class="section" style="margin-top:0"><h3>${label}</h3>
++      <div class="pj-items">${items.filter((it) => it.kind === k).map(itemHtml).join("")}</div></div></article>`).join("")}`;
++  el.querySelectorAll("[data-wait]").forEach((b) => (b.onclick = () => { setView("waiting"); selected = "w:" + b.dataset.wait; renderList(); renderDetail(); }));
++}
++
+ /* ---------- attachments (Tell Chloe and chat) ---------- */
+ const ATTACH_MAX = 10e6, ATTACH_COUNT = 6;
+ const ATTACH_ACCEPT = "image/*,.pdf,.txt,.md,.csv,.json,.log,.xlsx,.xls,.docx,.pptx";
+@@ -1220,6 +1352,7 @@
+   renderSide();
+   if (selected === "chat") return renderChat(el);
+   if (selected && selected.startsWith("w:")) return renderWaiting(el, Number(selected.slice(2)));
++  if (selected && selected.startsWith("p:")) return renderProject(el, selected.slice(2));
+   const c = cards.find((x) => x.id === selected);
+   if (!c) { el.innerHTML = '<div class="placeholder">Pick a card. Start with the Quest log.</div>'; return; }
+   const closed = ["sent", "done", "dismissed"].includes(c.status);

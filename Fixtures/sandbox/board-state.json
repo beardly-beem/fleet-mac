@@ -1,0 +1,107 @@
+{
+  "cards": {
+    "fx-snoozed": {
+      "status": "open",
+      "snooze_until": "2099-01-01T15:00:00Z",
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "snoozed until 2099-01-01T15:00:00Z"
+        }
+      ]
+    },
+    "fx-sent": {
+      "status": "sent",
+      "closed_at": "2026-12-01T09:05:00Z",
+      "sent": {
+        "at": "2026-12-01T09:05:00Z",
+        "url": "https://example.com/sent",
+        "result": "ok",
+        "args_matched": true
+      },
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "send started (slack)"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "slack sent"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "sent https://example.com/sent"
+        }
+      ]
+    },
+    "fx-dismissed": {
+      "status": "dismissed",
+      "closed_at": "2026-12-01T09:06:00Z",
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "dismiss"
+        }
+      ]
+    },
+    "fx-github-multi": {
+      "status": "open",
+      "items": {
+        "0": {
+          "status": "sent",
+          "url": "https://github.com/Example-Org/sample/pull/102#discussion_r1",
+          "at": "2026-12-01T09:10:00Z",
+          "args_matched": true
+        },
+        "1": {
+          "status": "failed",
+          "error": "review thread not found"
+        }
+      },
+      "item_edits": {
+        "2": {
+          "body": "Review replies are up on 102, thanks."
+        }
+      },
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 1 sent"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 2 send failed: review thread not found"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "item 3 edited"
+        }
+      ]
+    },
+    "fx-email-new": {
+      "status": "open",
+      "edits": {
+        "subject": "Intro: Sam meet Lee"
+      },
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "draft edited"
+        },
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "Kade: make the subject friendlier"
+        }
+      ]
+    },
+    "fx-watcher": {
+      "status": "failed",
+      "log": [
+        {
+          "at": "2026-12-01T09:00:00Z",
+          "what": "send failed: sample"
+        }
+      ]
+    }
+  }
+}

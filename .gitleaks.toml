@@ -1,0 +1,11 @@
+# Known false positives in this repo.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Type names and made-up fixture ids"
+regexTarget = "line"
+regexes = [
+  '''P256\.Signing\.PrivateKey''',
+  '''"key": "[0-9a-f]{12}"''',
+]

@@ -1,0 +1,320 @@
+--- a/board/server.py
++++ b/board/server.py
+@@ -9,7 +9,14 @@
+ the draft shown, then records what was actually sent.
+ 
+ Every write needs the per-start token embedded in the page, and the Host header
+-must be this server's own address. Other websites can't trigger a send.
++must be this server's own address. Other websites can't trigger a send. The token is
++also written to state/board-token (readable by Kade's user only) for the Mac app.
++
++Signed approvals: on the loopback listener, sends and the choices in SIGNED_CHOICES may carry
++a signature from the Mac app's Touch ID key (board_approval_key in the config). A signed
++request must be under 60 seconds old, use a fresh nonce, and name the draft hash it showed.
++board_approval_mode "verify" (the default) still accepts unsigned requests, "enforce" refuses
++them. The remote (phone) listener never checks signatures, so the phone keeps working.
+ """
+ 
+ from __future__ import annotations
+@@ -19,12 +26,16 @@
+ import mimetypes
+ from urllib.parse import parse_qs, urlparse
+ import hashlib
++import ipaddress
+ import json
++import os
+ import re
+ import secrets
++import socket
+ import subprocess
+ import sys
+ import threading
++import time
+ from contextlib import contextmanager
+ from datetime import datetime, timezone
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+@@ -46,6 +57,13 @@
+ # Kade, 2026-11-30: one click runs a patch the card names (sha256-pinned), or force-pushes a task onto his PR.
+ PATCH_CHOICE = "Apply patch"
+ PUSH_ONTO_CHOICE = "Force-push onto my PR"
++# Signed approvals (touchid patch): what the Mac app signs, and how the server checks it.
++API_VERSION = 1
++SIGNED_CHOICES = ["Approve plan", "Push and open draft PR", PUSH_ONTO_CHOICE, PATCH_CHOICE]
++APPROVAL_VERSION = "board-approval/1"
++APPROVAL_MAX_AGE = 60
++TOKEN_FILE = fl.STATE / "board-token"
++OPENSSL = "/usr/bin/openssl"
+ 
+ 
+ def run_patch(card: dict) -> str:
+@@ -210,6 +228,37 @@
+         merged["edited"] = str(i) in edits
+         out.append(merged)
+     return out
++
++
++# Fields the board adds to a draft for display. They are not part of what gets sent.
++DRAFT_STATE_FIELDS = ("status", "url", "error", "edited", "label", "draft_sha256")
++
++
++def draft_sha256(draft: dict) -> str:
++    """Hash of the draft as it would be sent. The Mac app echoes it to prove what Kade saw."""
++    content = {k: v for k, v in draft.items() if k not in DRAFT_STATE_FIELDS}
++    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
++
++
++def with_hash(draft: dict | None) -> dict | None:
++    return None if draft is None else {**draft, "draft_sha256": draft_sha256(draft)}
++
++
++def with_hashes(drafts: list | None) -> list | None:
++    return None if drafts is None else [with_hash(d) for d in drafts]
++
++
++class Refused(Exception):
++    """A request the approval checks turned down. Nothing was sent or changed."""
++
++    def __init__(self, status: int, reason: str, message: str):
++        super().__init__(message)
++        self.status, self.reason = status, reason
++
++
++def check_draft_hash(draft: dict, expected) -> None:
++    if expected is not None and expected != draft_sha256(draft):
++        raise Refused(409, "draft_changed", "The draft changed since you saw it. Nothing was sent.")
+ 
+ 
+ def load_card(cid: str) -> dict | None:
+@@ -279,8 +328,8 @@
+                 "id": cid,
+                 "status": status,
+                 "snooze_until": e.get("snooze_until"),
+-                "draft": effective_draft(card, e),
+-                "drafts": effective_drafts(card, e),
++                "draft": with_hash(effective_draft(card, e)),
++                "drafts": with_hashes(effective_drafts(card, e)),
+                 "edited": bool(e.get("edits")),
+                 "log": e.get("log", []),
+                 "closed_at": e.get("closed_at"),
+@@ -474,7 +523,7 @@
+     return False, f"no review thread holds comment {comment_id}"
+ 
+ 
+-def _send_item(cid: str, i: int) -> dict:
++def _send_item(cid: str, i: int, expected_hash=None) -> dict:
+     """Send item i of a multi-draft card. Call with _send_lock held."""
+     key = str(i)
+     with board_state() as st:
+@@ -486,6 +535,7 @@
+         d = drafts[i]
+         if d["status"] in ("sent", "sending"):
+             return {"ok": True, "url": d["url"], "skipped": True}
++        check_draft_hash(d, expected_hash)
+         e.setdefault("items", {})[key] = {"status": "sending"}
+         add_log(e, f"send started (item {i + 1}, {d['kind']})")
+     draft = {k: v for k, v in d.items() if k not in ("status", "url", "error", "edited", "label")}
+@@ -527,16 +577,24 @@
+             if card.get("invalid"):
+                 raise ValueError("card is not valid: " + "; ".join(card["invalid"]))
+             if body.get("all"):
++                expected = body.get("draft_sha256")
++                if expected is not None:
++                    current = effective_drafts(card, entry(fl.load_board_state(), cid)) or []
++                    if not isinstance(expected, list) or len(expected) != len(current):
++                        raise Refused(409, "draft_changed", "The drafts changed since you saw them. Nothing was sent.")
++                    for d, h in zip(current, expected):
++                        if d["status"] not in ("sent", "sending"):
++                            check_draft_hash(d, h)
+                 results = []
+                 for i in range(len(card["drafts"])):
+-                    r = _send_item(cid, i)
++                    r = _send_item(cid, i, expected[i] if expected is not None else None)
+                     results.append(r)
+                     if not r["ok"]:
+                         return {"ok": False, "error": f"item {i + 1}: {r['error']} (stopped, later items not sent)", "results": results}
+                 return {"ok": True, "results": results}
+             if "index" not in body:
+                 raise ValueError("say which draft to send (index) or all")
+-            return _send_item(cid, int(body["index"]))
++            return _send_item(cid, int(body["index"]), body.get("draft_sha256"))
+     with _send_lock:
+         card = load_card(cid)
+         if card is None:
+@@ -552,6 +610,7 @@
+                 raise ValueError("card has no draft")
+             if draft["kind"] == "text":
+                 raise ValueError("a text draft has no send target")
++            check_draft_hash(draft, body.get("draft_sha256"))
+             e["status"] = "sending"
+             add_log(e, f"send started ({draft['kind']})")
+         log(f"sending card {cid} ({draft['kind']})")
+@@ -736,6 +795,120 @@
+     return {"ok": True}
+ 
+ 
++# ---------- signed approvals ----------
++
++
++def approval_settings() -> tuple:
++    """(mode, pinned key). An unknown mode counts as enforce, so a typo never turns checks off."""
++    cfg = fl.load_config()
++    mode = cfg.get("board_approval_mode", "verify")
++    return ("verify" if mode == "verify" else "enforce"), str(cfg.get("board_approval_key") or "")
++
++
++def needs_approval(action: str, body: dict) -> bool:
++    return action == "send" or (action == "choose" and body.get("choice") in SIGNED_CHOICES)
++
++
++_nonces: dict = {}
++_nonce_lock = threading.Lock()
++
++
++def fresh_nonce(nonce: str, stamp: int) -> bool:
++    """Record a nonce. False when it was used before. Old ones are dropped once their time is refused anyway."""
++    now = time.time()
++    with _nonce_lock:
++        for n, t in list(_nonces.items()):
++            if now - t > APPROVAL_MAX_AGE:
++                del _nonces[n]
++        if nonce in _nonces:
++            return False
++        _nonces[nonce] = stamp
++        return True
++
++
++def verify_signature(key_b64: str, message: bytes, sig_b64: str) -> bool:
++    """ECDSA P-256 with SHA-256, checked by the openssl that ships with macOS. Key and signature go in through pipes."""
++    try:
++        der = base64.b64decode(key_b64, validate=True)
++        sig = base64.b64decode(sig_b64, validate=True)
++    except ValueError:
++        return False
++    b64 = base64.b64encode(der).decode()
++    pem = ("-----BEGIN PUBLIC KEY-----\n" + "\n".join(b64[i:i + 64] for i in range(0, len(b64), 64)) + "\n-----END PUBLIC KEY-----\n").encode()
++    fds = []
++    try:
++        for data in (pem, sig):
++            r, w = os.pipe()
++            os.write(w, data)
++            os.close(w)
++            fds.append(r)
++        res = subprocess.run(
++            [OPENSSL, "dgst", "-sha256", "-verify", f"/dev/fd/{fds[0]}", "-signature", f"/dev/fd/{fds[1]}"],
++            input=message, capture_output=True, pass_fds=fds, timeout=10,
++        )
++        return res.returncode == 0 and res.stdout.strip() == b"Verified OK"
++    except (OSError, subprocess.SubprocessError) as err:
++        log(f"approval: openssl failed: {err}")
++        return False
++    finally:
++        for fd in fds:
++            os.close(fd)
++
++
++def check_approval(headers, method: str, path: str, raw: bytes) -> None:
++    """Raise Refused unless this loopback request is signed well, or unsigned in verify mode."""
++    mode, key = approval_settings()
++    sig, stamp, nonce = (headers.get(h, "") for h in ("X-Board-Signature", "X-Board-Timestamp", "X-Board-Nonce"))
++    if not (sig or stamp or nonce):
++        if mode == "enforce":
++            raise Refused(403, "unsigned", "This needs Touch ID from the Mac app. Nothing was sent.")
++        log(f"approval: unsigned {path} allowed in verify mode")
++        return
++    if not key:
++        raise Refused(403, "no_key", "No app key is pinned on the server (board_approval_key). Nothing was sent.")
++    try:
++        t = int(stamp)
++    except ValueError:
++        t = 0
++    if abs(time.time() - t) > APPROVAL_MAX_AGE:
++        raise Refused(403, "stale", "The approval is more than 60 seconds old. Nothing was sent. Try again.")
++    if not re.fullmatch(r"[A-Za-z0-9_-]{16,64}", nonce):
++        raise Refused(403, "signature", "The signature was refused (bad nonce). Nothing was sent.")
++    message = "\n".join([APPROVAL_VERSION, method, path, str(t), nonce, hashlib.sha256(raw).hexdigest()]).encode()
++    if not verify_signature(key, message, sig):
++        raise Refused(403, "signature", "The signature was refused. Nothing was sent.")
++    if not fresh_nonce(nonce, t):
++        raise Refused(403, "replay", "This approval was already used. Nothing was sent.")
++    log(f"approval: signed {path} verified")
++
++
++def write_token_file() -> None:
++    """The per-start token, for the Mac app. Only Kade's user can read it."""
++    fl.STATE.mkdir(parents=True, exist_ok=True)
++    tmp = TOKEN_FILE.with_suffix(".tmp")
++    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
++    with os.fdopen(fd, "w") as f:
++        f.write(TOKEN)
++    os.chmod(tmp, 0o600)
++    tmp.replace(TOKEN_FILE)
++
++
++def own_address(ip: str, bind_ip: str) -> bool:
++    """True when ip belongs to this Mac: loopback, the bind address, or any address it can bind."""
++    try:
++        addr = ipaddress.ip_address(ip)
++    except ValueError:
++        return False
++    if addr.is_loopback or addr.is_unspecified or ip == bind_ip:
++        return True
++    with socket.socket(socket.AF_INET6 if addr.version == 6 else socket.AF_INET, socket.SOCK_DGRAM) as s:
++        try:
++            s.bind((ip, 0))
++            return True
++        except OSError:
++            return False
++
++
+ # ---------- HTTP ----------
+ 
+ 
+@@ -796,7 +969,9 @@
+                 claude_usage = json.loads((ROOT / "out" / "board" / "claude-usage.json").read_text())
+             except (OSError, ValueError):
+                 claude_usage = None
+-            return self._json(200, {"cards": all_cards(), "now": fl.now(), "watcher_last_run": last_run, "attack": attack, "replying": open_replies(), "claude_usage": claude_usage})
++            mode, _ = approval_settings()
++            return self._json(200, {"cards": all_cards(), "now": fl.now(), "watcher_last_run": last_run, "attack": attack, "replying": open_replies(), "claude_usage": claude_usage,
++                                    "api_version": API_VERSION, "approval": {"mode": mode, "signed_choices": SIGNED_CHOICES}})
+         if self.path == "/api/chat":
+             return self._json(200, {"messages": chat_read()})
+         if self.path.startswith("/api/upload?"):
+@@ -832,10 +1007,17 @@
+             return self._json(404, {"error": "not found"})
+         try:
+             length = min(int(self.headers.get("Content-Length", "0")), MAX_BODY)
+-            body = json.loads(self.rfile.read(length) or b"{}")
++            raw = self.rfile.read(length)
++            body = json.loads(raw or b"{}")
+             cid, action = m.groups()
++            # The loopback listener serves this Mac. The remote listener (the phone) has no Touch ID.
++            if getattr(self.server, "remote_only", None) is None and needs_approval(action, body):
++                check_approval(self.headers, "POST", self.path, raw)
+             result = do_send(cid, body) if action == "send" else do_action(cid, action, body)
+             self._json(200, result)
++        except Refused as err:
++            log(f"approval refused on {self.path}: {err.reason}")
++            self._json(err.status, {"error": str(err), "refused": err.reason})
+         except LookupError as err:
+             self._json(404, {"error": str(err)})
+         except ValueError as err:
+@@ -848,6 +1030,7 @@
+ def main():
+     fl.CARDS.mkdir(parents=True, exist_ok=True)
+     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
++    write_token_file()
+     log(f"listening on http://127.0.0.1:{PORT}")
+     _start_remote_listener()
+     srv.serve_forever()
+@@ -860,6 +1043,10 @@
+     clients = set(cfg.get("board_remote_clients", []))
+     if not bind_ip or not clients:
+         return
++    own = sorted(c for c in clients if own_address(c, bind_ip))
++    if own:  # touchid patch: this Mac would skip its own signature checks through the phone listener
++        log(f"remote listener not started: board_remote_clients holds this Mac's own address {own}")
++        return
+ 
+     def run():
+         while True:
