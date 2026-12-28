@@ -10,7 +10,7 @@ bench/results/*
 docs/screens/
 docs/*.png
 TRIAL-RESULTS.md
-KADE-FIRST-RUN.md
+FIRST-RUN.md
 # Secrets and the local leak-check denylist never go in.
 .env
 .env.*
