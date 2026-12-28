@@ -43,7 +43,7 @@ struct ActionsModelTests {
         #expect(m.actions.message(.drafts("c")) == nil)
     }
 
-    /// Kade's note from the Phase 4 check: no confirm sheets, a choice acts at once.
+    /// The user's note from the Phase 4 check: no confirm sheets, a choice acts at once.
     @Test func aChoiceFromTheKeyboardActsAtOnce() async throws {
         let m = try BoardModelTests().model()
         var chosen: [CardAction] = []
@@ -64,7 +64,7 @@ struct ActionsModelTests {
         #expect(m.actions.message(.composer(.chat)) == Conversation.notDeliveredInChat)
     }
 
-    /// Between the send's answer and the fetch that brings Kade's message, the dots stay.
+    /// Between the send's answer and the fetch that brings the user's message, the dots stay.
     @Test func theDotsHoldUntilTheBoardHasTheMessage() async throws {
         let m = try BoardModelTests().model()
         m.actions.chatRunner = { _, _ in .done(.init(ok: true)) }

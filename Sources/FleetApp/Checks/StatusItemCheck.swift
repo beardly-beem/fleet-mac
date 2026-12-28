@@ -3,7 +3,7 @@ import AppKit
 /// Chloe's menu bar item as the app makes it at launch: it is in the system status bar, visible
 /// and on screen (a new item starts near the right, never in a menu bar tool's hidden part),
 /// with Chloe's picture and a menu, under its own name. The check's item has a check name, and
-/// no check or trial build uses the app's name, so a check run can never move or hide Kade's item.
+/// no check or trial build uses the app's name, so a check run can never move or hide the user's item.
 @MainActor
 struct StatusItemCheck {
     func run(into report: inout CheckReport) async throws {

@@ -12,7 +12,7 @@ final class ActionStore {
     private let client: BoardClient
     private let signer: any ApprovalSigner
     private let refresh: () async -> Void
-    /// The board as the app shows it. A send signs the hashes of the drafts Kade saw, so the
+    /// The board as the app shows it. A send signs the hashes of the drafts the user saw, so the
     /// server refuses one that changed under him. After saving edits it reads the board again,
     /// since the saved text is what he saw in the boxes.
     var seen: () -> BoardSnapshot? = { nil }

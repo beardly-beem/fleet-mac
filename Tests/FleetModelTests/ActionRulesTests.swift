@@ -50,7 +50,7 @@ struct ActionRulesTests {
 
     private static let slack = card(#""draft": {"kind": "slack", "body": "long body"}"#)
 
-    @Test func aRewriteUnderAnEditWaitsForKadesPick() {
+    @Test func aRewriteUnderAnEditWaitsForUsersPick() {
         var e = DraftEdits()
         e.set(.body, "long body, edited", on: Self.slack)
         #expect(!e.changedOnBoard(nil, on: Self.slack))
@@ -81,7 +81,7 @@ struct ActionRulesTests {
         let several = Self.card(#""drafts": [{"kind": "slack", "body": "short"}]"#)
         let aside = e.pruned(on: several)
         #expect(aside.setAside == "long body, edited" && aside.saves(on: several).isEmpty && !aside.changedOnBoard(before: .all, on: several))
-        #expect(aside.pruned(on: several).setAside == "long body, edited", "it stays until Kade discards it")
+        #expect(aside.pruned(on: several).setAside == "long body, edited", "it stays until the user discards it")
         var gone = aside
         gone.discardSetAside()
         #expect(gone.isEmpty)

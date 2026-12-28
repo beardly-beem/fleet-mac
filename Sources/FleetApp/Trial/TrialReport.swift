@@ -4,7 +4,7 @@ import Foundation
 enum TrialMode: String, Codable, Sendable {
     /// No prompts: reads permission state, creates or reloads the key, registers the hotkey.
     case quiet
-    /// Kade's first run: asks for notifications, signs with Touch ID, waits for the hotkey.
+    /// The user's first run: asks for notifications, signs with Touch ID, waits for the hotkey.
     case first
     /// The run after a rebuild: permission and key must still be there, one Touch ID.
     case rebuild

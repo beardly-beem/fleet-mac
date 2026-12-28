@@ -52,7 +52,7 @@ struct CardDecodingTests {
         let task = try #require(byID["fx-choice-task"])
         #expect(task.choices == ["Approve plan", "Cancel"] && task.task == "tk_00aa11")
         #expect(task.patch == "out/patches/sample-patch.py" && task.patchSHA256?.count == 64 && task.patchArgs == ["--dry-run"])
-        #expect(task.onto?.branch == "kade/abc-1000-sample" && task.onto?.pr?.hasPrefix("https://") == true)
+        #expect(task.onto?.branch == "user/abc-1000-sample" && task.onto?.pr?.hasPrefix("https://") == true)
         #expect(task.owner?.session == "events" && task.thread?.first?.text.isEmpty == false)
         #expect(task.project?.name == "Sample rollout" && task.project?.url == nil)
         let snoozed = try #require(byID["fx-snoozed"])
@@ -78,7 +78,7 @@ struct CardDecodingTests {
 
     @Test func chatDecodes() throws {
         let log = try JSONDecoder().decode(ChatLog.self, from: Fixtures.data("api/chat.json"))
-        #expect(log.messages.map(\.from) == [.known(.kade), .known(.chloe), .known(.kade)])
+        #expect(log.messages.map(\.from) == [.known(.user), .known(.chloe), .known(.user)])
         #expect(log.messages[2].files?.count == 1)
     }
 }

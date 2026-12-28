@@ -1,6 +1,6 @@
 import Foundation
 
-/// What Kade does with a prep banner.
+/// What the user does with a prep banner.
 public enum PrepBannerAction: Hashable, Sendable {
     /// Opens the prep card. The banner goes.
     case view
@@ -9,7 +9,7 @@ public enum PrepBannerAction: Hashable, Sendable {
     case dismiss
 }
 
-/// The in-app banners for meetings whose prep alert is due, and what Kade did with each. A banner
+/// The in-app banners for meetings whose prep alert is due, and what the user did with each. A banner
 /// shows from the alert time (15 minutes before the start) until he views or dismisses it, or
 /// until 15 minutes into the meeting. A snooze hides it for 5 or 10 minutes. Saved, so a relaunch
 /// keeps them, and keyed by card and start, so a moved meeting is a new banner.

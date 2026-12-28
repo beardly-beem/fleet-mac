@@ -192,7 +192,7 @@ struct DraftsView: View {
         }
     }
 
-    /// The board's text moved on under Kade's edits. Send and Save wait for his pick.
+    /// The board's text moved on under the user's edits. Send and Save wait for his pick.
     private func changedNotice(_ item: CardDetail.DraftItem) -> some View {
         notice {
             Text("Draft changed on the board").font(Fonts.body.weight(.semibold))
@@ -206,7 +206,7 @@ struct DraftsView: View {
         }
     }
 
-    /// Kade's edits to a draft that is gone from the card. They are never saved.
+    /// The user's edits to a draft that is gone from the card. They are never saved.
     private func setAsideNotice(_ mine: String) -> some View {
         notice {
             Text("Draft changed on the board").font(Fonts.body.weight(.semibold))

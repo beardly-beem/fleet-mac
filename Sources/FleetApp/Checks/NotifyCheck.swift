@@ -74,7 +74,7 @@ struct NotifyCheck {
         report.expect(quiet.isEmpty && statuses == ["snoozed", "done"], "snoozed and closed cards stay quiet",
                       "both on the board as \(statuses), each with a reply from Chloe, \(quiet.count) notices for them")
 
-        // What Kade is reading as it lands posts nothing: a chat reply with the chat in front, a
+        // What the user is reading as it lands posts nothing: a chat reply with the chat in front, a
         // card reply with that card open. A reply on another card still posts, and both count as seen.
         let before = log.posted.count
         attention.inFront = { .chat }
@@ -94,7 +94,7 @@ struct NotifyCheck {
         try await Task.sleep(for: .milliseconds(500))
         let posted = log.posted.dropFirst(before).map(\.request.identifier)
         let stillUnseen = attention.needsYou().filter { $0.target == .chat || ($0.target == .card("nt-new") && $0.kind.contains("replied")) }
-        report.expect(posted == ["reply|nt-new|\(elsewhereAt)"] && stillUnseen.isEmpty, "a reply Kade is reading posts nothing",
+        report.expect(posted == ["reply|nt-new|\(elsewhereAt)"] && stillUnseen.isEmpty, "a reply the user is reading posts nothing",
                       "with the chat in front its reply posted nothing, a reply on another card posted, with that card open its reply posted nothing; posted \(posted), \(stillUnseen.count) of them left unseen")
         attention.inFront = { nil }
         attention.showing = { nil }

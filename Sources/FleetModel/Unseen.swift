@@ -1,6 +1,6 @@
 import Foundation
 
-/// New cards and Chloe's replies that Kade has not opened in the app yet: the badge count, and
+/// New cards and Chloe's replies that the user has not opened in the app yet: the badge count, and
 /// the newest of them at the top of the menu bar menu.
 public struct Unseen: Codable, Equatable, Sendable {
     /// Event key to where opening it happens.
@@ -8,7 +8,7 @@ public struct Unseen: Codable, Equatable, Sendable {
     /// Event key to when it arrived, as a running number: higher is newer.
     private var order: [String: Int] = [:]
     private var next = 0
-    /// What Kade marked read that would otherwise stay on the list: a card waiting on him, by
+    /// What the user marked read that would otherwise stay on the list: a card waiting on him, by
     /// the card's `updated` stamp when he marked it, and a stale watcher (key `stale`) by its
     /// last run. A changed stamp brings it back.
     private var read: [String: String] = [:]
@@ -59,7 +59,7 @@ public struct Unseen: Codable, Equatable, Sendable {
         }
     }
 
-    /// Kade marked one bell item read. An unseen item goes, as if opened. Its card, if it waits
+    /// The user marked one bell item read. An unseen item goes, as if opened. Its card, if it waits
     /// on him, or a stale watcher, stays off the list until it changes.
     public mutating func markRead(_ entry: Entry, board: BoardSnapshot?) {
         items[entry.key] = nil
@@ -80,7 +80,7 @@ public struct Unseen: Codable, Equatable, Sendable {
     private static func stamp(_ card: Card) -> String { card.updated ?? card.created }
     private static func stamp(stale board: BoardSnapshot?) -> String { board?.watcherLastRun ?? "never" }
 
-    /// One item that needs Kade, as the menu bar menu and the title bar bell list it.
+    /// One item that needs the user, as the menu bar menu and the title bar bell list it.
     public struct Entry: Equatable, Sendable {
         /// Which item it is, for marking it read: its event key, `waiting|<card>` or `stale`.
         public var key: String
@@ -92,7 +92,7 @@ public struct Unseen: Codable, Equatable, Sendable {
         public var target: BoardTarget?
     }
 
-    /// What needs Kade: the unseen items, newest first, then the open cards that wait on him
+    /// What needs the user: the unseen items, newest first, then the open cards that wait on him
     /// whatever he has seen (a failed send, a failing watcher source or check, a choice to
     /// make), newest first, then a stale watcher. A card shows once.
     public func needsYou(board: BoardSnapshot?, chat: [ChatMessage], now: Date) -> [Entry] {
@@ -121,7 +121,7 @@ public struct Unseen: Codable, Equatable, Sendable {
         return entries
     }
 
-    /// Why an open card waits on Kade even once seen, or nil when it does not.
+    /// Why an open card waits on the user even once seen, or nil when it does not.
     static func waitingKind(_ card: Card) -> String? {
         if card.status == .known(.failed) || (card.drafts ?? []).contains(where: { $0.status == .known(.failed) }) { return "Send failed" }
         if card.source == .known(.watcher) { return "Watcher or check failing" }

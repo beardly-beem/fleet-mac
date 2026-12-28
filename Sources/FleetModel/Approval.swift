@@ -17,7 +17,7 @@ public enum SendScope: Equatable, Sendable {
     case all
 }
 
-/// The body of a signed send: which drafts, and the hash of each one as Kade was shown it.
+/// The body of a signed send: which drafts, and the hash of each one as the user was shown it.
 /// The server refuses the send when a draft no longer has that hash.
 public struct SendRequest: Equatable, Sendable, Encodable {
     public var scope: SendScope
@@ -48,7 +48,7 @@ public struct SendRequest: Equatable, Sendable, Encodable {
     }
 }
 
-/// Why an approval did not go through. Each has its own message for Kade. Nothing was sent.
+/// Why an approval did not go through. Each has its own message for the user. Nothing was sent.
 public enum ApprovalRefusal: Error, Equatable, Sendable {
     case touchIDCancelled
     case touchIDFailed(String)

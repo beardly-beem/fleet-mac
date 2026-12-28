@@ -4,11 +4,11 @@ import Testing
 
 struct StopTests {
     @Test func stopShowsWhileTheDotsOrQueuedShow() throws {
-        let fromKade = try JSONDecoder().decode([ChatMessage].self, from: Data(#"[{"id":"a","at":"2026-12-07T00:00:00Z","from":"kade","text":"hi"}]"#.utf8))
+        let fromUser = try JSONDecoder().decode([ChatMessage].self, from: Data(#"[{"id":"a","at":"2026-12-07T00:00:00Z","from":"user","text":"hi"}]"#.utf8))
         let fromChloe = try JSONDecoder().decode([ChatMessage].self, from: Data(#"[{"id":"b","at":"2026-12-07T00:00:00Z","from":"chloe","text":"hi"}]"#.utf8))
-        #expect(StopTarget.target(.chat, cardID: nil, chat: fromKade, replying: [:]) == .chat)
+        #expect(StopTarget.target(.chat, cardID: nil, chat: fromUser, replying: [:]) == .chat)
         #expect(StopTarget.target(.chat, cardID: nil, chat: fromChloe, replying: [:]) == nil)
-        #expect(StopTarget.target(.card("c1"), cardID: "c1", chat: fromKade, replying: ["c1": false]) == .note(cardID: "c1"))
+        #expect(StopTarget.target(.card("c1"), cardID: "c1", chat: fromUser, replying: ["c1": false]) == .note(cardID: "c1"))
         #expect(StopTarget.target(.card("c1"), cardID: "c1", chat: [], replying: ["c1": true]) == nil)
         #expect(StopTarget.target(.card("c1"), cardID: "c1", chat: [], replying: [:]) == nil)
     }

@@ -34,7 +34,7 @@ struct BellCheck {
 
         let standing = model.needsYou.map(\.kind)
         report.expect(model.needsYou == attention.needsYou() && standing.contains("Waiting on your choice"),
-                      "the bell lists the cards that wait on Kade", "\(model.needsYou.count) items: \(Set(standing).sorted())")
+                      "the bell lists the cards that wait on the user", "\(model.needsYou.count) items: \(Set(standing).sorted())")
 
         try sandbox.dropCard(id: "bell-new", title: "A card for the bell")
         try sandbox.appendChat(["id": "bell-chat", "at": Date().formatted(.iso8601), "from": "chloe", "text": "A reply for the bell", "files": []])

@@ -18,7 +18,7 @@ struct CardRewriteCheck {
         defer { stop.cancel() }
 
         // Each case at the top of the card, half way down and at the bottom (where the draft is):
-        // a lazy stack lays out the rows near the visible part, so where Kade is scrolled matters.
+        // a lazy stack lays out the rows near the visible part, so where the user is scrolled matters.
         for (base, before, after) in Self.cases() {
           for height in [820.0, 1100] {
           rig.native.window.setContentSize(NSSize(width: 1280, height: height))
@@ -36,7 +36,7 @@ struct CardRewriteCheck {
             default: break
             }
             try await settle(rig)
-            // As Kade did: a Tell Chloe note, so the log shows it and Chloe's dots, then her
+            // As the user did: a Tell Chloe note, so the log shows it and Chloe's dots, then her
             // rewrite of the card lands while they show.
             model.actions.setText("Make it a reply in the thread.", for: .card(id))
             await model.actions.sendMessage(.card(id), toCard: id)
@@ -59,7 +59,7 @@ struct CardRewriteCheck {
           }
         }
 
-        // Kade's second freeze: a plain 20 s refetch of 343 cards on the Now view, with a long
+        // The user's second freeze: a plain 20 s refetch of 343 cards on the Now view, with a long
         // card selected and nothing edited. A board that size, the long card open on Now, and
         // 24 refetches: every other one changes the card's text, the rest change nothing.
         for i in 0..<340 {
@@ -92,7 +92,7 @@ struct CardRewriteCheck {
                       "half change the card, half change nothing: \(unsettled.isEmpty ? "all settled" : "unsettled \(unsettled)"), \(idleUpdates) text run updates on the unchanged ones, the card stays open")
     }
 
-    /// The synthetic card, and Kade's real one when it is on this Mac (read at run time, never committed).
+    /// The synthetic card, and the user's real one when it is on this Mac (read at run time, never committed).
     static func cases() -> [(String, [String: Any], [String: Any])] {
         let found = (1...3).map { "Paragraph \($0) of what I found, long enough to wrap across a couple of lines in the detail column, with **bold** and a `code span`." }
             .joined(separator: "\n\n")
@@ -102,7 +102,7 @@ struct CardRewriteCheck {
         let before: [String: Any] = [
             "effort": "quick", "background": "Background for the notetaker question.", "found": found, "recommendation": "Send the reply.",
             "draft": ["kind": "slack", "channel_id": "C0EXAMPLE1", "channel_label": "#eng-notetaker", "body": reply],
-            "thread": [["at": "2026-12-08T18:30:00Z", "text": "Kade: make it a thread reply"]],
+            "thread": [["at": "2026-12-08T18:30:00Z", "text": "User: make it a thread reply"]],
         ]
         var after = before
         after["draft"] = NSNull()
@@ -110,7 +110,7 @@ struct CardRewriteCheck {
         after["drafts"] = [["kind": "slack", "label": "Reply in the thread", "channel_id": "C0EXAMPLE1", "channel_label": "#eng-notetaker",
                             "thread_ts": "1765218000.123456", "body": reply]]
         after["details_for_thread"] = reply
-        after["thread"] = [["at": "2026-12-08T18:30:00Z", "text": "Kade: make it a thread reply"],
+        after["thread"] = [["at": "2026-12-08T18:30:00Z", "text": "User: make it a thread reply"],
                            ["at": "2026-12-08T18:40:00Z", "text": "Chloe: Done, it now replies under the post."]]
         // The draft read-only after the rewrite, as a sent or sending card shows it: its body
         // becomes selectable text.

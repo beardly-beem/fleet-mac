@@ -12,7 +12,7 @@ scripts/bundle.sh --dest "$dest" | grep -E "error|warning|Installed"
 # The check copy must never be the real Chloe: its own bundle id and no chloe:// scheme.
 info="$dest/Chloe.app/Contents/Info.plist"
 id="$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$info")"
-if [[ "$id" != com.kadebeem.chloe.check.* ]] \
+if [[ "$id" != com.example.chloe.check.* ]] \
    || /usr/libexec/PlistBuddy -c "Print CFBundleURLTypes" "$info" >/dev/null 2>&1; then
   echo "FAIL  the check copy has the real app's identity (bundle id $id, or a chloe:// scheme)" >&2
   exit 1

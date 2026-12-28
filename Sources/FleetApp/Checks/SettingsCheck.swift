@@ -8,7 +8,7 @@ import Sandbox
 import UserNotifications
 
 /// Every setting takes effect without a relaunch, through the same controller the app uses,
-/// against a sandbox board. Hotkeys use probe keys (F18 and F19) so no key Kade types is taken,
+/// against a sandbox board. Hotkeys use probe keys (F18 and F19) so no key the user types is taken,
 /// and starting at login is played by a stand-in: the check never touches the real login items.
 @MainActor
 struct SettingsCheck {

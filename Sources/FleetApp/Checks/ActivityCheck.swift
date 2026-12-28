@@ -4,7 +4,7 @@ import FleetUI
 import Foundation
 
 /// A card's Activity: a card with board log lines shows an "Activity" header with its count,
-/// folded, and its lines (newest first, without Kade's own notes) only once it is
+/// folded, and its lines (newest first, without the user's own notes) only once it is
 /// unfolded. A click on the header folds and unfolds it, and it stays unfolded on the next card.
 @MainActor
 struct ActivityCheck {
@@ -15,8 +15,8 @@ struct ActivityCheck {
         defer { rig.stop() }
         let model = rig.model, window = rig.native.window
         let log: [[String: String]] = [
-            ["at": "2026-12-10T16:47:26Z", "what": "Kade chose: Draft it from the notes"],
-            ["at": "2026-12-10T16:50:00Z", "what": "Kade: a note that belongs to Tell Chloe"],
+            ["at": "2026-12-10T16:47:26Z", "what": "The user chose: Draft it from the notes"],
+            ["at": "2026-12-10T16:50:00Z", "what": "User: a note that belongs to Tell Chloe"],
             ["at": "2026-12-10T17:02:10Z", "what": "edited"],
         ]
         _ = try rig.sandbox.dropCard(id: Self.cardID, title: "A card with activity", extra: ["background": "Some background."])
@@ -25,12 +25,12 @@ struct ActivityCheck {
         try await waitUntil("the card on the board") { model.lists?.card(Self.cardID) != nil }
         model.show(.everything)
         model.open(card: Self.cardID)
-        // Tell Chloe shows Kade's note, so it is closed and only the card is read.
+        // Tell Chloe shows the user's note, so it is closed and only the card is read.
         model.showInspector = false
         func settle() async throws { for _ in 0..<10 { try await Task.sleep(for: .milliseconds(20)); rig.render() } }
         try await settle()
 
-        let chose = "Kade chose: Draft it from the notes"
+        let chose = "The user chose: Draft it from the notes"
         let note = "a note that belongs to Tell Chloe"
         if let dir = ProcessInfo.processInfo.environment["CHLOE_SHOTS_DIR"] {
             try Snapshot.write(try Snapshot.image(window), to: URL(fileURLWithPath: dir).appending(path: "activity-folded.png"))
@@ -48,8 +48,8 @@ struct ActivityCheck {
             return
         }
         report.expect(newest.minY > older.minY && shown.keys.allSatisfy { !$0.contains(note) },
-                      "unfolded, it lists the lines newest first, without Kade's notes",
-                      "edited above the choice: \(newest.minY > older.minY), Kade's note left out: \(shown.keys.allSatisfy { !$0.contains(note) })")
+                      "unfolded, it lists the lines newest first, without the user's notes",
+                      "edited above the choice: \(newest.minY > older.minY), the user's note left out: \(shown.keys.allSatisfy { !$0.contains(note) })")
         let header = NSPoint(x: newest.minX + 40, y: newest.maxY + 18)
         if let dir = ProcessInfo.processInfo.environment["CHLOE_SHOTS_DIR"] {
             try Snapshot.write(try Snapshot.image(window), to: URL(fileURLWithPath: dir).appending(path: "activity-open.png"))
@@ -69,7 +69,7 @@ struct ActivityCheck {
         try await settle()
         model.open(card: Self.cardID)
         try await settle()
-        report.expect(Self.lines(in: window)["edited"] != nil, "it stays unfolded when another card opens and Kade comes back",
+        report.expect(Self.lines(in: window)["edited"] != nil, "it stays unfolded when another card opens and the user comes back",
                       "open: \(model.activityOpen)")
     }
 

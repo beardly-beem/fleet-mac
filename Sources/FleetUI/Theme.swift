@@ -70,7 +70,7 @@ public final class TextScale {
 }
 
 /// SF Pro for each role, all scaled from the card text's size (`TextSize`), so nothing stays
-/// fixed when Kade zooms. Sizes at the default step: card text 15, list titles 14, secondary
+/// fixed when the user zooms. Sizes at the default step: card text 15, list titles 14, secondary
 /// text 13, meta 12.
 @MainActor
 public enum Fonts {
@@ -99,7 +99,7 @@ public enum Fonts {
     public static var searchField: Font { .system(size: size(19)) }
 }
 
-/// The SF Symbol for an item that needs Kade, in the bell and the menu bar menu.
+/// The SF Symbol for an item that needs the user, in the bell and the menu bar menu.
 public extension Unseen.Entry {
     var symbol: String {
         switch target {

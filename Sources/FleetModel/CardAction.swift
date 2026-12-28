@@ -1,6 +1,6 @@
 import Foundation
 
-/// One thing Kade does to a card, as `POST /api/cards/<id>/<action>` takes it.
+/// One thing the user does to a card, as `POST /api/cards/<id>/<action>` takes it.
 public enum CardAction: Equatable, Sendable {
     case save(DraftSave)
     /// Edits not yet saved go first, then the send, as on the web board.
@@ -52,7 +52,7 @@ public enum CardAction: Equatable, Sendable {
     }
 }
 
-/// Kade's edits to a draft, as the web board saves them. Address lists go as the typed text,
+/// The user's edits to a draft, as the web board saves them. Address lists go as the typed text,
 /// and the server splits them on commas.
 public enum DraftSave: Hashable, Sendable {
     /// A card's single draft. `email` holds To, Cc, Bcc and Subject for a new email.
@@ -62,7 +62,7 @@ public enum DraftSave: Hashable, Sendable {
 
     public struct EmailFields: Hashable, Sendable {
         public var to, cc, subject: String
-        /// Nil when the draft has no Bcc and Kade added none, so the save is the web board's.
+        /// Nil when the draft has no Bcc and the user added none, so the save is the web board's.
         public var bcc: String?
         public init(to: String, cc: String, bcc: String? = nil, subject: String) {
             self.to = to

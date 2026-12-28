@@ -20,7 +20,7 @@
     "--dry-run"
   ],
   "onto": {
-    "branch": "kade/abc-1000-sample",
+    "branch": "user/abc-1000-sample",
     "lease": "abc1234",
     "pr": "https://github.com/Example-Org/sample/pull/103"
   },

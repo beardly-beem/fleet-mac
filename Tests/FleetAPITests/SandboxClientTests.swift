@@ -68,7 +68,7 @@ struct SandboxClientTests {
     }
 }
 
-/// Plays Kade pressing Cancel on the Touch ID sheet.
+/// Plays the user pressing Cancel on the Touch ID sheet.
 private struct CancellingSigner: ApprovalSigner {
     func sign(_ message: Data, reason: String) async throws -> Data {
         throw ApprovalRefusal.touchIDCancelled

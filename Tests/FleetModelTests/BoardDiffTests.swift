@@ -9,7 +9,7 @@ struct BoardEventsTests {
             BoardSamples.card("b", status: "failed", extra: #", "log": [{"at": "2026-12-07T11:30:00Z", "what": "send failed"}]"#),
             BoardSamples.card("c", extra: #", "drafts": [{"kind": "text", "body": "x"}, {"kind": "slack", "body": "y", "status": "failed"}]"#),
         ])
-        let chat = BoardSamples.chat([("m1", "kade"), ("m2", "chloe")])
+        let chat = BoardSamples.chat([("m1", "user"), ("m2", "chloe")])
         let events = Set(BoardEvents.current(board: board, chat: chat, now: BoardSamples.noon))
         #expect(events == [
             .newCard(card: "a"), .cardReply(card: "a", at: "2026-12-07T11:00:00Z"),
@@ -80,8 +80,8 @@ struct BoardDiffTests {
         #expect(diff.absorb([.watcherStale(lastRun: "t2")], cardsOnBoard: []) == [.watcherStale(lastRun: "t2")])
     }
 
-    /// A reply on the chat or card in front of Kade is read as it lands; anything else is not.
-    @Test func aReplyOnWhatKadeIsLookingAtIsRead() {
+    /// A reply on the chat or card in front of the user is read as it lands; anything else is not.
+    @Test func aReplyOnWhatUserIsLookingAtIsRead() {
         #expect(BoardEvent.chloeChat(message: "m").isRead(lookingAt: .chat))
         #expect(BoardEvent.cardReply(card: "a", at: "t").isRead(lookingAt: .card("a")))
         #expect(!BoardEvent.cardReply(card: "a", at: "t").isRead(lookingAt: .card("b")))

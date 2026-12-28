@@ -2,7 +2,7 @@ import FleetModel
 import Foundation
 import Observation
 
-/// What the native board's actions hold between clicks: what runs, the lines to show, Kade's
+/// What the native board's actions hold between clicks: what runs, the lines to show, the user's
 /// unsaved draft edits and the unsent text and files of each conversation. The work goes out
 /// through `runner` and `chatRunner`, so the views never talk to the server.
 @MainActor
@@ -15,7 +15,7 @@ public final class ActionsModel {
         case composer(Conversation)
     }
 
-    /// One box to Chloe: what Kade typed and attached, and whether it is on its way.
+    /// One box to Chloe: what the user typed and attached, and whether it is on its way.
     public struct Composer: Equatable, Sendable {
         public var text = ""
         public var files: [Attachment] = []
@@ -27,16 +27,16 @@ public final class ActionsModel {
     public private(set) var messages: [Slot: String] = [:]
     public private(set) var edits: [String: DraftEdits] = [:]
     public private(set) var composers: [Conversation: Composer] = [:]
-    /// Kade's note on its way, shown in its log at once, until the board's copy arrives.
+    /// The user's note on its way, shown in its log at once, until the board's copy arrives.
     public private(set) var pending: [Conversation: Message] = [:]
 
-    /// A log with Kade's note on its way at the end, unless the log has it already.
+    /// A log with the user's note on its way at the end, unless the log has it already.
     public func withPending(_ log: [Message], for c: Conversation) -> [Message] {
         guard let note = pending[c], onItsWay(log, for: c) else { return log }
         return log + [note]
     }
 
-    /// Kade's note is sent and the board's log does not hold it yet.
+    /// The user's note is sent and the board's log does not hold it yet.
     func onItsWay(_ log: [Message], for c: Conversation) -> Bool {
         guard let note = pending[c] else { return false }
         return !log.contains { $0.isCopy(of: note) }
@@ -108,22 +108,22 @@ public final class ActionsModel {
         }
     }
 
-    /// Whether the board's text of the single draft (nil) or item `index` moved on under Kade's edits.
+    /// Whether the board's text of the single draft (nil) or item `index` moved on under the user's edits.
     public func changedOnBoard(_ index: Int?, on card: Card) -> Bool {
         edits[card.id]?.changedOnBoard(index, on: card) ?? false
     }
 
-    /// Use new: the item shows the board's text and Kade's edits to it go.
+    /// Use new: the item shows the board's text and the user's edits to it go.
     public func useNew(_ card: Card, index: Int?) {
         update(card.id) { $0.useServed(index) }
     }
 
-    /// Keep mine: Kade's edits stay, to be saved and sent over the board's new text.
+    /// Keep mine: The user's edits stay, to be saved and sent over the board's new text.
     public func keepMine(_ card: Card, index: Int?) {
         update(card.id) { $0.keepMine(index, on: card) }
     }
 
-    /// Kade's edits to a draft that is gone from the card.
+    /// The user's edits to a draft that is gone from the card.
     public func setAside(_ cardID: String) -> String? { edits[cardID]?.setAside }
 
     public func discardSetAside(_ cardID: String) {
@@ -136,7 +136,7 @@ public final class ActionsModel {
         edits[cardID] = e.isEmpty ? nil : e
     }
 
-    /// True, with the line under the drafts, when the scope changed on the board and Kade has not picked.
+    /// True, with the line under the drafts, when the scope changed on the board and the user has not picked.
     private func mustPick(_ card: Card, _ scope: SendScope) -> Bool {
         guard edits[card.id]?.changedOnBoard(before: scope, on: card) == true else { return false }
         messages[.drafts(card.id)] = DraftEdits.pickFirst
@@ -227,7 +227,7 @@ public final class ActionsModel {
                 if self?.pending[c] == note { self?.pending[c] = nil }
             }
         default:
-            // Not sent: the note goes back in the box, unless Kade has typed a new one.
+            // Not sent: the note goes back in the box, unless the user has typed a new one.
             pending[c] = nil
             if composers[c]?.text.isEmpty != false, composers[c]?.files.isEmpty != false {
                 composers[c, default: Composer()].text = box.text

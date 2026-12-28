@@ -8,7 +8,7 @@ Signed approvals for the Mac app. Ships in verify mode, so nothing changes for t
 
 What it changes in `board/server.py`:
 
-- At start, after the port is bound, it writes the per-start write key to `state/board-token` with mode 600, so only Kade's user can read it. The page still carries the same key, as today.
+- At start, after the port is bound, it writes the per-start write key to `state/board-token` with mode 600, so only the user's account can read it. The page still carries the same key, as today.
 - `GET /api/cards` gains `api_version` (1), `approval` (the mode and the choices that need a signature) and a `draft_sha256` on every draft.
 - On the loopback listener only, every send and the choices Approve plan, Push and open draft PR, Force-push onto my PR and Apply patch are checked when they carry a signature. The signature is ECDSA P-256 over the six-line text in the app's `ApprovalMessage`, checked with `/usr/bin/openssl` against the key pinned in `board_approval_key`.
 - It refuses a signature older than 60 seconds, a reused nonce and a send whose `draft_sha256` no longer matches the draft. Refusals answer 403 or 409 with `refused` set to `signature`, `stale`, `replay`, `draft_changed`, `unsigned` or `no_key`, and nothing is sent.
@@ -108,13 +108,13 @@ cd ~/fleet && patch -R -p1 < ~/fleet-mac/patches/board-page-projects.patch
 
 ## board-server-stop.patch and fleetlib-interrupt-chat.patch
 
-The Stop button (Kade's option 3). Tested on the bench sandbox, see Tested below.
+The Stop button (the user's option 3). Tested on the bench sandbox, see Tested below.
 
 What they change:
 
 - `lib/fleetlib.py` gains `interrupt_chat()`. It presses Esc once in the chat pane (role chat) with `rex send-key ... escape` and never touches the events pane. It returns False when the chat pane is not open.
 - `board/server.py` gains `POST /api/chat/stop`. It calls `interrupt_chat()` once and ignores a repeat within 3 seconds, so a double press cannot open Claude Code's rewind menu. The first press after a server start always goes through. The answer is `{"ok": true, "stopped": true}`, or `"repeat": true` for an ignored press.
-- `board/server.py` gains `POST /api/cards/<id>/reply/cancel`. It closes the card's open board/reply events as `no_effect` only when none of them has been delivered, and adds "Kade cancelled a note before Chloe had it" to the card log. It answers 404 when there is no open note, and 409 with `"delivered": true` when Chloe already has it.
+- `board/server.py` gains `POST /api/cards/<id>/reply/cancel`. It closes the card's open board/reply events as `no_effect` only when none of them has been delivered, and adds "The user cancelled a note before Chloe had it" to the card log. It answers 404 when there is no open note, and 409 with `"delivered": true` when Chloe already has it.
 - Both need the board write key, as every write does, and neither needs Touch ID, because nothing goes outward.
 
 Both diffs were made from the live files as they were on 2026-12-07 (board/server.py sha256 0b6742af..., lib/fleetlib.py sha256 a6cddf0e...).

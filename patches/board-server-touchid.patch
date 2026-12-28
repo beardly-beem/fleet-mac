@@ -6,7 +6,7 @@
  Every write needs the per-start token embedded in the page, and the Host header
 -must be this server's own address. Other websites can't trigger a send.
 +must be this server's own address. Other websites can't trigger a send. The token is
-+also written to state/board-token (readable by Kade's user only) for the Mac app.
++also written to state/board-token (readable by the user's account only) for the Mac app.
 +
 +Signed approvals: on the loopback listener, sends and the choices in SIGNED_CHOICES may carry
 +a signature from the Mac app's Touch ID key (board_approval_key in the config). A signed
@@ -34,7 +34,7 @@
  from datetime import datetime, timezone
  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 @@ -46,6 +57,13 @@
- # Kade, 2026-11-30: one click runs a patch the card names (sha256-pinned), or force-pushes a task onto his PR.
+ # The user, 2026-11-30: one click runs a patch the card names (sha256-pinned), or force-pushes a task onto his PR.
  PATCH_CHOICE = "Apply patch"
  PUSH_ONTO_CHOICE = "Force-push onto my PR"
 +# Signed approvals (touchid patch): what the Mac app signs, and how the server checks it.
@@ -58,7 +58,7 @@
 +
 +
 +def draft_sha256(draft: dict) -> str:
-+    """Hash of the draft as it would be sent. The Mac app echoes it to prove what Kade saw."""
++    """Hash of the draft as it would be sent. The Mac app echoes it to prove what the user saw."""
 +    content = {k: v for k, v in draft.items() if k not in DRAFT_STATE_FIELDS}
 +    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 +
@@ -240,7 +240,7 @@
 +
 +
 +def write_token_file() -> None:
-+    """The per-start token, for the Mac app. Only Kade's user can read it."""
++    """The per-start token, for the Mac app. Only the user's account can read it."""
 +    fl.STATE.mkdir(parents=True, exist_ok=True)
 +    tmp = TOKEN_FILE.with_suffix(".tmp")
 +    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

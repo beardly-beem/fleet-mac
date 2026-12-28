@@ -45,7 +45,7 @@ struct LayoutCheck {
             Self.views(in: window.contentView!) { "\(type(of: $0))".contains("SidebarStyleContext") }.first?.frame.width ?? -1
         }
         // First what Tell Chloe does on its own: open in a window this narrow it folds the
-        // sidebar, and closing it unfolds the sidebar again. Kade's own fold is untouched.
+        // sidebar, and closing it unfolds the sidebar again. The user's own fold is untouched.
         let narrow = window.frame.width < BoardLayout.narrowWindow, open = model.inspectorAvailable
         let beside = sidebarWidth()
         model.showInspector = false

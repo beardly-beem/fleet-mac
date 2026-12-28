@@ -4,8 +4,8 @@ import FleetUI
 import Foundation
 
 /// Scrolling up a long real card holds: a card from the running board (read at run time, never
-/// saved) is copied into the sandbox, and in both its body and its Tell Chloe log Kade's finger
-/// scrolls up partway, then lets go. The log must stay where he left it for 3 seconds while the
+/// saved) is copied into the sandbox, and in both its body and its Tell Chloe log the user's finger
+/// scrolls up partway, then lets go. The log must stay where they left it for 3 seconds while the
 /// board refreshes, once with the card file rewritten and once with a new note from Chloe.
 @MainActor
 struct RealCardScrollCheck {
@@ -21,7 +21,7 @@ struct RealCardScrollCheck {
         let rig = try await NativeRig(web: false)
         defer { rig.stop() }
         let model = rig.model, window = rig.native.window
-        window.setContentSize(NSSize(width: 1512, height: 900))  // Kade's window
+        window.setContentSize(NSSize(width: 1512, height: 900))  // the user's window
         var card = real.filter { ["background", "found", "recommendation", "drafts", "draft", "choices", "thread", "project", "created", "source", "effort"].contains($0.key) }
         let title = real["title"] as? String ?? Self.cardID
         func write() throws { _ = try rig.sandbox.dropCard(id: Self.cardID, title: title, extra: card) }
@@ -37,12 +37,12 @@ struct RealCardScrollCheck {
         var refresh = 0
         func refreshes(at tick: Int) async throws {
             switch tick {
-            case 10:  // the card file rewritten as it was: a fetch that changes nothing Kade sees
+            case 10:  // the card file rewritten as it was: a fetch that changes nothing the user sees
                 try write()
             case 30:  // a new note from Chloe on the card
                 var thread = card["thread"] as? [[String: Any]] ?? []
                 refresh += 1
-                thread.append(["at": Date().formatted(.iso8601), "text": "A new note while Kade reads, \(refresh)."])
+                thread.append(["at": Date().formatted(.iso8601), "text": "A new note while the user reads, \(refresh)."])
                 card["thread"] = thread
                 try write()
             case 40:  // a fetch that catches the card file half written, as a plain write can
@@ -57,7 +57,7 @@ struct RealCardScrollCheck {
             await rig.feed.refresh()
         }
 
-        // A trackpad scroll runs as a live scroll (SwiftUI sees Kade's scroll phase). A mouse
+        // A trackpad scroll runs as a live scroll (SwiftUI sees the user's scroll phase). A mouse
         // wheel moves the clip view with no live scroll and no phase.
         let targets: [(String, () -> NSScrollView?)] = [("the card body", { Self.detail(in: window) }), ("Tell Chloe", { ChatScrollCheck.tellChloeLog(in: window) })]
         for wheel in [false, true] {
@@ -105,7 +105,7 @@ struct RealCardScrollCheck {
                     let top = ChatScrollCheck.fromTop(find() ?? scroll)
                     if abs(top - held) > 1 { moves.append("\(tick * 50) ms after letting go: moved \(Int(top - held))") }
                 }
-                report.expect(swing <= 2, "\(what): the content's height holds while Kade scrolls",
+                report.expect(swing <= 2, "\(what): the content's height holds while the user scrolls",
                               "with the same notes it ranged over \(Int(swing)) pt, before and after a new note")
                 report.expect(moves.isEmpty && start - held > 300, "scrolling up \(what) on a long real card holds for 3 s",
                               moves.isEmpty ? "\(Self.cardID) (\(notes) notes): up \(Int(start - held)) points through two fetches, then still for 3 s through four more, one with the card file half written"

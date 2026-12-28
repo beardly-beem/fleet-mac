@@ -125,7 +125,7 @@ public actor BoardClient {
     }
 
     /// Sends or chooses with Touch ID when the server asks for it. The hashes signed are those of
-    /// `seen`, the board Kade looked at, or of the board as the server serves it now when that is
+    /// `seen`, the board the user looked at, or of the board as the server serves it now when that is
     /// not given. Returns nil when no signature is needed, for the caller to post as usual. A
     /// refusal throws `ApprovalRefusal`.
     public func approved(cardID: String, action: String, body: [String: JSONValue], signer: any ApprovalSigner,

@@ -1,12 +1,12 @@
 # Speed report
 
-Measured on Kade's MacBook Pro, last run on 2026-12-08 after the Quest log fix, (macOS 26.7.3) against the bench sandbox, never the live board. The web figures are the phase 0 baseline in `bench/results/web-baseline.json` (the web board in a WKWebView). The app figures are in `bench/results/app-native.json`, written by `scripts/app-check.sh native-speed` (open card, new card, cold load, cold launch) and `scripts/app-check.sh native-actions` (send). All figures are in milliseconds.
+Measured on the user's MacBook Pro, last run on 2026-12-08 after the Quest log fix, (macOS 26.7.3) against the bench sandbox, never the live board. The web figures are the phase 0 baseline in `bench/results/web-baseline.json` (the web board in a WKWebView). The app figures are in `bench/results/app-native.json`, written by `scripts/app-check.sh native-speed` (open card, new card, cold load, cold launch) and `scripts/app-check.sh native-actions` (send). All figures are in milliseconds.
 
 | Metric | App median | App p95 | Web median | Web p95 | Target | Result |
 |:---|---:|---:|---:|---:|:---|:---|
 | New card shows | 78.4 | 95.4 | 7989.5 | 18853.2 | 1 s | app faster, target met |
 | Open a card | 47.3 | 54.2 | 5.0 | 5.0 | 100 ms | target met, web faster (plain stacks since 2026-12-08) |
-| Back to the Quest log, first card the size of Kade's biggest | 226.5 | 265.9 | none | none | 100 ms | over the target, was 431.2 median, 120.0 with a lazy Tell Chloe that moved while Kade scrolled |
+| Back to the Quest log, first card the size of the user's biggest | 226.5 | 265.9 | none | none | 100 ms | over the target, was 431.2 median, 120.0 with a lazy Tell Chloe that moved while the user scrolled |
 | Send round trip | 92.7 | 100.7 | 73.5 | 91.0 | server time plus 50 ms | target met (app share p95 28.5), web faster |
 | Cold load (board built in a running process) | 199.8 | 246.5 | 273.9 | 428.0 | none | app faster |
 | Cold launch (process start to first board drawn) | 377.9 | 422.6 | none | none | 1.5 s | target met |
@@ -30,10 +30,10 @@ On 2026-12-08 the app froze twice inside SwiftUI's lazy stack placement (a card 
 
 ## Going back to the Quest log
 
-Kade felt a lag going back to the Quest log on 2026-12-08. The switch opens the Quest log's first card, and his was the biggest card on the board (24 KB: five code blocks, a table, a 2.8 KB draft and a 7.6 KB Tell Chloe thread). With that card and 340 others the switch took 369 ms median. The speed check now measures it from Everything, Waiting on people and the chat, on a synthetic card of the same shape (`NativeSpeedCheck.bigCard`).
+The user felt a lag going back to the Quest log on 2026-12-08. The switch opens the Quest log's first card, and theirs was the biggest card on the board (24 KB: five code blocks, a table, a 2.8 KB draft and a 7.6 KB Tell Chloe thread). With that card and 340 others the switch took 369 ms median. The speed check now measures it from Everything, Waiting on people and the chat, on a synthetic card of the same shape (`NativeSpeedCheck.bigCard`).
 
 - Card ids in text became links by searching every text run once per card on the board, about 350 searches a run. The text is now split into words once and each word looked up (`Linker`, FleetModel). Building the card's detail went from 47 to 3 ms.
-- The Tell Chloe log laid out every note. It was made lazy, like the full chat, so only the notes on screen were laid out. That was undone the same day: a lazy log guesses the height of notes off screen and corrects it as they come into view, and a log anchored to its end moved by each correction while Kade scrolled up (on a real alert card with 19 notes, the height swung 12 to 26 points mid-scroll). Tell Chloe is laid out whole again, and the switch with the biggest card went back up to about 225 ms median. The check's bound is 250 ms median until the detail is laid out in steps.
+- The Tell Chloe log laid out every note. It was made lazy, like the full chat, so only the notes on screen were laid out. That was undone the same day: a lazy log guesses the height of notes off screen and corrects it as they come into view, and a log anchored to its end moved by each correction while the user scrolled up (on a real alert card with 19 notes, the height swung 12 to 26 points mid-scroll). Tell Chloe is laid out whole again, and the switch with the biggest card went back up to about 225 ms median. The check's bound is 250 ms median until the detail is laid out in steps.
 - A text view remembers its height at each width SwiftUI asks for, not only the last one.
 
 On the synthetic card the switch went from 431.2 to 120.0 ms median with the lazy log, and is about 225 ms with Tell Chloe laid out whole. A card of normal size switches in about 50 ms. The biggest card stays over 100 ms because every block of its found is laid out when it opens. Getting under would mean laying the detail out in steps, which the 2026-12-08 freezes argue against without a repro.

@@ -8,7 +8,7 @@
 +
 +
 +def interrupt_chat() -> bool:
-+    """Press Esc once in Kade's chat pane, as he would to stop Chloe's turn. Only the chat
++    """Press Esc once in the user's chat pane, as he would to stop Chloe's turn. Only the chat
 +    pane: the events pane may be in the middle of other work. False when it is not open."""
 +    cfg = load_config()
 +    wid = chief_window("chat")

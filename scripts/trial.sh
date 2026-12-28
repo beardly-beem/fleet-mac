@@ -2,13 +2,13 @@
 # Platform trial: notifications, a Touch ID key, the global hotkey and the menu bar item,
 # all under the ad hoc signature. Each run's results are added to TRIAL-RESULTS.md.
 #
-#   scripts/trial.sh          Kade's run: build, first run, rebuild, run again (about 2 minutes)
+#   scripts/trial.sh          the user's run: build, first run, rebuild, run again (about 2 minutes)
 #   scripts/trial.sh quiet    no prompts: build, quiet run, rebuild, quiet run
 set -euo pipefail
 cd "${0:A:h}/.."
 
 app="$HOME/Applications/Chloe.app"
-reports="$HOME/Library/Application Support/com.kadebeem.chloe/trial"
+reports="$HOME/Library/Application Support/com.example.chloe/trial"
 quiet=$([[ "${1:-}" == "quiet" ]] && echo 1 || echo 0)
 
 run() {  # run <mode>: launch the trial and wait for it to quit, then record its report

@@ -103,7 +103,7 @@ public enum Markdown {
         return out
     }
 
-    /// Kade's own chat text, shown as he typed it, as the page does: every line break stays.
+    /// The user's own chat text, shown as they typed it, as the page does: every line break stays.
     /// Fenced code, and a code span that runs over several lines (a pasted log), become code
     /// blocks. The rest keeps its inline styles.
     public static func message(_ text: String, cardIDs: Set<String> = []) -> [MarkdownBlock] {

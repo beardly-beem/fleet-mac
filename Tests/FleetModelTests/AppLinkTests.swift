@@ -12,7 +12,7 @@ struct AppLinkTests {
     }
 
     @Test func otherLinksAreNotOurs() {
-        for text in ["https://linear.app/x", "chloe://card", "chloe://card/a/b", "chloe://settings", "mailto:kade@example.com"] {
+        for text in ["https://linear.app/x", "chloe://card", "chloe://card/a/b", "chloe://settings", "mailto:user@example.com"] {
             #expect(AppLink(url: URL(string: text)!) == nil, "\(text)")
         }
         #expect(AppLink(url: URL(string: "CHLOE://Chat")!) == .chat)

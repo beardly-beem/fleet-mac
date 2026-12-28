@@ -5,7 +5,7 @@ import Foundation
 
 /// The text size: Cmd+=, Cmd+- and Cmd+0 change every text the board draws, and at the
 /// largest step a long card, the chat, Tell Chloe and the list still lay out whole. The long
-/// card is ev_f99a40's real text, read from Kade's fleet folder into the sandbox at run time
+/// card is ev_f99a40's real text, read from the user's fleet folder into the sandbox at run time
 /// (never committed), or a long sample when that card is gone.
 @MainActor
 struct TextSizeCheck {
@@ -29,8 +29,8 @@ struct TextSizeCheck {
             "reply": RerenderSettlesCheck.long, "effort": "quick",
         ])
         for n in 0..<6 {
-            try rig.sandbox.appendChat(["id": "size-\(n)", "at": "2026-12-08T1\(n):00:00Z", "from": n % 2 == 0 ? "chloe" : "kade",
-                                        "text": n % 2 == 0 ? RerenderSettlesCheck.long : "A short note from Kade, number \(n)."])
+            try rig.sandbox.appendChat(["id": "size-\(n)", "at": "2026-12-08T1\(n):00:00Z", "from": n % 2 == 0 ? "chloe" : "user",
+                                        "text": n % 2 == 0 ? RerenderSettlesCheck.long : "A short note from the user, number \(n)."])
         }
         await rig.feed.refresh()
         try await waitUntil("the cards") { model.lists?.card(id) != nil && model.lists?.card("size-thread") != nil }
@@ -51,7 +51,7 @@ struct TextSizeCheck {
         model.open(card: id)
         try await settle(rig)
         for step in [0, TextSize.steps.upperBound] {
-            // A zoom while the board is on screen, as Kade does it.
+            // A zoom while the board is on screen, as the user does it.
             TextScale.shared.step = step
             let want = CGFloat(TextSize.points(step))
             var problems: [String] = []

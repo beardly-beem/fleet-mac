@@ -13,7 +13,7 @@ public enum DraftItemStatus: String, Sendable, Hashable, CaseIterable {
     case open, sending, sent, failed
 }
 
-/// One draft as the board serves it, with Kade's saved edits already merged in.
+/// One draft as the board serves it, with the user's saved edits already merged in.
 /// Which fields are set depends on `kind`.
 public struct DraftFields: RecordFields {
     public var kind: OpenEnum<DraftKind>

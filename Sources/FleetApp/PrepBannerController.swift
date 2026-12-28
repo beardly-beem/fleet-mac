@@ -1,7 +1,7 @@
 import FleetModel
 import Foundation
 
-/// Decides which prep banners show, from the board and what Kade did with them, and saves that,
+/// Decides which prep banners show, from the board and what the user did with them, and saves that,
 /// so a relaunch keeps snoozes and dismissals. A banner and its system notification go together:
 /// acting on the banner clears the notification, and clicking the notification closes the banner.
 @MainActor

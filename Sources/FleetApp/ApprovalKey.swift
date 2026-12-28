@@ -4,7 +4,7 @@ import FleetModel
 import Foundation
 import LocalAuthentication
 
-/// The Secure Enclave key that approves sends. It needs Kade's current Touch ID for every
+/// The Secure Enclave key that approves sends. It needs the user's current Touch ID for every
 /// signature: the key is bound to the enrolled fingerprints, and each signature gets a new
 /// authentication context, so no earlier touch is reused.
 ///

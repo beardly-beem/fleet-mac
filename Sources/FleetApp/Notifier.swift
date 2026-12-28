@@ -7,7 +7,7 @@ import UserNotifications
 /// launch. Headless checks swap `deliver` for a recorder, so they post nothing.
 @MainActor
 final class Notifier: NSObject, UNUserNotificationCenterDelegate {
-    /// Called when Kade clicks a notification. Nil opens the board as it is.
+    /// Called when the user clicks a notification. Nil opens the board as it is.
     var onOpen: (BoardTarget?) -> Void = { _ in }
     private let deliver: (UNNotificationRequest) -> Void
     /// Cancels pending notifications by id, or every pending one for nil.
@@ -32,7 +32,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// For the checks: a recorder in place of the system, which never cancels the app's real alerts
-    /// and never copies a chime into Kade's sounds.
+    /// and never copies a chime into the user's sounds.
     init(deliver: @escaping (UNNotificationRequest) -> Void, cancel: @escaping ([String]?) -> Void = { _ in },
          clear: @escaping ([String]) -> Void = { _ in }, chimeName: @escaping (NoticeSound) -> String? = { _ in nil }) {
         self.deliver = deliver
@@ -84,7 +84,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// The sound for a notice: the picked chime by its name in ~/Library/Sounds, or the Mac's own
-    /// sound only when Kade picked that. A chime that could not be found is no sound at all: the
+    /// sound only when the user picked that. A chime that could not be found is no sound at all: the
     /// Mac's default tone in its place was a sound nobody chose.
     static func sound(_ sound: NoticeSound, chime: String?) -> UNNotificationSound? {
         if sound == .system { return .default }

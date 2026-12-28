@@ -13,7 +13,7 @@ struct ApprovalTests {
         String(decoding: try JSONEncoder().encode(try #require(request)), as: UTF8.self)
     }
 
-    @Test func aSendNamesTheHashesKadeSaw() throws {
+    @Test func aSendNamesTheHashesUserSaw() throws {
         #expect(try json(SendRequest(card: Self.card, scope: .draft)) == #"{"draft_sha256":"h0"}"#)
         #expect(try json(SendRequest(card: Self.card, scope: .item(1))).contains(#""draft_sha256":"h2""#))
         #expect(try json(SendRequest(card: Self.card, scope: .all)).contains(#""draft_sha256":["h1","h2"]"#))

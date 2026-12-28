@@ -4,7 +4,7 @@ import SwiftUI
 /// The detail column: the selected card, waiting item or the chat, with every action.
 public struct DetailColumn: View {
     @Bindable var model: BoardModel
-    /// Kade's finger or wheel is moving the detail, for the scroll log.
+    /// The user's finger or wheel is moving the detail, for the scroll log.
     @State private var detailScrolling = false
 
     public init(model: BoardModel) { self.model = model }
@@ -40,7 +40,7 @@ public struct DetailColumn: View {
         .scrollPosition($model.detailScroll)
         .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y }) { old, y in
             if !detailScrolling, abs(Double(y - old)) > ScrollLog.jump {
-                ScrollLog.log.notice("detail: moved \(Int(y - old)) pt without Kade, to \(Int(y)) of \(Int(model.detailHeight))")
+                ScrollLog.log.notice("detail: moved \(Int(y - old)) pt without the user, to \(Int(y)) of \(Int(model.detailHeight))")
             }
             model.detailOffset = y
         }
@@ -391,7 +391,7 @@ public struct WaitingDetailView: View {
 }
 
 /// A conversation: the chat, or a card's Tell Chloe log. Chloe's messages render as Markdown,
-/// Kade's as plain text. `typing` adds Chloe's dots, or "Queued" while she does not have it yet.
+/// The user's as plain text. `typing` adds Chloe's dots, or "Queued" while she does not have it yet.
 public struct ChatLogView: View {
     let messages: [Message]
     let cardIDs: Set<String>
@@ -410,7 +410,7 @@ public struct ChatLogView: View {
 
     /// The full chat is lazy. Tell Chloe is laid out whole: a lazy log guesses the height of
     /// the notes off screen and corrects it as they come into view, and a log anchored to its
-    /// end moves by every correction below what Kade reads, which pulled him down mid-scroll.
+    /// end moves by every correction below what the user reads, which pulled him down mid-scroll.
     public var body: some View {
         if lazy {
             LazyVStack(alignment: .leading, spacing: 12) { rows }
@@ -491,7 +491,7 @@ struct MessageView: View {
     }
 }
 
-/// The full chat: the log opens on the newest message and sticks to it unless Kade scrolls up,
+/// The full chat: the log opens on the newest message and sticks to it unless the user scrolls up,
 /// with the box below. The log is lazy, so a long chat shows in the frame it is opened.
 struct ChatPane: View {
     let model: BoardModel
@@ -566,7 +566,7 @@ public struct InspectorView: View {
         .sidePanel()
     }
 
-    /// What shows under the notes: Kade's note on its way, then Chloe's dots or Queued.
+    /// What shows under the notes: the user's note on its way, then Chloe's dots or Queued.
     private func typing(_ cardID: String, _ log: [Message]) -> ReplyState? {
         let board = model.lists.flatMap { ReplyState(cardID: cardID, replying: $0.board.replying) }
         guard let (conversation, _) = model.conversation else { return board }

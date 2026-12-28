@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where clicking a notification or a menu item takes Kade.
+/// Where clicking a notification or a menu item takes the user.
 public enum BoardTarget: Hashable, Sendable, Codable {
     case card(String)
     case chat

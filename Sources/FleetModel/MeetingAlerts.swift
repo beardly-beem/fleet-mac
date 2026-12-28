@@ -25,7 +25,7 @@ public struct PrepMeeting: Equatable, Sendable {
 /// The meeting-prep notifications for the open prep cards (ids `prep-YYYY-MM-DD-<slug>`).
 public enum MeetingAlerts {
     public static let lead: TimeInterval = 15 * 60
-    /// Times in the Quest log are Kade's, in Mountain time.
+    /// Times in the Quest log are the user's, in Mountain time.
     static let zone = TimeZone(identifier: "America/Denver")!
 
     /// Every open prep card's meeting whose start is known: the card's `meeting_start`, or for

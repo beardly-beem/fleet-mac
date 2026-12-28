@@ -58,7 +58,7 @@ struct ComposerView: View {
                 Button { model.onAttach(conversation) } label: { Image(systemName: "paperclip") }
                     .buttonStyle(.borderless).frame(height: MessageField.Style.board.lineHeight)
                     .help("Attach files (\u{21E7}\u{2318}A)").accessibilityLabel("Attach files")
-                // No placeholder: the box is one line tall until Kade types more, so it never
+                // No placeholder: the box is one line tall until the user types more, so it never
                 // changes size, and every part of it is the text view or its padding. The
                 // placeholder's wrapped lines were neither, so a click there did nothing.
                 MessageField(

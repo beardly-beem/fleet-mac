@@ -2,7 +2,7 @@ import AppKit
 import FleetModel
 import FleetUI
 
-/// No key plays the macOS error sound. Each place Kade can be (the list, the detail, Tell
+/// No key plays the macOS error sound. Each place the user can be (the list, the detail, Tell
 /// Chloe, a text box, the chat, search, the help sheet) gets the keys he might press there,
 /// and every key that would play the sound is a fail with its name. A shortcut whose menu
 /// item is switched off also plays it, so those count too. Copy with nothing selected and Undo

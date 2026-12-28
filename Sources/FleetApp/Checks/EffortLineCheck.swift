@@ -60,7 +60,7 @@ struct EffortLineCheck {
             }
         }
 
-        // Kade opens a card with a click on its row, which selects it through the list's
+        // The user opens a card with a click on its row, which selects it through the list's
         // selection (model.select) and leaves the keyboard on the list (Dec 10: no line showed).
         // The detail still shows the card's effort color, dimmed. Clicks played into the check
         // window do not reach the list, since it never becomes key off screen.

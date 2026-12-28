@@ -57,7 +57,7 @@ struct MenuBarCheck {
         menuBar.menuNeedsUpdate(menu)
         let top = menu.items.prefix(4).map { [$0.title, $0.subtitle].compactMap { $0 }.joined(separator: " / ") }
         report.expect(top == ["Needs you", "A reply / Chloe in chat", "Second new card / New card", "First new card / New card"],
-                      "the menu lists what needs Kade, newest first", top.joined(separator: "; "))
+                      "the menu lists what needs the user, newest first", top.joined(separator: "; "))
         menu.performActionForItem(at: 2)
         let pickedCard = native.model.selection
         compare("picked one")
@@ -103,13 +103,13 @@ struct MenuBarCheck {
 
         menuBar.menuNeedsUpdate(menu)
         let titles = menu.items.map(\.title).filter { !$0.isEmpty }
-        // With nothing unseen, the cards that still wait on Kade lead, as the title bar bell lists them.
+        // With nothing unseen, the cards that still wait on the user lead, as the title bar bell lists them.
         let waitingTitles = attention.needsYou().prefix(5).map(\.title)
         let quest = titles.drop { $0 != "Quest log" }
         report.expect(titles.first == "Needs you" && Array(titles.dropFirst().prefix(waitingTitles.count)) == waitingTitles && !waitingTitles.isEmpty
                       && Array(quest.prefix(4)) == ["Quest log", "Reply to Dana", "Approve the plan", "Read the brief"]
                       && titles.suffix(3) == ["Ask Chloe…", "Open Board", "Quit Chloe"],
-                      "menu lists what waits on Kade, then the Quest log", "\(titles)")
+                      "menu lists what waits on the user, then the Quest log", "\(titles)")
         if let index = menu.items.firstIndex(where: { $0.title == "Approve the plan" }) {
             menu.performActionForItem(at: index)
             let selected = native.model.selection

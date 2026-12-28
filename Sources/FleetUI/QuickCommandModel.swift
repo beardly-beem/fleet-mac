@@ -2,7 +2,7 @@ import FleetModel
 import Foundation
 import Observation
 
-/// The quick command panel's state: what Kade typed, the files he pasted, dropped or picked,
+/// The quick command panel's state: what the user typed, the files he pasted, dropped or picked,
 /// and the last error. Sending goes through `submit`, so the panel never talks to the server.
 @MainActor
 @Observable

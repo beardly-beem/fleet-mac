@@ -80,7 +80,7 @@ struct SearchCheck {
             guard let editor = window.firstResponder as? NSTextView, editor.isFieldEditor else { return false }
             return (editor.delegate as? NSTextField)?.placeholderString == "Search cards and waiting items"
         }
-        // Through the whole app, as Kade's key travels: NSApp, the key window, the main menu.
+        // Through the whole app, as the user's key travels: NSApp, the key window, the main menu.
         let oldMenu = NSApp.mainMenu
         NSApp.mainMenu = menu
         defer { NSApp.mainMenu = oldMenu }

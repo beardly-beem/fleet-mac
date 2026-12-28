@@ -2,9 +2,9 @@ import Foundation
 
 /// The top bar's words and the watcher banner, by the web board's rules.
 public enum BoardStatus {
-    /// "Morning, Kade.", "Afternoon, Kade." or "Evening, Kade."
+    /// "Morning.", "Afternoon." or "Evening."
     public static func greeting(hour: Int) -> String {
-        "\(hour < 12 ? "Morning" : hour < 17 ? "Afternoon" : "Evening"), Kade."
+        "\(hour < 12 ? "Morning" : hour < 17 ? "Afternoon" : "Evening")."
     }
 
     /// The red banner when the watcher last ran over 15 minutes ago, or has never run.
@@ -94,7 +94,7 @@ public enum Connection: Equatable, Sendable {
     }
 }
 
-/// Chloe's chat replies Kade has not seen in the chat view: the Chat row's "N new from Chloe"
+/// Chloe's chat replies the user has not seen in the chat view: the Chat row's "N new from Chloe"
 /// and the chat button's badge (9+ cap).
 public enum ChatUnread {
     /// Counts Chloe's messages after the last one seen. With nothing seen yet, history counts as read.

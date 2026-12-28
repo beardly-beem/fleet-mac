@@ -18,7 +18,7 @@ final class NativeRig {
     /// Plays Touch ID: the sandbox pins its key.
     let signer = CountingSigner(key: SoftwareSigner())
     let actions: ActionStore
-    /// Cmd+V in the boxes reads this, never Kade's clipboard.
+    /// Cmd+V in the boxes reads this, never the user's clipboard.
     let pasteboard = NSPasteboard(name: NSPasteboard.Name("chloe-native-check"))
     /// What the paperclip's open panel answers.
     var files: [URL] = []
@@ -76,7 +76,7 @@ final class NativeRig {
         try await web?.run(script, arguments) ?? ""
     }
 
-    /// Sets a card's status in the board's state file, as the board does when Kade closes one.
+    /// Sets a card's status in the board's state file, as the board does when the user closes one.
     func setStatus(_ id: String, _ status: String) throws {
         try editState(id) { $0["status"] = status }
     }
@@ -111,7 +111,7 @@ struct NativeParityCheck {
         guard let lists = rig.model.lists else { throw CheckError.timedOut("board") }
 
         let pageViews = try JSONSerialization.jsonObject(with: Data(try await rig.page(Self.listScript).utf8)) as? [String: [String: [Any]]] ?? [:]
-        // The live web board has no Projects view until Kade applies the web projects patch.
+        // The live web board has no Projects view until the user applies the web projects patch.
         // ProjectsCheck covers the native one against /api/projects.
         for view in BoardView.allCases where view != .projects {
             let web = pageViews[view.rawValue] ?? [:]
@@ -234,7 +234,7 @@ struct NativeParityCheck {
                     f.append("item|" + [item.heading, item.chip?.text, item.sentURL == nil ? nil : "View"].compactMap { $0 }.joined(separator: " "))
                 }
                 f.append("target|\(text(item.target))")
-                // The page has no Bcc line yet (Kade asked for it in the app first), so an empty
+                // The page has no Bcc line yet (the user asked for it in the app first), so an empty
                 // Bcc, the only kind the fixtures have, is left out of the comparison.
                 for field in item.emailFields where field.label != "Bcc" || !field.value.isEmpty {
                     f += ["field|\(field.label)", "value|\(field.value)"]
@@ -524,7 +524,7 @@ struct NativeKeysCheck {
                       "Tell Chloe hides and shows again",
                       "Esc with the panel focused hid it, \u{2318}R opened it with the cursor in the box and closed it again, Esc in its box left the box and a second Esc hid the panel, the close button's action hid it, \u{2325}\u{2318}I does nothing now")
 
-        // Cmd+R through the whole app, as a key press travels in Kade's app: NSApp hands it to
+        // Cmd+R through the whole app, as a key press travels in the user's app: NSApp hands it to
         // the key window, then the main menu. With the cursor in the Tell Chloe box, one press
         // closes the panel, and the next opens it with the cursor in the box again.
         let oldMenu = NSApp.mainMenu
@@ -693,7 +693,7 @@ struct NativeKeysCheck {
 
 /// Changes on the board reach the native board in place: a new card shows within a second
 /// without moving the selection, a rewritten card stays where it is, a card that leaves the view
-/// stays until Kade moves on, and Open Board in Browser opens the board page. The top bar follows
+/// stays until the user moves on, and Open Board in Browser opens the board page. The top bar follows
 /// the watcher and the server.
 @MainActor
 struct NativeLiveCheck {
@@ -737,7 +737,7 @@ struct NativeLiveCheck {
         let detailDone = { if case .card(let d) = model.detail { d.meta.status.text == "Done" } else { false } }()
         model.perform(.nextItem)
         let goneAfterMove = !model.rowSelections.contains(.card("live-new"))
-        report.expect(kept && detailDone && goneAfterMove, "a card leaving the view stays until Kade moves",
+        report.expect(kept && detailDone && goneAfterMove, "a card leaving the view stays until the user moves",
                       "closed elsewhere, it stayed in Everything showing Done, and left once the selection moved")
 
         model.select(.card("fx-choice-task"))
@@ -898,9 +898,9 @@ struct NativeSpeedCheck {
         report.expect((summary["open_card"]?["p95"] ?? .infinity) <= 100, "open card under 100 ms p95", line("open_card"))
         report.expect((summary["new_card_shows"]?["p95"] ?? .infinity) <= 1000, "new card under 1 s p95", line("new_card_shows"))
         report.expect(true, "cold load", line("cold_load"))
-        // A median: the whole Tell Chloe log (laid out whole so it holds still while Kade scrolls,
+        // A median: the whole Tell Chloe log (laid out whole so it holds still while the user scrolls,
         // see docs/speed.md) makes this switch's p95 swing between runs.
-        report.expect((summary["switch_to_quest"]?["median"] ?? .infinity) <= 250, "back to the Quest log under 250 ms median, its first card the size of Kade's largest",
+        report.expect((summary["switch_to_quest"]?["median"] ?? .infinity) <= 250, "back to the Quest log under 250 ms median, its first card the size of the user's largest",
                       "from Everything, Waiting on people and the chat on a 340-card board: " + line("switch_to_quest"))
         report.expect((summary["cold_launch"]?["p95"] ?? .infinity) <= 1500, "cold launch under 1.5 s p95",
                       "process start to the first board drawn: " + line("cold_launch"))
@@ -920,8 +920,8 @@ struct NativeSpeedCheck {
             .write(to: resultsFolder.appending(path: "app-native.json"))
     }
 
-    /// Going back to the Quest log on a board the size of Kade's: 340 more cards and a Quest
-    /// log led by a card as big as his biggest (24 KB: code, a table, a long thread and a draft),
+    /// Going back to the Quest log on a board the size of the user's: 340 more cards and a Quest
+    /// log led by a card as big as their biggest (24 KB: code, a table, a long thread and a draft),
     /// which the switch opens. Each sample is the model change and a layout and draw.
     private func questSwitch(_ rig: NativeRig, into samples: inout [String: [Double]]) async throws {
         let model = rig.model
@@ -948,7 +948,7 @@ struct NativeSpeedCheck {
         }
     }
 
-    /// A card shaped like the biggest on Kade's board: about 12 KB of found with five code blocks,
+    /// A card shaped like the biggest on the user's board: about 12 KB of found with five code blocks,
     /// a table and a list, a 2.8 KB email draft and a Tell Chloe thread of twelve notes.
     static func bigCard() -> [String: Any] {
         let para = "A paragraph of what I found, long enough to wrap across a few lines of the detail column, with **bold**, a `code span` and ENG-1234."
@@ -975,7 +975,7 @@ struct NativeSpeedCheck {
     }
 }
 
-/// Pictures for Kade: a sheet of every shared part, which must come out the same with macOS in
+/// Pictures for the user: a sheet of every shared part, which must come out the same with macOS in
 /// Light and Dark, and each view and some cards side by side with the web board (web on the
 /// left). Saved in docs/screens.
 @MainActor
