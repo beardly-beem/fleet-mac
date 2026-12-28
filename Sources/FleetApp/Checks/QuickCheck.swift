@@ -5,7 +5,7 @@ import FleetUI
 import Sandbox
 
 /// The quick command against a sandbox server. The panel works far off every screen, and the
-/// clipboard is a private pasteboard, so Kade's screen and clipboard are untouched. Keys go
+/// clipboard is a private pasteboard, so the user's screen and clipboard are untouched. Keys go
 /// to the panel's own text field: typing, Cmd+V, Shift+Return, Return and Esc.
 @MainActor
 struct QuickCheck {

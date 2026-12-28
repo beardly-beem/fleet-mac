@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 import Sandbox
 
-/// A picture of every screen of the app, for Kade's sign-off on the look. Each window is drawn
+/// A picture of every screen of the app, for the user's sign-off on the look. Each window is drawn
 /// far off every screen at the Mac's own scale and saved as `docs/screens/glass/<prefix>-<screen>.png`.
 /// The prefix is `CHLOE_SHOTS_PREFIX` (default `after`). Off screen there is no desktop behind
 /// the glass, so the blur shows only on a real screen.
@@ -31,7 +31,7 @@ struct ScreensCheck {
             model.show(view)
             try await shoot("view-\(view.rawValue)", rig.native.window)
         }
-        try rig.sandbox.appendChat(["id": "c00000000010", "from": "kade", "at": "2026-12-07T21:00:00Z",
+        try rig.sandbox.appendChat(["id": "c00000000010", "from": "user", "at": "2026-12-07T21:00:00Z",
                                     "text": "Build failed:\n```\nerror: type 'Palette' has no member 'fg'\n  230 |     Text(text).font(Fonts.body)\n      |                 ^\n```\nCan you look at **fx-big-brief** and ABC-1294?"])
         try rig.sandbox.appendChat(["id": "c00000000011", "from": "chloe", "at": "2026-12-07T21:01:00Z",
                                     "text": "Fixed in `Theme.swift`. The card is **fx-big-brief**:\n\n```\nswift build\n```"])

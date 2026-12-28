@@ -75,7 +75,7 @@ enum Checks {
 
 extension Checks {
     /// Quits when the parent shell goes away (the script was stopped) or the time limit passes,
-    /// so a check copy of the app is never left running next to Kade's.
+    /// so a check copy of the app is never left running next to the user's.
     static func quitWhenOrphaned() {
         let parent = getppid()
         let limit = Self.limit

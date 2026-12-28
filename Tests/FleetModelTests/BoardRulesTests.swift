@@ -34,7 +34,7 @@ struct BoardRulesTests {
     }
 
     @Test func greetingByTimeOfDay() {
-        #expect([8, 13, 19].map(BoardStatus.greeting) == ["Morning, Kade.", "Afternoon, Kade.", "Evening, Kade."])
+        #expect([8, 13, 19].map(BoardStatus.greeting) == ["Morning.", "Afternoon.", "Evening."])
     }
 
     @Test func numberKeysSwitchViewsOnlyWhenNotTyping() {
@@ -80,13 +80,13 @@ struct BoardRulesTests {
         let email = try #require(board.cards.first { $0.id == "fx-email-new" })
         let e = CardDetail(email, cardIDs: [])
         #expect(e.drafts?.items[0].emailFields.map(\.label) == ["To", "Cc", "Bcc", "Subject"])
-        #expect(e.conversation.map(\.text) == ["make the subject friendlier"] && !e.activity.contains { $0.text.first?.text.hasPrefix("Kade") == true })
+        #expect(e.conversation.map(\.text) == ["make the subject friendlier"] && !e.activity.contains { $0.text.first?.text.hasPrefix("The user") == true })
     }
 }
 
 struct ChatUnreadTests {
     @Test func countsChloesRepliesAfterTheLastSeen() {
-        let msgs = BoardSamples.chat([("1", "chloe"), ("2", "kade"), ("3", "chloe"), ("4", "chloe")])
+        let msgs = BoardSamples.chat([("1", "chloe"), ("2", "user"), ("3", "chloe"), ("4", "chloe")])
         #expect(ChatUnread.count(msgs, lastSeen: nil) == 0)
         #expect(ChatUnread.count(msgs, lastSeen: "1") == 2)
         #expect(ChatUnread.count(msgs, lastSeen: "gone") == 3)
@@ -96,12 +96,12 @@ struct ChatUnreadTests {
 
 struct ChatHistoryTests {
     @Test func keepsOlderMessagesTheServerNoLongerServes() {
-        let kept = BoardSamples.chat([("1", "kade"), ("2", "chloe"), ("3", "kade")])
-        let served = BoardSamples.chat([("2", "chloe"), ("3", "kade"), ("4", "chloe")])
+        let kept = BoardSamples.chat([("1", "user"), ("2", "chloe"), ("3", "user")])
+        let served = BoardSamples.chat([("2", "chloe"), ("3", "user"), ("4", "chloe")])
         #expect(ChatHistory.merge(kept, served).map(\.id) == ["1", "2", "3", "4"])
         #expect(ChatHistory.merge([], served).map(\.id) == ["2", "3", "4"])
         // A chat with nothing in common (another board) replaces what the app held.
-        #expect(ChatHistory.merge(BoardSamples.chat([("9", "kade")]), served).map(\.id) == ["2", "3", "4"])
+        #expect(ChatHistory.merge(BoardSamples.chat([("9", "user")]), served).map(\.id) == ["2", "3", "4"])
     }
 }
 

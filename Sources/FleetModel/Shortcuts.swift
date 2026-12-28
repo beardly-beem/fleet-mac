@@ -25,7 +25,7 @@ public enum BoardCommand: Hashable, Sendable {
     case openChat
     /// Opens or closes the search palette.
     case search
-    /// Back and Forward through the places Kade visited, as in Safari or Finder.
+    /// Back and Forward through the places the user visited, as in Safari or Finder.
     case back, forward
     /// Folds the sidebar to its rail of icons, or unfolds it.
     case toggleSidebar
@@ -120,7 +120,7 @@ public enum Shortcuts {
         Shortcut(command: .snoozePick(i + 1), title: title, menu: "Snooze", key: .character(String(i + 1)), modifiers: [])
     }
 
-    /// The command a key press means, or nil to leave the key alone. While Kade types in a
+    /// The command a key press means, or nil to leave the key alone. While the user types in a
     /// text field, keys without Cmd, Option or Control belong to the field.
     /// While the snooze picker is open, 1 to 5 pick a time and Esc closes it. Esc in a text
     /// box leaves the box, so the plain keys work again.

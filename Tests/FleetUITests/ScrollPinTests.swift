@@ -38,19 +38,19 @@ struct ScrollPinTests {
         _ = pin.update(from: g(1100, 1100), to: g(1100, 1100, 660))
         let caughtUp = pin.update(from: g(1100, 1100, 660), to: g(1060, 1100, 660))
         pin.settled()
-        let thenKade = pin.update(from: g(1100, 1100, 660), to: g(1060, 1100, 660))
-        #expect(caughtUp && !thenKade && pin.pinned)
+        let thenUser = pin.update(from: g(1100, 1100, 660), to: g(1060, 1100, 660))
+        #expect(caughtUp && !thenUser && pin.pinned)
     }
 
-    /// Kade scrolls up a few points, and a note arrives mid-scroll: the log stays with his finger.
-    @Test func kadesScrollUpLetsGoAtOnceAndANoteNeverPullsHimBack() {
+    /// The user scrolls up a few points, and a note arrives mid-scroll: the log stays with his finger.
+    @Test func usersScrollUpLetsGoAtOnceAndANoteNeverPullsHimBack() {
         var pin = ScrollPin()
-        let up = pin.update(from: g(1100, 1100), to: g(1094, 1100), byKade: true)
-        let note = pin.update(from: g(1094, 1100), to: g(1094, 1200), byKade: true)
+        let up = pin.update(from: g(1100, 1100), to: g(1094, 1100), byUser: true)
+        let note = pin.update(from: g(1094, 1100), to: g(1094, 1200), byUser: true)
         #expect(!up && !note && !pin.pinned)
         let afterwards = pin.update(from: g(1094, 1200), to: g(1094, 1300))
         #expect(!afterwards)
-        _ = pin.update(from: g(1094, 1300), to: g(1300, 1300), byKade: true)
+        _ = pin.update(from: g(1094, 1300), to: g(1300, 1300), byUser: true)
         #expect(pin.pinned)
     }
 }

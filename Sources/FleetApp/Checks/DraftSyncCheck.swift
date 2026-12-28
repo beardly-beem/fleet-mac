@@ -5,8 +5,8 @@ import Foundation
 
 /// A card's draft rewritten on the board while the app shows it. On 2026-12-08 Chloe cut a
 /// Slack draft from a long body to a short one and the app's Draft box kept the long one, even
-/// after Kade reopened the card, so Send could have posted the old text. The box must follow the
-/// board unless Kade has unsaved typing. Then the app says the draft changed and refuses to save
+/// after the user reopened the card, so Send could have posted the old text. The box must follow the
+/// board unless the user has unsaved typing. Then the app says the draft changed and refuses to save
 /// or send until he picks Use new or Keep mine. Each step reads the real text box on screen.
 @MainActor
 struct DraftSyncCheck {
@@ -18,7 +18,7 @@ struct DraftSyncCheck {
         • Open: who reviews the wrong-account matches, and whether the backfill runs before or after sign-off.
         """
     static let short = "*Channel partners: test plan agreed*\n• 3 phases, pass bar agreed. Details in the thread."
-    static let mine = " Kade added this line."
+    static let mine = " the user added this line."
 
     func run(into report: inout CheckReport) async throws {
         let rig = try await NativeRig(web: false)
@@ -96,7 +96,7 @@ struct DraftSyncCheck {
                       "a box with the keyboard follows a rewrite too",
                       "rewritten while the box had the keyboard: it showed the new body, and leaving it held no edit")
 
-        // 3. Kade typed: his text stays, the app says the draft changed, and nothing saves or sends.
+        // 3. The user typed: his text stays, the app says the draft changed, and nothing saves or sends.
         try await type(Self.mine, into: firstBox())
         let typed = Self.long + Self.mine
         let sendsBefore = fakeSends(rig), promptsBefore = await rig.signer.count
@@ -111,14 +111,14 @@ struct DraftSyncCheck {
             && promptsAfter == promptsBefore && savedEdits(rig, id).isEmpty
         report.expect(kept == typed && actions.changedOnBoard(nil, on: c) && refused && noticeShows(window),
                       "unsaved typing is kept and Send waits for a pick",
-                      "the board rewrote the draft under Kade's typing: his text stayed, the notice showed, Send and Save edits did nothing (no Touch ID, no send, no save)")
+                      "the board rewrote the draft under the user's typing: his text stayed, the notice showed, Send and Save edits did nothing (no Touch ID, no send, no save)")
 
         actions.useNew(c, index: nil)
         try await settle(rig)
         report.expect(boxes().first?.string == Self.short && actions.edits[id] == nil && !noticeShows(window),
                       "Use new shows the board's draft", "after Use new the box held the board's short body and no edit")
 
-        // 4. Keep mine sends Kade's text.
+        // 4. Keep mine sends the user's text.
         try await type(Self.mine, into: firstBox())
         try await drop(id, ["draft": slack(Self.long)])
         c = try card(id)
@@ -130,10 +130,10 @@ struct DraftSyncCheck {
         c = try await served(rig, id) { $0.status == .known(.sent) }
         let posted = lastSlackText(rig)
         report.expect(mineShows && posted == Self.short + Self.mine && c.draft?.body == Self.short + Self.mine,
-                      "Keep mine sends Kade's text",
+                      "Keep mine sends the user's text",
                       "after Keep mine the box kept his text and Send posted exactly it (box \(boxText == Self.short + Self.mine ? "his text" : "\(boxText?.count ?? 0) characters"), notice \(notice ? "up" : "gone"), posted \(posted == Self.short + Self.mine ? "his text" : posted.map { "\($0.count) characters" } ?? "nothing"))")
 
-        // 5. A single draft becomes several while Kade typed: his text is set aside, never saved.
+        // 5. A single draft becomes several while the user typed: his text is set aside, never saved.
         let shape = "ds-shape"
         try await drop(shape, ["draft": slack(Self.long)])
         model.open(card: shape)
@@ -146,13 +146,13 @@ struct DraftSyncCheck {
         let shownItem = boxes().first?.string
         report.expect(aside == Self.long + Self.mine && shownItem == Self.short && !actions.changedOnBoard(0, on: c)
                       && actions.edits[shape]?.saves(on: c).isEmpty == true && noticeShows(window),
-                      "draft becoming drafts sets Kade's edits aside",
+                      "draft becoming drafts sets the user's edits aside",
                       "the box shows the new item's body, the notice offers his \(aside?.count ?? 0) characters to copy, and nothing of his is saved")
         actions.discardSetAside(shape)
         try await settle(rig)
         report.expect(actions.edits[shape] == nil && !noticeShows(window), "Discard clears the set-aside edits", "the notice went and no edit is held")
 
-        // 6. A new item is added (a thread reply after a send): Kade's edit to item 1 stands.
+        // 6. A new item is added (a thread reply after a send): the user's edit to item 1 stands.
         let thread = "ds-thread"
         try await drop(thread, ["drafts": [slack(Self.long)]])
         model.open(card: thread)
@@ -164,7 +164,7 @@ struct DraftSyncCheck {
         let shown = boxes().map(\.string)
         report.expect(shown == [Self.long + Self.mine, Self.short] && actions.isDirty(.item(0), on: thread) && !actions.changedOnBoard(0, on: c)
                       && actions.setAside(thread) == nil && !noticeShows(window),
-                      "a new item leaves Kade's edit alone", "item 1 kept his typing with no notice, and item 2 shows the new reply")
+                      "a new item leaves the user's edit alone", "item 1 kept his typing with no notice, and item 2 shows the new reply")
 
         // 7. An item rewritten under his edit, on a card with several.
         try await drop(thread, ["drafts": [slack(Self.short), slack(Self.short)]])

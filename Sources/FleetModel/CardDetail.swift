@@ -27,7 +27,7 @@ public struct CardDetail: Sendable, Hashable {
     public struct Field: Sendable, Hashable {
         public var label: String
         public var value: String
-        /// Which draft field Kade edits here.
+        /// Which draft field the user edits here.
         public var field: DraftField
     }
 
@@ -84,9 +84,9 @@ public struct CardDetail: Sendable, Hashable {
     public var body: Body
     public var decision: Decision?
     public var drafts: Drafts?
-    /// Newest first, with Kade's own notes left out.
+    /// Newest first, with the user's own notes left out.
     public var activity: [ActivityLine]
-    /// Kade's notes and Chloe's replies on the card, oldest first: the Tell Chloe log.
+    /// The user's notes and Chloe's replies on the card, oldest first: the Tell Chloe log.
     public var conversation: [Message]
 
     public init(_ card: Card, cardIDs: Set<String>, zone: TimeZone = .current) {
@@ -112,7 +112,7 @@ public struct CardDetail: Sendable, Hashable {
         if let choices = card.choices, !choices.isEmpty, !closed { decision = .open(choices) }
         else if let choice = card.choice { decision = .chosen(choice) }
         drafts = Self.drafts(card)
-        activity = (card.log ?? []).filter { !$0.what.hasPrefix("Kade: ") }.reversed()
+        activity = (card.log ?? []).filter { !$0.what.hasPrefix("User: ") }.reversed()
             .map { ActivityLine(when: TimeText.when($0.at, zone: zone), text: Markdown.inline($0.what, cardIDs: cardIDs)) }
         conversation = Message.conversation(card)
     }
@@ -189,10 +189,10 @@ public struct Message: Hashable, Sendable {
     /// The card's sources, which Chloe's replies on the card cite as [n].
     public var citations: [Int: Citation]
 
-    /// Kade's notes from the card's log and Chloe's replies from its thread, oldest first.
+    /// The user's notes from the card's log and Chloe's replies from its thread, oldest first.
     public static func conversation(_ card: Card?) -> [Message] {
         let marker = "Attachments (open each with the Read tool):"
-        let kade = (card?.log ?? []).filter { $0.what.hasPrefix("Kade: ") }.map { l -> Message in
+        let user = (card?.log ?? []).filter { $0.what.hasPrefix("User: ") }.map { l -> Message in
             let parts = l.what.dropFirst(6).components(separatedBy: marker)
             let paths = parts.count > 1 ? parts[1].trimmingCharacters(in: .whitespacesAndNewlines) : ""
             let files = paths.isEmpty ? [] : paths.split(separator: /\s+(?=\/)/).map(String.init)
@@ -200,17 +200,17 @@ public struct Message: Hashable, Sendable {
         }
         let citations = Citation.numbered(card?.sources)
         let chloe = (card?.thread ?? []).map { Message(fromChloe: true, at: $0.at, text: $0.text, files: [], citations: citations) }
-        return (kade + chloe).enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
+        return (user + chloe).enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
     }
 
-    /// Whether this is the board's copy of a note Kade just sent: his, from the same minute or
+    /// Whether this is the board's copy of a note the user just sent: theirs, from the same minute or
     /// later, with the same words. The board keeps a card note on one line, so spacing is ignored.
     public func isCopy(of sent: Message) -> Bool {
         func words(_ t: String) -> String { t.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
         return !fromChloe && at >= sent.at.prefix(16) && words(text).contains(words(sent.text))
     }
 
-    /// The text as the board shows it: Chloe's as Markdown, Kade's as he typed it. Card ids
+    /// The text as the board shows it: Chloe's as Markdown, the user's as they typed it. Card ids
     /// (`cardIDs`, the cards on the board) and Linear issue ids become links, bold or not,
     /// and in Chloe's text each [n] citing a source becomes a citation.
     public func blocks(cardIDs: Set<String>) -> [MarkdownBlock] {

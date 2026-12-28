@@ -59,7 +59,7 @@ struct UnseenMenuTests {
         #expect(unseen.needsYou(board: board, chat: chat, now: BoardSamples.noon).map(\.target) == [.card("b"), .card("a")] as [BoardTarget?])
     }
 
-    @Test func cardsThatWaitOnKadeStayListedAfterTheUnseen() {
+    @Test func cardsThatWaitOnUserStayListedAfterTheUnseen() {
         var unseen = Unseen()
         unseen.add([.newCard(card: "new")])
         let board = BoardSamples.board([
@@ -98,7 +98,7 @@ struct UnseenMenuTests {
         #expect(unseen.needsYou(board: board, chat: [], now: BoardSamples.noon).map(\.target) == [.card("a"), .card("b")] as [BoardTarget?])
     }
 
-    /// A card waiting on Kade stays off the list once read, until its card changes.
+    /// A card waiting on the user stays off the list once read, until its card changes.
     @Test func aReadWaitingCardComesBackWhenItChanges() {
         var unseen = Unseen()
         let before = BoardSamples.board([BoardSamples.card("c", extra: #", "choices": ["Yes"], "updated": "2026-12-07T11:00:00Z""#)])

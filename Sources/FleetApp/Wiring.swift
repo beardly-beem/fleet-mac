@@ -45,7 +45,7 @@ enum Wiring {
     }
 
     /// The native board's part: it follows the store, opening a card counts as seen, the bell
-    /// lists what needs Kade, and Open Board in Browser opens the board page, the one the phone
+    /// lists what needs the user, and Open Board in Browser opens the board page, the one the phone
     /// uses, in the default browser.
     static func connectNative(_ native: NativeBoard, board: @escaping () -> URL, store: BoardStore, attention: Attention) {
         store.onFetch = { [weak native] update in

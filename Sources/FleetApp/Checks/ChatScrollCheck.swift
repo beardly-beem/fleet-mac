@@ -6,7 +6,7 @@ import Foundation
 /// The chat from Cmd+. and through a send, with a full chat of 200 messages (all the server
 /// serves). Cmd+. shows the chat in the frame it is pressed, at the newest message, with the
 /// cursor in its box. After Send the log stays on the newest message in every frame while
-/// Kade's message, Chloe's dots and her reply arrive. Scrolled up, a new message leaves it put.
+/// The user's message, Chloe's dots and her reply arrive. Scrolled up, a new message leaves it put.
 /// Scrolled up by a finger, a refresh and new notes never pull the log back toward the end.
 /// Tell Chloe keeps to its newest note the same way, on every card it shows.
 @MainActor
@@ -85,7 +85,7 @@ struct ChatScrollCheck {
         // The send is back. The board's copy comes with the next fetch, a moment later as in the app.
         for _ in 0..<10 { look(); try await Task.sleep(for: .milliseconds(5)) }
         await rig.feed.refresh()
-        try await waitUntil("Kade's message") { model.chat.last?.text == "Is the chat steady after Send?" }
+        try await waitUntil("The user's message") { model.chat.last?.text == "Is the chat steady after Send?" }
         let dots = Conversation.chloeTyping(model.chat)
         for _ in 0..<20 { look(); try await Task.sleep(for: .milliseconds(5)) }
         try rig.sandbox.appendChat(["id": "c-steady", "at": Date().formatted(.iso8601), "from": "chloe",
@@ -99,7 +99,7 @@ struct ChatScrollCheck {
         for _ in 0..<30 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let away = gaps.enumerated().filter { $0.element > 2 }
         report.expect(dots && !gaps.isEmpty && away.isEmpty, "the chat stays at the newest message through a send",
-                      away.isEmpty ? "\(gaps.count) frames through Kade's message, Chloe's dots and her reply, every one at the end of the log"
+                      away.isEmpty ? "\(gaps.count) frames through the user's message, Chloe's dots and her reply, every one at the end of the log"
                                    : "\(away.count) of \(gaps.count) frames left the end, by up to \(Int(away.map(\.element).max() ?? 0)) points (frames \(away.prefix(8).map(\.offset)))")
 
         // MARK: Scrolled up stays put
@@ -116,7 +116,7 @@ struct ChatScrollCheck {
         try await waitUntil("the later note") { model.chat.last?.text == "A later note." }
         for _ in 0..<10 { try await Task.sleep(for: .milliseconds(20)); rig.render() }
         let after = Self.chatLog(in: window)?.contentView.bounds.origin.y ?? -2
-        // The server serves the last 200, so the app keeps the older messages: none drops off above Kade.
+        // The server serves the last 200, so the app keeps the older messages: none drops off above the user.
         let oldest = model.chat.first?.id ?? ""
         report.expect(abs(after - before) < 2 && oldest == oldestBefore && model.chat.count > 200, "scrolled up, a new message leaves the log where it was",
                       "at \(Int(before)) before and \(Int(after)) after, \(model.chat.count) messages from \(oldest)")
@@ -124,7 +124,7 @@ struct ChatScrollCheck {
         try await fingerScrollUp(rig, "the chat", log: { Self.chatLog(in: window) }, into: &report) {
             model.openChat()
         } during: { n in
-            try rig.sandbox.appendChat(["id": "c-during-\(n)", "at": Date().formatted(.iso8601), "from": "chloe", "text": "A note while Kade scrolls, \(n)."])
+            try rig.sandbox.appendChat(["id": "c-during-\(n)", "at": Date().formatted(.iso8601), "from": "chloe", "text": "A note while the user scrolls, \(n)."])
         }
         try await fingerScrollUp(rig, "Tell Chloe", log: { Self.tellChloeLog(in: window) }, into: &report) {
             model.show(.focus)
@@ -136,22 +136,22 @@ struct ChatScrollCheck {
         }
     }
 
-    /// Kade scrolls up from the end of a log with a finger on the trackpad, a few points a step as a
+    /// The user scrolls up from the end of a log with a finger on the trackpad, a few points a step as a
     /// finger does, while the board refreshes and new notes arrive. Every frame must stay where
-    /// his scroll put it: the log never pulls him back toward the end.
+    /// their scroll put it: the log never pulls them back toward the end.
     private func fingerScrollUp(_ rig: NativeRig, _ name: String, log: () -> NSScrollView?, into report: inout CheckReport,
                             open: () -> Void, during: (Int) throws -> Void) async throws {
         open()
         for _ in 0..<15 { try await Task.sleep(for: .milliseconds(20)); rig.render() }
         guard let scroll = log(), let doc = scroll.documentView else { report.fail("scrolling up \(name) holds", "no log on screen"); return }
-        // Start at the end, as Kade does when he reads the newest note.
+        // Start at the end, as the user does when they read the newest note.
         scroll.contentView.scroll(to: NSPoint(x: 0, y: max(0, doc.frame.height - scroll.contentView.bounds.height)))
         scroll.reflectScrolledClipView(scroll.contentView)
         for _ in 0..<10 { try await Task.sleep(for: .milliseconds(20)); rig.render() }
         var pulled: [String] = []
-        // Where the visible part starts, from the top of the log. Kade's scroll moves it up 6
+        // Where the visible part starts, from the top of the log. The user's scroll moves it up 6
         // points a step. Rows the lazy log measures below the screen change the distance to the
-        // end, never this, so only this moving down is the log pulling him back.
+        // end, never this, so only this moving down is the log pulling them back.
         var lastTop = Self.fromTop(scroll)
         let startTop = lastTop
         for step in 0..<60 {
@@ -198,7 +198,7 @@ struct ChatScrollCheck {
 
     /// Tell Chloe on two cards with long threads: it opens at the newest note, a switch to the
     /// other card lands at the end of that card's notes even when the first was scrolled up, and
-    /// it stays at the end in every frame while Kade's note, the dots and Chloe's reply arrive.
+    /// it stays at the end in every frame while the user's note, the dots and Chloe's reply arrive.
     private func tellChloe(_ rig: NativeRig, into report: inout CheckReport) async throws {
         let model = rig.model, window = rig.native.window
         let start = Date().addingTimeInterval(-86_400)
@@ -245,7 +245,7 @@ struct ChatScrollCheck {
         Task { await model.actions.sendMessage(.card("pin-a"), toCard: "pin-a"); finished = true }
         while !finished { look(); try await Task.sleep(for: .milliseconds(2)) }
         await rig.feed.refresh()
-        try await waitUntil("Kade's note") { model.lists?.card("pin-a")?.log?.contains { $0.what.hasPrefix("Kade: Is Tell Chloe") } == true }
+        try await waitUntil("The user's note") { model.lists?.card("pin-a")?.log?.contains { $0.what.hasPrefix("User: Is Tell Chloe") } == true }
         let noteEnd = frames.count
         for _ in 0..<20 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let reply = "Steady.\n\n```\nline one\nline two\nline three\n```\n\nA longer paragraph after the code, so the reply is taller than the dots it replaces."
@@ -257,7 +257,7 @@ struct ChatScrollCheck {
         for _ in 0..<30 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let away = frames.enumerated().filter { $0.element > 2 }
         report.expect(!frames.isEmpty && away.isEmpty, "Tell Chloe stays at the newest note through a note and a reply",
-                      away.isEmpty ? "\(frames.count) frames through Kade's note, the dots and Chloe's reply, every one at the end of the log"
+                      away.isEmpty ? "\(frames.count) frames through the user's note, the dots and Chloe's reply, every one at the end of the log"
                                    : "\(away.count) of \(frames.count) frames left the end, by up to \(Int(away.map(\.element).max() ?? 0)) points (frames \(away.map(\.offset)); the note ended at \(noteEnd), the reply landed at \(replyAt))")
     }
 
@@ -287,7 +287,7 @@ struct ChatScrollCheck {
         return doc.isFlipped ? doc.frame.height + insets.bottom - visible.maxY : visible.minY + insets.bottom
     }
 
-    /// A chat message like the real ones: Chloe's in Markdown with lists, code and card ids, Kade's plain.
+    /// A chat message like the real ones: Chloe's in Markdown with lists, code and card ids, the user's plain.
     static func message(_ i: Int, at date: Date) -> [String: Any] {
         let chloe = i % 2 == 1
         let text = chloe ? [
@@ -295,7 +295,7 @@ struct ChatScrollCheck {
             "Three things changed:\n\n- the digest card\n- the Quest log order\n- a waiting item for Robin\n\nNothing else needs you.",
             "The run failed with this:\n\n```\nTraceback (most recent call last):\n  File \"run.py\", line \(i), in <module>\n    main()\nValueError: bad row \(i)\n```\n\nI fixed the row and reran it.",
             "| Step | Result |\n|---|---|\n| build | passed |\n| tests | passed |\n| push | waiting on you |",
-        ][i / 2 % 4] : "Message \(i) from Kade, asking about the next step and whether it is done."
-        return ["id": "c-\(i)", "at": date.formatted(.iso8601), "from": chloe ? "chloe" : "kade", "text": text]
+        ][i / 2 % 4] : "Message \(i) from the user, asking about the next step and whether it is done."
+        return ["id": "c-\(i)", "at": date.formatted(.iso8601), "from": chloe ? "chloe" : "user", "text": text]
     }
 }

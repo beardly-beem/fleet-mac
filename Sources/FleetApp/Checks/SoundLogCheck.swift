@@ -3,9 +3,9 @@ import FleetModel
 import Foundation
 import UserNotifications
 
-/// Kade heard macOS sounds he did not trigger (2026-12-08). Every beep and every notice now
+/// The user heard macOS sounds he did not trigger (2026-12-08). Every beep and every notice now
 /// leaves a line in sounds.log with its source, and no notice falls back to the Mac's default
-/// tone unless Kade picked it. The beeps are logged here but kept quiet.
+/// tone unless the user picked it. The beeps are logged here but kept quiet.
 @MainActor
 struct SoundLogCheck {
     func run(into report: inout CheckReport) async throws {

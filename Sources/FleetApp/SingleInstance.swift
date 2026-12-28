@@ -1,7 +1,7 @@
 import AppKit
 
 /// One Chloe at a time: a second copy (a check build, another install) quits at launch, so
-/// Kade never gets two menu bar items or two Ask Chloe panels.
+/// The user never gets two menu bar items or two Ask Chloe panels.
 enum SingleInstance {
     /// The process id of another running app with this bundle id, if there is one.
     @MainActor

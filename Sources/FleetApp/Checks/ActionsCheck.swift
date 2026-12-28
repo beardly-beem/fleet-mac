@@ -274,7 +274,7 @@ struct NativeActionsCheck {
         }
         try await waitUntil("Tell Chloe's box") { rig.render(); return noteBox() != nil }
         let oneLine = noteBox()?.frame.height ?? 0
-        // The glass box around the field, as Kade sees it.
+        // The glass box around the field, as the user sees it.
         func glassHeight() -> CGFloat { noteBox()?.superview?.superview?.frame.height ?? 0 }
         let glassBefore = glassHeight()
         let noteView = noteBox()?.documentView as? MessageTextView
@@ -289,19 +289,19 @@ struct NativeActionsCheck {
                       && actions.composer(.card("par-done-app")).text.isEmpty,
                       "Tell Chloe's box is one line again after a send",
                       "field \(Int(oneLine)) points empty, \(Int(grown)) with four lines, \(Int(after)) once the note was sent. The box \(Int(glassBefore)) points before and \(Int(glassAfter)) after")
-        try await x.page(#"await openCard(id); sideToggle(true); $("side-in").value = "A note from the page."; $("side-go").click(); await until("note", async () => (await onServer(id)).log.some((l) => l.what === "Kade: A note from the page."));"#,
+        try await x.page(#"await openCard(id); sideToggle(true); $("side-in").value = "A note from the page."; $("side-go").click(); await until("note", async () => (await onServer(id)).log.some((l) => l.what === "User: A note from the page."));"#,
                          card: "par-done-page")
         let appNote = try x.served("par-done-app").log?.last?.what, pageNote = try x.served("par-done-page").log?.last?.what
         let noteLine = actions.message(.composer(.card("par-done-app")))
-        report.expect(appNote?.hasPrefix("Kade: A note from the app.") == true && pageNote == "Kade: A note from the page." && noteLine == Conversation.notDeliveredOnCard
+        report.expect(appNote?.hasPrefix("User: A note from the app.") == true && pageNote == "User: A note from the page." && noteLine == Conversation.notDeliveredOnCard
                       && actions.composer(.card("par-done-app")).text.isEmpty,
-                      "card notes arrive as on the web board", "both land as \"Kade: ...\" in the card log, the box cleared and says \"\(noteLine ?? "")\"")
+                      "card notes arrive as on the web board", "both land as \"User: ...\" in the card log, the box cleared and says \"\(noteLine ?? "")\"")
 
         model.select(.waiting(WaitingKey(person: "Robin", what: "Signed order form")))
         actions.setText("Any news?", for: .waiting(WaitingKey(person: "Robin", what: "Signed order form")))
         await model.sendComposer()
         let framed = try x.served("fx-email-reply").log?.last?.what ?? ""
-        report.expect(framed == "Kade: About the waiting item \"Signed order form\" (waiting on Robin): Any news?",
+        report.expect(framed == "User: About the waiting item \"Signed order form\" (waiting on Robin): Any news?",
                       "waiting notes are framed as on the web board", framed)
         model.select(.waiting(WaitingKey(person: "IT", what: "A separate API key")))
         report.expect(model.conversation?.cardID == nil && { if case .waiting(let w) = model.detail { w.relatedCard == nil } else { false } }(),
@@ -318,10 +318,10 @@ struct NativeActionsCheck {
         await rig.feed.refresh()
         try await waitUntil("replies fetched") { model.chat.last?.text == "Reply **two**." }
         let pageUnread = try await x.page(#"localStorage.setItem(chatSeenKey, (await api("/api/chat")).messages.filter((m) => m.from === "chloe").slice(-3)[0].id); selected = null; await chatCheckUnread(); return String(chatUnread);"#, card: nil)
-        report.expect(typing && model.chatUnread == 2 && pageUnread == "2", "unread counts match", "the app shows \(model.chatUnread) new from Chloe and the page \(pageUnread), with dots while Kade wrote last")
+        report.expect(typing && model.chatUnread == 2 && pageUnread == "2", "unread counts match", "the app shows \(model.chatUnread) new from Chloe and the page \(pageUnread), with dots while the user wrote last")
 
         // The chat box keeps its frame from before Send, through sending, to Chloe's reply.
-        // Kade's message shows in the log at once, with Chloe's dots under it and no "Sending" text.
+        // The user's message shows in the log at once, with Chloe's dots under it and no "Sending" text.
         model.openChat()
         actions.setText("Frame check.", for: .chat)
         rig.render()

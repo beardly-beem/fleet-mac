@@ -1,4 +1,4 @@
-/// Keeps Kade's place when the board changes under him. Rows keep the server's order (cards sort
+/// Keeps the user's place when the board changes under him. Rows keep the server's order (cards sort
 /// by when the board first saw them, so a rewritten card does not move), and the selected row
 /// stays in the list after it leaves the view, until the selection moves.
 public enum LiveList {

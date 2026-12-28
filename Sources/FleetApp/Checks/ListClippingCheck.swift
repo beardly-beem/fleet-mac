@@ -3,7 +3,7 @@ import FleetModel
 import Foundation
 
 /// No list row is drawn shorter than its content, so no card hides under the row or group header
-/// below it. Works on Kade's real board (GET /api/cards from `FLEET_LIVE_BOARD`, default the local
+/// below it. Works on the user's real board (GET /api/cards from `FLEET_LIVE_BOARD`, default the local
 /// board), read at run time only, or the fixture board when that does not answer. In Everything it
 /// moves the last card of each group to Other and back, moves a card from Other into the group and
 /// back, then makes the window narrower and wider. `scripts/app-check.sh` launches it asking for
@@ -69,7 +69,7 @@ struct ListClippingCheck {
                       + "\(ProcessInfo.processInfo.arguments.drop { $0 != "-AppleShowScrollBars" }.dropFirst().first ?? "nothing")")
     }
 
-    /// Kade's board when the local server answers, else the fixture board.
+    /// The user's board when the local server answers, else the fixture board.
     static func startingBoard() async -> (BoardSnapshot, String) {
         let base = ProcessInfo.processInfo.environment["FLEET_LIVE_BOARD"] ?? "http://127.0.0.1:4317"
         if let url = URL(string: base + "/api/cards"),

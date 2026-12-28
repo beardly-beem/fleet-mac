@@ -17,7 +17,7 @@ struct ProjectsWebCheck {
         let client = BoardClient(endpoint: .sandbox(sandbox))
         guard let summary = try await client.projects().summary else { throw CheckError.timedOut("the sandbox has no /api/projects") }
 
-        // Kade may have put the patch on the live board already, and the sandbox copies the
+        // The user may have put the patch on the live board already, and the sandbox copies the
         // live page. Then the copy is taken back to the page without it first.
         let patchFile = Sandbox.defaultRepo.appending(path: "patches/board-page-projects.patch").path
         func runPatch(_ extra: [String]) throws -> Int32 {

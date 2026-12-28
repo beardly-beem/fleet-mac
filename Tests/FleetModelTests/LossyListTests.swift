@@ -23,7 +23,7 @@ struct LossyListTests {
     }
 
     @Test func aBadChatMessageIsLeftOut() throws {
-        let json = #"{"messages": [{"id": "a", "at": "2026-12-08T10:00:00Z", "from": "kade", "text": "hi"}, {"id": "b", "from": "chloe", "text": "no time"}]}"#
+        let json = #"{"messages": [{"id": "a", "at": "2026-12-08T10:00:00Z", "from": "user", "text": "hi"}, {"id": "b", "from": "chloe", "text": "no time"}]}"#
         let chat = try JSONDecoder().decode(ChatLog.self, from: Data(json.utf8))
         #expect(chat.messages.map(\.id) == ["a"] && chat.skipped == ["Couldn't read chat message 2 (b): missing at"])
     }

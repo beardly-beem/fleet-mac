@@ -11,7 +11,7 @@ protocol LoginItem {
 
 @MainActor
 struct SystemLoginItem: LoginItem {
-    static let label = "com.kadebeem.chloe.login"
+    static let label = "com.example.chloe.login"
     var agentFile: URL = FileManager.default.homeDirectoryForCurrentUser
         .appending(path: "Library/LaunchAgents/\(label).plist")
     var executable: URL = Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0])

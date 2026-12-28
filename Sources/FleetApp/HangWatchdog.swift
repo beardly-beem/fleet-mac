@@ -3,7 +3,7 @@ import Foundation
 
 /// Watches the main thread from a background thread. Every half second it queues a ping on the
 /// main queue. When a ping has waited longer than `limit`, it writes one report for that hang:
-/// the main thread's stack, the app's version and commit, where Kade was and the last things
+/// the main thread's stack, the app's version and commit, where the user was and the last things
 /// the app did. A healthy app pays one tiny main-queue block every half second.
 final class HangWatchdog: @unchecked Sendable {
     /// What the app was showing, as of the main thread's last answer.

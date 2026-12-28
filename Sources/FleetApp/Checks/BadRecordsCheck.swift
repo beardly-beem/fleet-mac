@@ -3,7 +3,7 @@ import FleetModel
 import Foundation
 
 /// Malformed records on a sandbox board: a card with no title, a Quest log item with a number
-/// for its title, a waiting item with no person (the shape that took Kade's board down on
+/// for its title, a waiting item with no person (the shape that took the user's board down on
 /// 2026-12-08) and a chat message with no time. Each is left out with its reason in the banner,
 /// everything else loads, the status stays Live, and the reasons go to the decode log. A Quest
 /// log the app cannot read at all shows that reason in the status, never "unreachable".

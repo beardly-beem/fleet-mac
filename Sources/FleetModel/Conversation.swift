@@ -1,4 +1,4 @@
-/// A place Kade writes to Chloe: the chat, or the Tell Chloe box of a card or a waiting item.
+/// A place the user writes to Chloe: the chat, or the Tell Chloe box of a card or a waiting item.
 /// Unsent text and files are kept per conversation.
 public enum Conversation: Hashable, Sendable {
     case chat
@@ -33,8 +33,8 @@ public enum Conversation: Hashable, Sendable {
         return "About the waiting item \"\(key.what)\" (waiting on \(key.person)):\n\n\(text)"
     }
 
-    /// Whether Chloe shows as typing in the chat: Kade wrote last.
+    /// Whether Chloe shows as typing in the chat: the user wrote last.
     public static func chloeTyping(_ chat: [ChatMessage]) -> Bool {
-        chat.last?.from == .known(.kade)
+        chat.last?.from == .known(.user)
     }
 }

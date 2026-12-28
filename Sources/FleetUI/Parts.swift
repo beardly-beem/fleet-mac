@@ -382,7 +382,7 @@ struct RailButton: View {
                 .background(selected ? Color.white.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .overlay(alignment: .topTrailing) {
                     if !entry.done, let count = entry.count, count > 0 {
-                        // Loud only where something needs Kade: the Today views, late items and
+                        // Loud only where something needs the user: the Today views, late items and
                         // unread chat. The other counts are quiet, as in the open sidebar.
                         CountBadge(text: "\(count)", tint: entry.tone == .late ? Palette.late : entry.tone == .new ? Palette.new
                                    : entry.view.isTile ? Color.accentColor : Color(nsColor: .tertiaryLabelColor))

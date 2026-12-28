@@ -1,6 +1,6 @@
 import Foundation
 
-/// The kinds of notification Kade can turn on or off.
+/// The kinds of notification the user can turn on or off.
 public enum NoticeKind: String, CaseIterable, Codable, Sendable {
     case newCard, chloeChat, cardReply, sendFailed, watcherStale, meetingPrep
 

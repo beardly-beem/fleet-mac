@@ -30,7 +30,7 @@
 +
 +
 +def cancel_reply(cid: str) -> dict:
-+    """Close Kade's Tell Chloe notes on a card that the chief has not been given yet."""
++    """Close the user's Tell Chloe notes on a card that the chief has not been given yet."""
 +    notes = [e for e in fl.open_events()
 +             if e["source"] == "board" and e["kind"] == "reply" and e["key"].split("|")[2] == cid]
 +    if not notes:
@@ -38,9 +38,9 @@
 +    if any(e["delivered_at"] for e in notes):
 +        raise AlreadyDelivered("Chloe already has this note, so it cannot be cancelled")
 +    for e in notes:
-+        fl.close_event(e["id"], "no_effect", "Kade cancelled this note on the board before Chloe had it.")
++        fl.close_event(e["id"], "no_effect", "The user cancelled this note on the board before Chloe had it.")
 +    with board_state() as st:
-+        add_log(entry(st, cid), "Kade cancelled a note before Chloe had it")
++        add_log(entry(st, cid), "The user cancelled a note before Chloe had it")
 +    log(f"cancelled {len(notes)} queued note(s) on card {cid}")
 +    return {"ok": True, "cancelled": len(notes)}
  

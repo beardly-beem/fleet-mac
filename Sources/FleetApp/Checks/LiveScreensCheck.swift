@@ -45,7 +45,7 @@ struct LiveScreensCheck {
     /// Draws every screen once and returns their names.
     private func shoot(board: BoardSnapshot, chat: [ChatMessage], projects: ProjectsState?, to url: (String) -> URL) async throws -> [String] {
         let native = NativeBoard(placement: .offScreen, defaults: .scratch(), copy: { _ in }, openURL: { _ in })
-        // Kade's window, or the width in CHLOE_SHOTS_WIDTH (1180 is where the columns get tight).
+        // The user's window, or the width in CHLOE_SHOTS_WIDTH (1180 is where the columns get tight).
         native.window.setContentSize(NSSize(width: ProcessInfo.processInfo.environment["CHLOE_SHOTS_WIDTH"].flatMap(Double.init) ?? 1512, height: 900))
         native.show()
         defer { native.window.orderOut(nil) }

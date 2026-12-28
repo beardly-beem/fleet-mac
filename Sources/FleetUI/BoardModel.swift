@@ -36,7 +36,7 @@ public final class BoardModel {
     @ObservationIgnored private var inspectorWanted = (shown: true, at: Date.distantPast)
     @ObservationIgnored private var echoing = false
 
-    /// The inspector's own write to its shown state, as when Kade drags it shut. While it
+    /// The inspector's own write to its shown state, as when the user drags it shut. While it
     /// slides after the app moved it (Cmd+R), SwiftUI writes back the state it had before,
     /// which closed a panel Cmd+R had just opened and reopened one it had just closed, so one
     /// Cmd+R seemed to need two. Such an echo, within 0.6 s of the app's move, is taken so
@@ -65,8 +65,8 @@ public final class BoardModel {
     /// The window is too narrow for the full sidebar, the list, a readable card and Tell Chloe
     /// side by side. Set by the root view from the window's width.
     public var windowNarrow = false
-    /// The sidebar shows as a rail: folded by Kade, or while Tell Chloe is turned on in a narrow
-    /// window. It unfolds by itself when Kade closes Tell Chloe or the window widens. It stays a
+    /// The sidebar shows as a rail: folded by the user, or while Tell Chloe is turned on in a narrow
+    /// window. It unfolds by itself when the user closes Tell Chloe or the window widens. It stays a
     /// rail on the views that have no Tell Chloe (the chat, a project), so going from a card to
     /// the chat and back does not fold and unfold it, which cost 40 ms each way.
     public var railShown: Bool { sidebarRail || (windowNarrow && showInspector) }
@@ -76,12 +76,12 @@ public final class BoardModel {
     /// left of it. The app reads it from the window's split view after each layout, so it moves
     /// through the panel's slide.
     public var inspectorWidth: CGFloat = 0
-    /// The width Tell Chloe opens at: the last one Kade dragged it to.
+    /// The width Tell Chloe opens at: the last one the user dragged it to.
     public var tellChloeWidth: CGFloat = TellChloeWidth.standard
     public var onTellChloeWidth: (CGFloat) -> Void = { _ in }
 
-    /// Kade dragged Tell Chloe's left edge: the panel opens at this width next time, and after
-    /// a relaunch. The app calls this only for his drag, never for a width the layout passes
+    /// The user dragged Tell Chloe's left edge: the panel opens at this width next time, and after
+    /// a relaunch. The app calls this only for their drag, never for a width the layout passes
     /// through (a narrow window, the panel sliding in).
     public func tellChloeDragged(to width: CGFloat) {
         let width = min(max(width, TellChloeWidth.range.lowerBound), TellChloeWidth.range.upperBound)
@@ -96,9 +96,9 @@ public final class BoardModel {
     public var detailInset: CGFloat = 0
     /// Card actions, draft edits and the boxes to Chloe.
     public let actions = ActionsModel()
-    /// The draft box Kade is typing in, so Cmd+Return and Cmd+S act on that item.
+    /// The draft box the user is typing in, so Cmd+Return and Cmd+S act on that item.
     public var focusedDraft: DraftField?
-    /// The box to Chloe Kade is typing in, so Cmd+Return sends it.
+    /// The box to Chloe the user is typing in, so Cmd+Return sends it.
     public var focusedComposer: Conversation?
     /// Asks a box to Chloe to take the keyboard. The number changes with each ask.
     public private(set) var composerFocusRequest: (conversation: Conversation, serial: Int)?
@@ -114,7 +114,7 @@ public final class BoardModel {
     public private(set) var search: SearchPalette?
     /// The sheet of every shortcut is open.
     public var showingHelp = false
-    /// What needs Kade, newest first, as the title bar bell and the menu bar menu list it.
+    /// What needs the user, newest first, as the title bar bell and the menu bar menu list it.
     public var needsYou: [Unseen.Entry] = []
     /// Marks one bell item read, or all of them (nil). The app saves it and sends a new list.
     public var onMarkRead: (Unseen.Entry?) -> Void = { _ in }
@@ -130,7 +130,7 @@ public final class BoardModel {
     public var onView: (BoardView) -> Void = { _ in }
     /// A card or the chat was opened, for the unseen count.
     public var onOpen: (BoardTarget) -> Void = { _ in }
-    /// The newest chat reply Kade has seen, to remember between launches.
+    /// The newest chat reply the user has seen, to remember between launches.
     public var onChatSeen: (String) -> Void = { _ in }
     /// View, Snooze or Dismiss on a prep banner.
     public var onPrepBanner: (PrepBannerAction, PrepMeeting) -> Void = { _, _ in }
@@ -140,7 +140,7 @@ public final class BoardModel {
     public var onOpenURL: (String) -> Void = { _ in }
     public var onCopy: (String) -> Void = { _ in }
     /// Asks the server for the latest board and chat in the background. The cached ones show meanwhile.
-    /// Kade zoomed the text to this `TextSize` step. The app saves it and applies it to `TextScale`.
+    /// The user zoomed the text to this `TextSize` step. The app saves it and applies it to `TextScale`.
     public var onTextSize: (Int) -> Void = { TextScale.shared.step = $0 }
     public var onRefresh: () -> Void = {}
     /// Asks for files to attach to a conversation (the system open panel in the app).
@@ -160,7 +160,7 @@ public final class BoardModel {
     // MARK: Board updates
 
     /// A new board from the server. The view, the selection and the list order stay put.
-    /// `projects` nil keeps the projects Kade already has.
+    /// `projects` nil keeps the projects the user already has.
     /// Records the last fetch left out because they could not be read, in words.
     public private(set) var skipped: [String] = []
 
@@ -198,7 +198,7 @@ public final class BoardModel {
     /// cards in the same list included.
     public private(set) var history = NavHistory<NavPlace>()
 
-    /// Where Kade is now, for the history.
+    /// Where the user is now, for the history.
     public var place: NavPlace {
         NavPlace(view: view, selection: selection, scroll: Double(detailOffset), tellChloe: showInspector)
     }
@@ -513,7 +513,7 @@ public final class BoardModel {
         if composerFocusRequest?.conversation == c { composerFocusRequest = nil }
     }
 
-    /// Sends the box Kade is typing in, or the selection's box.
+    /// Sends the box the user is typing in, or the selection's box.
     public func sendComposer() async {
         guard let (c, cardID) = conversation else { return }
         await actions.sendMessage(focusedComposer ?? c, toCard: focusedComposer == .chat ? nil : cardID)

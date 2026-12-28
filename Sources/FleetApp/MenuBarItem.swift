@@ -2,7 +2,7 @@ import AppKit
 import FleetModel
 import FleetUI
 
-/// Chloe in the menu bar with the bell's count, and the app's menu: what needs Kade, newest
+/// Chloe in the menu bar with the bell's count, and the app's menu: what needs the user, newest
 /// first (the title bar bell's list), the top of today's Quest log, Ask Chloe, Open
 /// Board and Quit. The menu is built each time it opens.
 @MainActor
@@ -10,7 +10,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     let item: NSStatusItem
     /// The app's own item. macOS (and menu bar tools such as Ice) keep an item's place and
     /// visibility in the app's defaults under this name. The check and trial builds share the
-    /// app's bundle id, so they use other names and can never move or hide Kade's item.
+    /// app's bundle id, so they use other names and can never move or hide the user's item.
     static let appName = "chloe-menu-bar"
     static func checkName(_ check: String) -> String { "chloe-check-\(check)" }
     var needsYouItems: () -> [Unseen.Entry] = { [] }
@@ -23,7 +23,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
 
     /// Where a new item goes, in points from the right edge of the menu bar. macOS puts an item
     /// it has never seen at the far left, which a menu bar tool such as Ice counts as hidden. This
-    /// puts it near the right instead, the first time only, so a moved item stays where Kade put it.
+    /// puts it near the right instead, the first time only, so a moved item stays where the user put it.
     static let firstPosition = 400
 
     init(autosaveName: String, defaults: UserDefaults = .standard) {

@@ -47,18 +47,18 @@ public enum DraftField: Hashable, Sendable {
     }
 }
 
-/// Kade's unsaved edits to one card's drafts. Only fields that differ from what the server
+/// The user's unsaved edits to one card's drafts. Only fields that differ from what the server
 /// serves are held, so a refetch never loses an edit and a saved edit drops out by itself.
 ///
 /// Each edit remembers the board's text it started from. When the board's text moves on under
-/// an edit (Chloe rewrote the draft), the item is changed on the board: Kade picks Use new or
+/// an edit (Chloe rewrote the draft), the item is changed on the board: the user picks Use new or
 /// Keep mine before it saves or sends, so nothing goes out that differs from both. An edit whose
-/// draft is gone (a single draft became several, or the other way round) is set aside for Kade
+/// draft is gone (a single draft became several, or the other way round) is set aside for the user
 /// to copy or discard, and never saved.
 public struct DraftEdits: Hashable, Sendable {
     private struct Edit: Hashable, Sendable {
         var text: String
-        /// What the server served for the field when Kade started this edit.
+        /// What the server served for the field when the user started this edit.
         var base: String
     }
 
@@ -66,7 +66,7 @@ public struct DraftEdits: Hashable, Sendable {
     /// The text of edits whose draft is gone from the card.
     public private(set) var setAside: String?
 
-    /// The line a save or send gives while an item changed on the board and Kade has not picked.
+    /// The line a save or send gives while an item changed on the board and the user has not picked.
     public static let pickFirst = "This draft changed on the board. Pick Use new or Keep mine first."
 
     public init() {}
@@ -101,7 +101,7 @@ public struct DraftEdits: Hashable, Sendable {
         text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 
-    /// What the field shows: Kade's edit, or the served value.
+    /// What the field shows: the user's edit, or the served value.
     public func value(_ field: DraftField, on card: Card) -> String {
         values[field]?.text ?? Self.served(field, on: card)
     }
@@ -121,12 +121,12 @@ public struct DraftEdits: Hashable, Sendable {
     /// Whether item `i` has anything to save.
     public func itemIsDirty(_ i: Int) -> Bool { values.keys.contains { $0.index == i } }
 
-    /// Whether the board's text of the single draft (nil) or item `i` moved on under Kade's edits.
+    /// Whether the board's text of the single draft (nil) or item `i` moved on under the user's edits.
     public func changedOnBoard(_ index: Int?, on card: Card) -> Bool {
         values.contains { $0.key.index == index && $0.value.base != Self.served($0.key, on: card) }
     }
 
-    /// Whether a save or send of `scope` must wait for Kade to pick.
+    /// Whether a save or send of `scope` must wait for the user to pick.
     public func changedOnBoard(before scope: SendScope, on card: Card) -> Bool {
         switch scope {
         case .draft: changedOnBoard(nil, on: card)
@@ -135,12 +135,12 @@ public struct DraftEdits: Hashable, Sendable {
         }
     }
 
-    /// Use new: drops Kade's edits to the item, so it shows the board's text.
+    /// Use new: drops the user's edits to the item, so it shows the board's text.
     public mutating func useServed(_ index: Int?) {
         values = values.filter { $0.key.index != index }
     }
 
-    /// Keep mine: Kade's edits to the item now stand against the board's current text.
+    /// Keep mine: The user's edits to the item now stand against the board's current text.
     public mutating func keepMine(_ index: Int?, on card: Card) {
         for (field, edit) in values where field.index == index {
             values[field] = Edit(text: edit.text, base: Self.served(field, on: card))

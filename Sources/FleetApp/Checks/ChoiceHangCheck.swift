@@ -4,7 +4,7 @@ import Foundation
 
 /// Picking a choice on a long card, with the app's full wiring (attention, bell, meeting alerts),
 /// never stalls the main thread: the card closes, the list and detail redraw and the app keeps
-/// answering. Runs on a long card like the one Kade picked on, and on the last card of its list.
+/// answering. Runs on a long card like the one the user picked on, and on the last card of its list.
 @MainActor
 struct ChoiceHangCheck {
     func run(into report: inout CheckReport) async throws {
@@ -32,7 +32,7 @@ struct ChoiceHangCheck {
             }
             var gaps = GapMeter()
             for _ in 0..<10 { rig.render(); gaps.tick(); try await Task.sleep(for: .milliseconds(30)) }
-            // Scrolled to the middle of the brief, as Kade would be when reading to the buttons.
+            // Scrolled to the middle of the brief, as the user would be when reading to the buttons.
             model.detailScroll.scrollTo(edge: .bottom)
             for _ in 0..<10 { rig.render(); gaps.tick(); try await Task.sleep(for: .milliseconds(30)) }
             _ = model.perform(.choose(1))

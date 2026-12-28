@@ -163,7 +163,7 @@ public struct TopBarTrail: View {
     }
 }
 
-/// The bell: how many things need Kade, and the list of them. A pick opens its card or the chat.
+/// The bell: how many things need the user, and the list of them. A pick opens its card or the chat.
 struct BellButton: View {
     @Bindable var model: BoardModel
 

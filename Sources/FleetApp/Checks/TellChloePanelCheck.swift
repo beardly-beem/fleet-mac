@@ -4,7 +4,7 @@ import FleetUI
 import Foundation
 
 /// Tell Chloe looks like the sidebar, with its header in the title bar's band. It opens again
-/// at the width Kade last dragged it to, also after a relaunch, and a width the layout
+/// at the width the user last dragged it to, also after a relaunch, and a width the layout
 /// passes through is never kept.
 @MainActor
 struct TellChloePanelCheck {
@@ -193,7 +193,7 @@ struct TellChloePanelCheck {
         for _ in 0..<10 { (again.window.contentView?.superview)?.layoutSubtreeIfNeeded(); again.window.displayIfNeeded(); try await Task.sleep(for: .milliseconds(60)) }
         let relaunched = TellChloePanelCheck.pane(in: again.window)?.view.frame.width ?? 0
         report.expect(abs(reopened - dragged) < 1 && abs(saved - dragged) < 1 && abs(relaunched - dragged) < 1,
-                      "Tell Chloe opens at the width Kade dragged it to, also after a relaunch",
+                      "Tell Chloe opens at the width the user dragged it to, also after a relaunch",
                       "dragged to \(Int(dragged)), reopens at \(Int(reopened)), \(Int(saved)) saved after a narrow and a wide window "
                       + "and a reopen, a relaunch opens at \(Int(relaunched))")
     }

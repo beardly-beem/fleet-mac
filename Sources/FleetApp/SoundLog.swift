@@ -2,7 +2,7 @@ import AppKit
 import ObjectiveC
 
 /// Writes every sound the app makes, or nearly makes, to `sounds.log` in the hang reports'
-/// folder, so a sound Kade did not expect has a source: each error beep (the key no view took,
+/// folder, so a sound the user did not expect has a source: each error beep (the key no view took,
 /// its window, the first responder and the call stack) and each notice (the sound it asked
 /// for). Started at launch. The checks point it at their own folder and keep the beep quiet.
 @MainActor

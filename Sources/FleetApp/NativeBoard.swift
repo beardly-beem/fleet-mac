@@ -153,7 +153,7 @@ final class NativeBoard: NSObject {
         }
     }
 
-    /// The card or the chat in front of Kade: Chloe is the active app and the board is its key window.
+    /// The card or the chat in front of the user: Chloe is the active app and the board is its key window.
     var inFront: BoardTarget? {
         guard placement == .offScreen || (NSApp.isActive && window.isKeyWindow) else { return nil }
         return showing
@@ -209,7 +209,7 @@ final class NativeBoard: NSObject {
 
 extension NativeBoard {
     /// Follows Tell Chloe's column after each layout: its width keeps the title bar's pill clear
-    /// of it, also at each step of the panel's slide in and out, and Kade's drag of its left
+    /// of it, also at each step of the panel's slide in and out, and the user's drag of its left
     /// edge is saved. The width comes from AppKit here, not from a SwiftUI reader on the column,
     /// which would hide the column's width limits and feed the pill back into the column's layout.
     func watchTellChloeWidth() {
@@ -222,7 +222,7 @@ extension NativeBoard {
                 let width = pane.isHidden ? 0 : pane.frame.width
                 if abs(self.model.inspectorWidth - width) >= 1 { self.model.inspectorWidth = width }
                 // SwiftUI moves the same divider when it lays the panel out or slides it in, so a
-                // resize is Kade's drag only while the mouse button is down and the window itself
+                // resize is the user's drag only while the mouse button is down and the window itself
                 // is not being resized.
                 guard self.mouseIsDown(), !self.window.inLiveResize, self.model.inspectorAvailable else { return }
                 self.model.tellChloeDragged(to: width)

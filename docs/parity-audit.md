@@ -9,7 +9,7 @@ Run on 2026-12-07 against the bench sandbox, never the live board. Each item is 
 
 ## Keyboard and mouse
 
-The keyboard pass sends real key events through the window and the menus (native-keys, native-actions, search, help, projects, quick). The mouse pass runs each control's own action against the sandbox, which is what its button runs (native-actions, menubar, links). Real pointer clicks could not be driven headless: SwiftUI publishes no accessibility tree in an off-screen window with no assistive app attached. So one short walk with the mouse stays in Kade's final sitting (KADE-FIRST-RUN.md, "Final sitting").
+The keyboard pass sends real key events through the window and the menus (native-keys, native-actions, search, help, projects, quick). The mouse pass runs each control's own action against the sandbox, which is what its button runs (native-actions, menubar, links). Real pointer clicks could not be driven headless: SwiftUI publishes no accessibility tree in an off-screen window with no assistive app attached. So one short walk with the mouse stays in the user's final sitting (FIRST-RUN.md, "Final sitting").
 
 ## Checklist
 
@@ -30,7 +30,7 @@ The keyboard pass sends real key events through the window and the menus (native
 | Search (Cmd+K), groups, snippets, keyboard | Same groups and order | search (10 queries against the page's own) |
 | Keys 1 to 8, Esc, Cmd+K, Cmd+., Cmd+Return | Same keys, plus arrows, Return and menu shortcuts | native-keys, help |
 | Usage ring, watcher banner, unreachable server, Updated time | Same | native-live |
-| Live refresh without losing place | Same, a card leaving the view stays until Kade moves | native-live |
+| Live refresh without losing place | Same, a card leaving the view stays until the user moves | native-live |
 | Card links open the card, other links the browser | Same | native-parity, links |
 | Notifications (five kinds), once each, clicks | Native notifications open native views | notify, links |
 | Badge in the title | Window title, Dock badge and menu bar count | menubar, native-live |
@@ -42,7 +42,7 @@ The keyboard pass sends real key events through the window and the menus (native
 - No light theme. The app is dark only, and the Theme button has no counterpart.
 - No phone layout. The phone keeps the web page.
 - The system font in place of Inter.
-- No chat explainer above the chat list (Kade, 2026-12-07).
+- No chat explainer above the chat list (the user, 2026-12-07).
 - No web view inside the app. Cmd+E opens the board page in the browser instead.
 - Sends take one click and Touch ID, where the page asks to confirm first.
 - Opening a card and the send round trip are under their targets, but slower than the web board (`docs/speed.md`).

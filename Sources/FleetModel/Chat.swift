@@ -15,7 +15,7 @@ public struct ChatLogFields: RecordFields {
 }
 
 public enum ChatAuthor: String, Sendable, Hashable, CaseIterable {
-    case kade, chloe
+    case user, chloe
 }
 
 public typealias ChatMessage = Record<ChatMessageFields>
@@ -31,7 +31,7 @@ public struct ChatMessageFields: RecordFields {
 
 /// The chat as the app keeps it. The server serves only the last 200 messages, so the app keeps
 /// the older ones it already holds in front of them: a new message never drops one off the top
-/// of the log Kade is reading.
+/// of the log the user is reading.
 public enum ChatHistory {
     public static func merge(_ kept: [ChatMessage], _ served: [ChatMessage]) -> [ChatMessage] {
         guard let first = served.first, let i = kept.firstIndex(where: { $0.id == first.id }) else { return served }

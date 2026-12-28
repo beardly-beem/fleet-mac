@@ -3,8 +3,8 @@ import Testing
 @testable import FleetModel
 
 struct MarkdownTests {
-    /// Kade's note: **mac-app-progress** in chat showed only as bold. A card id links inside
-    /// bold, and an issue id links in plain text, in Chloe's messages and in Kade's.
+    /// The user's note: **mac-app-progress** in chat showed only as bold. A card id links inside
+    /// bold, and an issue id links in plain text, in Chloe's messages and in the user's.
     @Test func chatLinksCardIdsInBoldAndIssueIds() {
         let ids: Set<String> = ["mac-app-progress"]
         for fromChloe in [true, false] {
@@ -19,8 +19,8 @@ struct MarkdownTests {
         }
     }
 
-    /// Kade's note from the Phase 4 check: a pasted log ran together on one highlighted line.
-    @Test func kadesMessagesKeepLineBreaksAndCodeBlocks() {
+    /// The user's note from the Phase 4 check: a pasted log ran together on one highlighted line.
+    @Test func usersMessagesKeepLineBreaksAndCodeBlocks() {
         let pasted = "Build failed:\n`error: no member 'fg'\n  230 | Text(x)\n      |     ^`\nsee **this**\n```\nlet a = 1\n    b\n```\nthanks"
         #expect(Markdown.message(pasted) == [
             .paragraph([InlineRun("Build failed:")]),
@@ -90,7 +90,7 @@ struct MarkdownTests {
     }
 
     /// The board logs a card note on one line, from its own clock in the same minute.
-    @Test func theBoardsCopyOfANoteMatchesWhatKadeSent() {
+    @Test func theBoardsCopyOfANoteMatchesWhatUserSent() {
         let sent = Message(fromChloe: false, at: "2026-12-08T19:58:42Z", text: "Two lines\n\nof note", files: [])
         let copy = Message(fromChloe: false, at: "2026-12-08T19:58:40Z", text: "Two lines of note", files: [])
         let older = Message(fromChloe: false, at: "2026-12-08T19:57:59Z", text: "Two lines of note", files: [])
@@ -98,7 +98,7 @@ struct MarkdownTests {
         #expect(copy.isCopy(of: sent) && !older.isCopy(of: sent) && !chloe.isCopy(of: sent))
     }
 
-    /// Kade, Dec 9: each [n] with a source n is a citation pill linking to it, as on the page.
+    /// The user, Dec 9: each [n] with a source n is a citation pill linking to it, as on the page.
     /// No source n, a source without a web url, code and link text keep their [n] as text.
     @Test func numberedSourcesBecomeCitations() throws {
         let card = try JSONDecoder().decode(Card.self, from: Data(BoardSamples.card("cites", extra: #"""

@@ -20,7 +20,7 @@ public struct Chip: Hashable, Sendable {
 public enum ReplyState: Sendable, Hashable {
     case chloeHasIt
     case queued
-    /// Kade's message is on its way to the board.
+    /// The user's message is on its way to the board.
     case sending
 
     public init?(cardID: String, replying: [String: Bool]) {
@@ -28,7 +28,7 @@ public enum ReplyState: Sendable, Hashable {
         self = has ? .chloeHasIt : .queued
     }
 
-    /// What shows under Kade's note. While it is on its way (sending, or sent and not yet back
+    /// What shows under the user's note. While it is on its way (sending, or sent and not yet back
     /// in the board's copy of the log) the dots show, so they never drop out between the send
     /// and the next fetch. Then the board's own state.
     public static func shown(sending: Bool, onItsWay: Bool, board: ReplyState?) -> ReplyState? {

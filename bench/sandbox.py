@@ -195,7 +195,7 @@ def build(root: Path, fleet: Path, port: int, bench_js, server_patch=None, confi
 
 def apply_patch(root: Path, patch: Path) -> None:
     """Patch the sandbox copy of the fleet, with paths as in the fleet folder. A patch the copy
-    already has (one Kade applied) is left out rather than applied twice. That check allows more
+    already has (one the user applied) is left out rather than applied twice. That check allows more
     fuzz, because a later patch can change the lines around an earlier one's hunks."""
     def run(*extra):
         return subprocess.run(["/usr/bin/patch", "-p1", "--quiet", "-d", str(root), *extra, "-i", str(patch)],

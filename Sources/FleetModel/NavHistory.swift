@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where Kade is on the board, as Back and Forward bring it back: the view, the selected
+/// Where the user is on the board, as Back and Forward bring it back: the view, the selected
 /// item, how far the detail is scrolled and whether Tell Chloe is open.
 public struct NavPlace: Equatable, Sendable {
     public var view: BoardView
@@ -16,7 +16,7 @@ public struct NavPlace: Equatable, Sendable {
     }
 }
 
-/// Back and Forward, as in Safari or Finder. Each place is saved as Kade leaves it, so going
+/// Back and Forward, as in Safari or Finder. Each place is saved as the user leaves it, so going
 /// back finds it as he left it. A new visit drops the places ahead.
 public struct NavHistory<Place: Equatable & Sendable>: Sendable {
     private var places: [Place] = []
@@ -28,7 +28,7 @@ public struct NavHistory<Place: Equatable & Sendable>: Sendable {
     public var canGoBack: Bool { index > 0 }
     public var canGoForward: Bool { index + 1 < places.count }
 
-    /// Kade went from `current` to `next`.
+    /// The user went from `current` to `next`.
     public mutating func visit(from current: Place, to next: Place) {
         guard current != next else { return }
         if places.isEmpty { places = [current] } else { places[index] = current }

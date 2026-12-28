@@ -60,7 +60,7 @@ public struct BoardLists: Sendable {
         return n == 0 ? "All clear" : "\(n) need\(n == 1 ? "s" : "") you"
     }
 
-    /// "(3) Chloe's board", or the plain title when nothing needs Kade.
+    /// "(3) Chloe's board", or the plain title when nothing needs the user.
     public var windowTitle: String {
         everything.isEmpty ? "Chloe's board" : "(\(everything.count)) Chloe's board"
     }
@@ -232,7 +232,7 @@ public struct BoardLists: Sendable {
         view == .chat ? [.chat] : sections(view).flatMap(\.rows).compactMap(\.selection)
     }
 
-    /// What a view selects when Kade switches to it.
+    /// What a view selects when the user switches to it.
     public func firstSelection(_ view: BoardView) -> Selection? {
         switch view {
         case .quest: questOpen.first?.card.map(Selection.card)
@@ -251,7 +251,7 @@ public struct BoardLists: Sendable {
             if questItems.isEmpty { return "No quest log yet. It arrives with the 8am digest." }
             return questOpen.isEmpty ? "Quest log cleared. Zoe is very proud of you." : nil
         case .chat:
-            // The web board explains the chat here. The app leaves it out (Kade, 2026-12-07).
+            // The web board explains the chat here. The app leaves it out (the user, 2026-12-07).
             return nil
         case .waiting:
             return waiting.isEmpty ? "Nobody owes you anything right now." : nil

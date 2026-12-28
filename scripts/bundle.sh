@@ -5,8 +5,8 @@
 #   scripts/bundle.sh --dest <dir>   a check copy somewhere else
 #
 # Only the install in ~/Applications is the real Chloe. A copy anywhere else is a check copy
-# with its own identity, so checks never share Kade's settings, state, notifications, crash
-# dialogs, links or login item: the bundle id com.kadebeem.chloe.check.<checkout folder>,
+# with its own identity, so checks never share the user's settings, state, notifications, crash
+# dialogs, links or login item: the bundle id com.example.chloe.check.<checkout folder>,
 # the name "Chloe Check <checkout folder>", and no chloe:// scheme. The app refuses to run a
 # check copy as the full app (AppDelegate).
 #
@@ -20,7 +20,7 @@ dest="$install"
 if [[ "${1:-}" == "--dest" ]]; then dest="$2"; fi
 
 name="Chloe"
-bundle_id="com.kadebeem.chloe"
+bundle_id="com.example.chloe"
 display_name="$name"
 check_copy=0
 if [[ "${dest:A}" != "${install:A}" ]]; then

@@ -10,7 +10,7 @@ struct AppSettingsTests {
         s.sound = .level
         s.textSize = 3
         s.launchAtLogin = true
-        s.boardAddress = URL(string: "http://kades-mbp.local:4317")!
+        s.boardAddress = URL(string: "http://my-mbp.local:4317")!
         let stored = s.stored
         #expect(AppSettings { stored[$0] } == s)
         #expect(stored[AppSettings.Key.notices] as? [String] == ["cardReply"])

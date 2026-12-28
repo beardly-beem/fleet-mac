@@ -34,7 +34,7 @@ public struct BoardSnapshotFields: RecordFields {
     }
 }
 
-/// The quest file: today's ranked list and what others owe Kade.
+/// The quest file: today's ranked list and what others owe the user.
 public typealias Quest = Record<QuestFields>
 public struct QuestFields: RecordFields {
     public var updated: String?

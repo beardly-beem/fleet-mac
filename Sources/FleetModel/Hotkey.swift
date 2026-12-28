@@ -14,7 +14,7 @@ public struct Hotkey: Equatable, Sendable {
     public var key: String
     public var modifiers: Modifiers
 
-    /// Control+Option+C. Kade's pick: Control+Option+Space is taken by another app's quick entry.
+    /// Control+Option+C. The user's pick: Control+Option+Space is taken by another app's quick entry.
     public static let quickCommandDefault = Hotkey(key: "c", modifiers: [.control, .option])
 
     public init(key: String, modifiers: Modifiers) {

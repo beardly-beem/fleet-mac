@@ -16,11 +16,11 @@ final class Attention {
     private(set) var unseen: Unseen
     /// Called with the bell's count whenever it may have changed, for the Dock and menu bar badge.
     var onCount: (Int) -> Void = { _ in }
-    /// Called with what needs Kade after every fetch and every open, for the title bar bell.
+    /// Called with what needs the user after every fetch and every open, for the title bar bell.
     var onNeedsYou: ([Unseen.Entry]) -> Void = { _ in }
-    /// What Kade is looking at right now, if anything. New replies there count as seen.
+    /// What the user is looking at right now, if anything. New replies there count as seen.
     var showing: () -> BoardTarget? = { nil }
-    /// What is in front of Kade: the board window with the app active. A reply there is read as
+    /// What is in front of the user: the board window with the app active. A reply there is read as
     /// it lands, so it posts nothing.
     var inFront: () -> BoardTarget? = { nil }
     /// The notification kinds turned on in Settings.
@@ -39,7 +39,7 @@ final class Attention {
         file.load()?.diff ?? BoardDiff()
     }
 
-    /// Kade opened a card or the chat in the window.
+    /// The user opened a card or the chat in the window.
     func opened(_ target: BoardTarget) {
         unseen.open(target)
         save()
@@ -60,13 +60,13 @@ final class Attention {
         save()
     }
 
-    /// Kade marked one bell item read, or all of them (nil).
+    /// The user marked one bell item read, or all of them (nil).
     func markRead(_ entry: Unseen.Entry?) {
         if let entry { unseen.markRead(entry, board: store.board) } else { unseen.markAllRead(board: store.board, chat: store.chat, now: .now) }
         save()
     }
 
-    /// What needs Kade now, newest first: the bell and the menu bar menu list this.
+    /// What needs the user now, newest first: the bell and the menu bar menu list this.
     func needsYou() -> [Unseen.Entry] {
         unseen.needsYou(board: store.board, chat: store.chat, now: .now)
     }

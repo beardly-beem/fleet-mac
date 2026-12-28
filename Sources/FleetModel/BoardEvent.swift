@@ -1,6 +1,6 @@
 import Foundation
 
-/// Something on the board that may need Kade: each one is announced once and counted as
+/// Something on the board that may need the user: each one is announced once and counted as
 /// unseen until he opens it.
 public enum BoardEvent: Hashable, Sendable {
     /// An open card.
@@ -33,7 +33,7 @@ public enum BoardEvent: Hashable, Sendable {
         }
     }
 
-    /// A reply Kade is reading as it lands: Chloe's chat message with the chat in front, or her
+    /// A reply the user is reading as it lands: Chloe's chat message with the chat in front, or her
     /// Tell Chloe reply with that card open. It gets no banner and no chime.
     public func isRead(lookingAt target: BoardTarget?) -> Bool {
         switch (self, target) {
@@ -69,7 +69,7 @@ public enum BoardEvents {
         return events
     }
 
-    /// Open as the board means it: needs Kade, sending, or failed.
+    /// Open as the board means it: needs the user, sending, or failed.
     public static func isOpen(_ card: Card) -> Bool {
         card.status.known.map { [.open, .sending, .failed].contains($0) } ?? false
     }

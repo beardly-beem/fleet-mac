@@ -12,7 +12,7 @@ public struct EdgeLook: Sendable, Equatable {
     /// No card, or a card with no effort and nothing running: the plain accent line.
     public static let plain = EdgeLook()
 
-    /// Working while one of Kade's actions on the card is in flight (a send, a save, a choice, a
+    /// Working while one of the user's actions on the card is in flight (a send, a save, a choice, a
     /// snooze), while the board is still sending it, and while a Tell Chloe note is on its way or
     /// Chloe has it. A note she has not picked up yet (Queued) is waiting, not work.
     public init(card: Card, actionRunning: Bool, reply: ReplyState?) {
