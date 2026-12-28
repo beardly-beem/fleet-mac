@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where the user is on the board, as Back and Forward bring it back: the view, the selected
-/// item, how far the detail is scrolled and whether Tell Chloe is open.
+/// item, how far the detail is scrolled and whether the Tell panel is open.
 public struct NavPlace: Equatable, Sendable {
     public var view: BoardView
     public var selection: Selection?

@@ -1,6 +1,6 @@
 import AppKit
 
-/// Chloe's picture for the menu bar: a full-color circle at 18 points with the unseen count
+/// The agent's picture for the menu bar: a full-color circle at 18 points with the unseen count
 /// drawn over it. Drawn on demand, so it is sharp at whatever scale the screen uses.
 enum MenuBarImage {
     static let size = NSSize(width: 18, height: 18)

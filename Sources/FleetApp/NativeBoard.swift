@@ -15,14 +15,14 @@ final class NativeBoard: NSObject {
     private let placement: Placement
     /// The sidebar's key hints while Command is held.
     private(set) var keyHints: KeyHints?
-    /// Whether the mouse button is down. A check plays it to drag Tell Chloe's edge off screen.
+    /// Whether the mouse button is down. A check plays it to drag the Tell panel's edge off screen.
     var mouseIsDown: () -> Bool = { NSEvent.pressedMouseButtons & 1 == 1 }
 
     static let viewKey = "board-view"
     static let chatSeenKey = "chat-seen"
     static let tellChloeWidthKey = "tell-chloe-width"
 
-    /// `pasteboard` is where Cmd+V in a box to Chloe reads from, and `chooseFiles` answers the
+    /// `pasteboard` is where Cmd+V in a box to the agent reads from, and `chooseFiles` answers the
     /// paperclip. Checks pass a private pasteboard and fixture files.
     init(placement: Placement = .onScreen, defaults: UserDefaults = .standard,
          copy: @escaping @MainActor @Sendable (String) -> Void = NativeBoard.copyToPasteboard,
@@ -52,7 +52,7 @@ final class NativeBoard: NSObject {
             window = offScreen
         }
         super.init()
-        window.title = "Chloe's board"
+        window.title = "\(AgentName.current)'s board"
         // No title in the title bar. The title stays for the Window menu and Mission Control.
         window.titleVisibility = .hidden
         window.isReleasedWhenClosed = false
@@ -128,7 +128,7 @@ final class NativeBoard: NSObject {
     /// A new board or chat from the store.
     func apply(_ board: BoardSnapshot, chat: [ChatMessage], projects: ProjectsState? = nil, chatSkipped: [String] = []) {
         model.apply(board: board, chat: chat, projects: projects, chatSkipped: chatSkipped)
-        window.title = model.lists?.windowTitle ?? "Chloe's board"
+        window.title = model.lists?.windowTitle ?? "\(AgentName.current)'s board"
         if let target = pending {
             pending = nil
             open(target)
@@ -153,7 +153,7 @@ final class NativeBoard: NSObject {
         }
     }
 
-    /// The card or the chat in front of the user: Chloe is the active app and the board is its key window.
+    /// The card or the chat in front of the user: Fleet is the active app and the board is its key window.
     var inFront: BoardTarget? {
         guard placement == .offScreen || (NSApp.isActive && window.isKeyWindow) else { return nil }
         return showing
@@ -189,7 +189,7 @@ final class NativeBoard: NSObject {
         // menu items stay on, since a switched-off item plays the error sound.
         if typing, command == .back || command == .forward { return }
         model.perform(command)
-        // Cmd+R that closed Tell Chloe: its box gives up the keyboard with the panel.
+        // Cmd+R that closed the Tell panel: its box gives up the keyboard with the panel.
         if command == .replyToChloe, !model.showInspector, window.firstResponder is NSTextView { window.makeFirstResponder(nil) }
     }
 
@@ -208,7 +208,7 @@ final class NativeBoard: NSObject {
 }
 
 extension NativeBoard {
-    /// Follows Tell Chloe's column after each layout: its width keeps the title bar's pill clear
+    /// Follows the Tell panel's column after each layout: its width keeps the title bar's pill clear
     /// of it, also at each step of the panel's slide in and out, and the user's drag of its left
     /// edge is saved. The width comes from AppKit here, not from a SwiftUI reader on the column,
     /// which would hide the column's width limits and feed the pill back into the column's layout.
@@ -230,16 +230,16 @@ extension NativeBoard {
         }
     }
 
-    /// Tell Chloe's pane: the last one of the split view whose last item is the inspector.
+    /// The Tell panel's pane: the last one of the split view whose last item is the inspector.
     static func tellChloePane(_ split: NSSplitView) -> NSView? {
         guard (split.delegate as? NSSplitViewController)?.splitViewItems.last?.behavior == .inspector else { return nil }
         return split.arrangedSubviews.last
     }
 
     /// macOS puts its own glass under an inspector: edge to edge, with a bright line down its
-    /// leading edge on a real display. Tell Chloe draws the sidebar's floating glass instead
+    /// leading edge on a real display. The Tell panel draws the sidebar's floating glass instead
     /// (`sidePanel`), and glass inside glass loses its fill on a real display. So the system's
-    /// glass is hidden and Tell Chloe's view moves out of it, pinned to the same place. Run on
+    /// glass is hidden and the Tell panel's view moves out of it, pinned to the same place. Run on
     /// every split layout, because AppKit can build the pane again.
     static func hideSystemGlass(in pane: NSView) {
         for case let glass as NSGlassEffectView in pane.subviews where !glass.isHidden {

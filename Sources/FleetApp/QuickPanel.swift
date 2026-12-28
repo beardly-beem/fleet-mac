@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 import SwiftUI
 
-/// The floating "ask Chloe" panel. It floats over every app and every Space, full-screen ones
+/// The floating "ask the agent" panel. It floats over every app and every Space, full-screen ones
 /// included, and takes the keyboard without bringing the rest of the app forward. It has no
 /// title bar: the view draws its own rounded glass, and the panel sizes itself to it.
 @MainActor

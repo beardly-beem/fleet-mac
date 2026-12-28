@@ -13,7 +13,7 @@ struct NoticeRulesTests {
         #expect(notice(.newCard(card: "a"))?.target == .card("a"))
         #expect(notice(.chloeChat(message: "m1"))?.target == .chat)
         #expect(notice(.cardReply(card: "a", at: "t1")) == Notice(
-            id: "reply|a|t1", title: "Chloe replied on Reply to Dana", body: "Card a: Done, see the draft", target: .card("a")))
+            id: "reply|a|t1", title: "\(AgentName.current) replied on Reply to Dana", body: "Card a: Done, see the draft", target: .card("a")))
         #expect(notice(.sendFailed(card: "b", item: 0, attempt: ""))?.body == "Card b: channel not found")
         #expect(notice(.watcherStale(lastRun: nil))?.target == nil)
     }

@@ -104,7 +104,7 @@ public final class Sandbox: @unchecked Sendable {
         try FileManager.default.removeItem(at: cardsFolder.appending(path: "\(id).json"))
     }
 
-    /// Appends one line to the sandbox chat log, as Chloe's reply script would.
+    /// Appends one line to the sandbox chat log, as the agent's reply script would.
     public func appendChat(_ message: [String: Any]) throws {
         let log = root.appending(path: "out/board/chat.jsonl")
         let handle = try FileHandle(forWritingTo: log)

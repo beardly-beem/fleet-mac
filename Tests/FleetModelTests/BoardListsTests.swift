@@ -12,7 +12,7 @@ struct BoardListsTests {
         #expect(l.questOpen.compactMap(\.card) == ["fx-slack-thread", "fx-choice-task", "fx-big-brief"])
         #expect(l.quick.map(\.id) == ["fx-slack-thread", "fx-github-inline", "fx-email-new", "fx-bench-send"])
         #expect(l.focus.map(\.id) == ["fx-text-copy", "fx-github-multi", "fx-email-reply", "fx-choice-task", "fx-big-brief"])
-        #expect(l.everything.count == 11 && l.needsYou == "11 need you" && l.windowTitle == "(11) Chloe's board")
+        #expect(l.everything.count == 11 && l.needsYou == "11 need you" && l.windowTitle == "(11) \(AgentName.midSentence)'s board")
         #expect(l.snoozed.map(\.id) == ["fx-snoozed"])
         #expect(l.closed.map(\.id) == ["fx-dismissed", "fx-sent"])
     }
@@ -20,12 +20,12 @@ struct BoardListsTests {
     @Test func theSidebarCountsAndMetaLines() {
         let nav = Self.lists.nav
         #expect(nav.map(\.view) == BoardView.allCases)
-        #expect(nav[0].count == 3 && !nav[0].done && nav[0].subtitle == "Needs you now, ranked by Chloe")
+        #expect(nav[0].count == 3 && !nav[0].done && nav[0].subtitle == "Needs you now, ranked by \(AgentName.midSentence)")
         #expect(nav[3].count == 11 && nav[4].count == 1 && nav[6].count == 2)
         #expect(nav[5].subtitle == "2 waiting · 1 late" && nav[5].tone == .late && nav[5].count == 2)
         #expect(nav[7].subtitle == "Anything, no card needed" && nav[7].count == nil)
         let unread = BoardLists(board: Self.lists.board, now: Self.now, chatUnread: 2).nav[7]
-        #expect(unread.subtitle == "2 new from Chloe" && unread.tone == .new && unread.count == 2)
+        #expect(unread.subtitle == "2 new from \(AgentName.midSentence)" && unread.tone == .new && unread.count == 2)
     }
 
     @Test func aTileWithNothingLeftIsDone() {

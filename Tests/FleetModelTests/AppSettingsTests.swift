@@ -41,7 +41,7 @@ struct AppSettingsTests {
 
     @Test func aHotkeyClashSaysWhy() {
         #expect(Hotkey(key: "space", modifiers: .command).clash == "Command+Space belongs to macOS.")
-        #expect(Hotkey(key: "k", modifiers: .command).clash == "Command+K is Search\u{2026} in Chloe's own menus.")
+        #expect(Hotkey(key: "k", modifiers: .command).clash == "Command+K is Search\u{2026} in Fleet's own menus.")
         #expect(Hotkey(key: "c", modifiers: .command).clash == "Command+C is a standard Mac shortcut (\u{2318}C).")
         #expect(Hotkey.quickCommandDefault.clash == nil)
     }

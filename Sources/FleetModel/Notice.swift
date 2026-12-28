@@ -37,10 +37,10 @@ public enum NoticeRules {
             return cardNotice(event, card, "New card:", lead)
         case .chloeChat(let id):
             guard let message = chat.first(where: { $0.id == id }) else { return nil }
-            return Notice(id: event.key, title: "Chloe replied in chat", body: short(message.text), target: .chat)
+            return Notice(id: event.key, title: "\(AgentName.current) replied in chat", body: short(message.text), target: .chat)
         case .cardReply(_, let at):
             guard let card, let reply = card.thread?.first(where: { $0.at == at }) else { return nil }
-            return cardNotice(event, card, "Chloe replied on", reply.text)
+            return cardNotice(event, card, "\(AgentName.current) replied on", reply.text)
         case .sendFailed(_, let item, _):
             guard let card else { return nil }
             let error = item.flatMap { card.drafts?[safe: $0]?.error } ?? card.log?.last?.what ?? "no reason given"

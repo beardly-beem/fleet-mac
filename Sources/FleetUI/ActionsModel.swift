@@ -9,13 +9,13 @@ import Observation
 @Observable
 public final class ActionsModel {
     /// Where a message shows: under the drafts, under the choices, under the card's buttons, or
-    /// under a box to Chloe.
+    /// under a box to the agent.
     public enum Slot: Hashable, Sendable {
         case drafts(String), choice(String), controls(String)
         case composer(Conversation)
     }
 
-    /// One box to Chloe: what the user typed and attached, and whether it is on its way.
+    /// One box to the agent: what the user typed and attached, and whether it is on its way.
     public struct Composer: Equatable, Sendable {
         public var text = ""
         public var files: [Attachment] = []
@@ -189,7 +189,7 @@ public final class ActionsModel {
     }
 
     /// Sends the box: to the chat, or to the card (a waiting item's note goes to its card, framed).
-    /// On success the box clears and the status line says when Chloe gets it. On failure the
+    /// On success the box clears and the status line says when the agent gets it. On failure the
     /// text and files stay, with the error.
     /// Stops what the box's Stop button stands for. A second press while one runs does nothing.
     public func stop(_ c: Conversation, _ target: StopTarget) async {
@@ -203,7 +203,7 @@ public final class ActionsModel {
         let box = composer(c)
         guard box.canSend else { return }
         let text = box.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        // The note leaves the box and shows in the log at once; Chloe's dots say it is on its way.
+        // The note leaves the box and shows in the log at once; the agent's dots say it is on its way.
         pending[c] = text.isEmpty ? nil : Message(fromChloe: false, at: Date().formatted(.iso8601), text: text, files: [])
         composers[c] = Composer(sending: true)
         messages[.composer(c)] = nil

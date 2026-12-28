@@ -18,7 +18,7 @@ final class DecodeLog {
         guard problems != last else { return }
         last = problems
         let lines = problems.isEmpty ? ["Everything reads again."] : problems
-        let text = (["Chloe \(Date().formatted(.iso8601))"] + lines).joined(separator: "\n") + "\n"
+        let text = (["Fleet \(Date().formatted(.iso8601))"] + lines).joined(separator: "\n") + "\n"
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let stamp = Date().formatted(.iso8601.year().month().day().time(includingFractionalSeconds: true)).replacingOccurrences(of: ":", with: "")

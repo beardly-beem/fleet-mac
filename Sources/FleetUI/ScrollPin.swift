@@ -1,7 +1,7 @@
 import CoreGraphics
 
 /// Keeps a message log on its newest message. A log at its end stays there while messages,
-/// Chloe's dots and her replies arrive, or the box below it grows. Once the user scrolls up, the
+/// the agent's dots and its replies arrive, or the box below it grows. Once the user scrolls up, the
 /// log stays where he put it until he scrolls back to the end.
 struct ScrollPin: Equatable {
     struct Geometry: Equatable {

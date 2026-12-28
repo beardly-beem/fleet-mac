@@ -19,7 +19,7 @@ struct NotifyCheck {
         let (store, feed, attention) = try await launch(client: client, sandbox: sandbox, file: file) { log.posted.append((.now, $0)) }
         report.expect(log.posted.isEmpty, "first look is quiet", "\(log.posted.count) notices for what was already on the board")
 
-        // Snoozed and closed before they arrive, each with a reply from Chloe.
+        // Snoozed and closed before they arrive, each with a reply from the agent.
         try setBoardState(sandbox, ["nt-snoozed": ["status": "open", "snooze_until": "2099-01-01T00:00:00Z"],
                                     "nt-closed": ["status": "done", "closed_at": isoNow()]])
         let reply: [String: Any] = ["thread": [["at": isoNow(), "text": "Reply on a quiet card"]]]
@@ -36,11 +36,11 @@ struct NotifyCheck {
         try await expectNotice("new card", key: "card|nt-new") {
             try sandbox.dropCard(id: "nt-new", title: "A new card")
         }
-        try await expectNotice("Chloe chat reply", key: "chat|nt-chat") {
+        try await expectNotice("\(AgentName.current) chat reply", key: "chat|nt-chat") {
             try sandbox.appendChat(["id": "nt-chat", "at": isoNow(), "from": "chloe", "text": "Here is the answer", "files": []])
         }
         let replyAt = isoNow()
-        try await expectNotice("Chloe card reply", key: "reply|nt-new|\(replyAt)") {
+        try await expectNotice("\(AgentName.current) card reply", key: "reply|nt-new|\(replyAt)") {
             try sandbox.dropCard(id: "nt-new", title: "A new card", extra: ["thread": [["at": replyAt, "text": "Updated the draft"]]])
         }
         // The sandbox server refuses this fixture's repo, so the send fails with a new attempt.
@@ -72,7 +72,7 @@ struct NotifyCheck {
         let quiet = keys.filter { $0.contains("nt-snoozed") || $0.contains("nt-closed") }
         let statuses = ["nt-snoozed", "nt-closed"].map { id in store.board?.cards.first { $0.id == id }?.status.rawValue ?? "missing" }
         report.expect(quiet.isEmpty && statuses == ["snoozed", "done"], "snoozed and closed cards stay quiet",
-                      "both on the board as \(statuses), each with a reply from Chloe, \(quiet.count) notices for them")
+                      "both on the board as \(statuses), each with a reply from \(AgentName.midSentence), \(quiet.count) notices for them")
 
         // What the user is reading as it lands posts nothing: a chat reply with the chat in front, a
         // card reply with that card open. A reply on another card still posts, and both count as seen.

@@ -94,7 +94,7 @@ public struct ActionResult: Decodable, Equatable, Sendable {
     public var ok: Bool
     public var error: String?
     public var url: String?
-    /// For chat and Tell Chloe: whether Chloe was woken now.
+    /// For chat and the Tell panel: whether the agent was woken now.
     public var delivered: Bool?
 
     public init(ok: Bool, error: String? = nil, url: String? = nil, delivered: Bool? = nil) {

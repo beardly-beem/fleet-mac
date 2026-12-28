@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "${0:A:h}/.."
 
-app="$HOME/Applications/Chloe.app"
+app="$HOME/Applications/Fleet.app"
 reports="$HOME/Library/Application Support/com.example.chloe/trial"
 quiet=$([[ "${1:-}" == "quiet" ]] && echo 1 || echo 0)
 

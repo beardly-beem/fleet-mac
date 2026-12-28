@@ -33,7 +33,7 @@ struct CitationsCheck {
         for _ in 0..<20 { try await Task.sleep(for: .milliseconds(20)); rig.render() }
 
         // What the model says should draw as pills: citations in the text runs of the card's
-        // sections and of Chloe's replies on it. Tables and quotes draw theirs elsewhere.
+        // sections and of the agent's replies on it. Tables and quotes draw theirs elsewhere.
         let decoded = try JSONDecoder().decode(Card.self, from: JSONSerialization.data(withJSONObject: real))
         let detail = CardDetail(decoded, cardIDs: [])
         var blocks: [MarkdownBlock] = []

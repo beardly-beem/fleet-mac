@@ -4,7 +4,7 @@ import FleetModel
 import Sandbox
 
 /// The title bar bell against a sandbox server: it lists what the menu bar menu lists (one
-/// model), new cards and Chloe's replies first and the cards that wait on a choice, a failed
+/// model), new cards and the agent's replies first and the cards that wait on a choice, a failed
 /// send or a failing watcher source after them. Its count is in the title bar, and a pick opens
 /// the card or the chat and marks it read, as its check does: it leaves the list until its card
 /// changes. A long count shows whole, and Clear all empties the list, also after a relaunch.
@@ -127,7 +127,7 @@ struct BellCheck {
             .write(to: sandbox.root.appending(path: "out/cards/\(id).json"))
         try await waitUntil("the changed card comes back") { model.needsYou.contains { $0.key == waiting.key } }
         report.expect(gone, "opening a card from the bell marks it read until its card changes",
-                      "\(waiting.title) opened, left the list and came back when Chloe added a choice")
+                      "\(waiting.title) opened, left the list and came back when \(AgentName.midSentence) added a choice")
 
         // The check beside it marks it read too.
         guard let back = model.needsYou.first(where: { $0.key == waiting.key }) else { throw CheckError.missing("the changed card") }

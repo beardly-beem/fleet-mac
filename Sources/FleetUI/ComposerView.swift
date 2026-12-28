@@ -29,7 +29,7 @@ struct AttachmentChips: View {
     }
 }
 
-/// The box to Chloe under the chat and in Tell Chloe: the paperclip, the text and Send in one
+/// The box to the agent under the chat and in the Tell panel: the paperclip, the text and Send in one
 /// row, as on the web board, with the box growing as the text grows. Return sends, Shift+Return adds a line,
 /// Cmd+V pastes text or attaches images and files, files can be dropped on it, and the paperclip
 /// opens the file picker. Text and files are kept per conversation until they are sent.
@@ -86,14 +86,14 @@ struct ComposerView: View {
                 // The box takes the full width whatever it holds, so the text never changes its size.
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .font(.system(size: MessageField.Style.board.fontSize))
-                // Stop takes Send's place while Chloe's dots or Queued show. Return in the box
+                // Stop takes Send's place while the agent's dots or Queued show. Return in the box
                 // still sends.
                 if let target = model.stopTarget(conversation, cardID: cardID) {
                     Button("Stop") { Task { await model.actions.stop(conversation, target) } }
                         .buttonStyle(.glass).controlSize(.small).frame(height: MessageField.Style.board.lineHeight)
                         .disabled(model.actions.stopping.contains(conversation))
-                        .help(target == .chat ? "Stop Chloe's turn in her chat window (\u{21E7}\u{2318}.)"
-                              : "Cancel this note before Chloe has it (\u{21E7}\u{2318}.)")
+                        .help(target == .chat ? "Stop \(AgentName.midSentence)'s turn in the chat window (\u{21E7}\u{2318}.)"
+                              : "Cancel this note before \(AgentName.midSentence) has it (\u{21E7}\u{2318}.)")
                         .accessibilityLabel("Stop")
                 } else {
                     Button("Send") { Task { await model.actions.sendMessage(conversation, toCard: cardID) } }

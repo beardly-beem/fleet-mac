@@ -4,11 +4,11 @@ import FleetUI
 import Foundation
 
 /// A long card with a wide Markdown table, the kind open when the app quit on Dec 8: AppKit
-/// gave up after more constraint passes than the window has views. Tell Chloe's width fed back
+/// gave up after more constraint passes than the window has views. The Tell panel's width fed back
 /// into layout twice. A width saved mid-layout became the panel's new ideal, which re-lays out
 /// every split pane, and its width on screen made every column lay out again. Neither may mark
 /// the panes' constraints again, and the card settles at every window and panel width, after a
-/// switch to another card and back, and while Chloe's replies land.
+/// switch to another card and back, and while the agent's replies land.
 ///
 /// `CHLOE_CARD_FILE=<card.json>` runs it on a real card instead of the built-in one.
 @MainActor
@@ -48,11 +48,11 @@ struct WideTableCheck {
             afterSave = max(afterSave, dirty().count)
         }
         model.tellChloeWidth = open
-        report.expect(afterSave <= idle, "a Tell Chloe width saved while it is open lays nothing out again",
+        report.expect(afterSave <= idle, "a Tell \(AgentName.midSentence) width saved while it is open lays nothing out again",
                       "\(afterSave) views marked for another constraint pass, \(idle) when idle")
 
-        // Tell Chloe's width as laid out, which the title bar pill follows. Only the pill and the
-        // detail column it sits on may update, never the sidebar, the list or Tell Chloe itself.
+        // The Tell panel's width as laid out, which the title bar pill follows. Only the pill and the
+        // detail column it sits on may update, never the sidebar, the list or the Tell panel itself.
         var columns: Set<String> = []
         for width in [300.0, 280] {
             model.inspectorWidth = width
@@ -60,8 +60,8 @@ struct WideTableCheck {
             columns.formUnion(dirty().filter { $0.contains("SidebarStyleContext") || $0.contains("InspectorStyleContext") || $0.contains("HeaderForSection") })
             rig.render()
         }
-        report.expect(columns.isEmpty, "Tell Chloe's width on screen moves only the title bar pill",
-                      columns.isEmpty ? "no sidebar, list or Tell Chloe pane marked" : "marked: \(columns.sorted().joined(separator: ", "))")
+        report.expect(columns.isEmpty, "Tell \(AgentName.midSentence)'s width on screen moves only the title bar pill",
+                      columns.isEmpty ? "no sidebar, list or Tell \(AgentName.midSentence) pane marked" : "marked: \(columns.sorted().joined(separator: ", "))")
 
         var worst = (passes: 0, what: "")
         var thread = card["thread"] as? [[String: Any]] ?? []
@@ -81,15 +81,15 @@ struct WideTableCheck {
                     try rig.sandbox.dropCard(id: id, title: title, extra: card)
                     await rig.feed.refresh()
                     passes += try await settle(rig)
-                    if passes > worst.passes { worst = (passes, "window \(Int(width)), Tell Chloe \(shown ? "\(Int(panel))" : "closed")") }
+                    if passes > worst.passes { worst = (passes, "window \(Int(width)), Tell \(AgentName.midSentence) \(shown ? "\(Int(panel))" : "closed")") }
                 }
             }
         }
-        report.expect(worst.passes < 12, "the wide card settles at every window and Tell Chloe width, through a card switch and a reply",
+        report.expect(worst.passes < 12, "the wide card settles at every window and Tell \(AgentName.midSentence) width, through a card switch and a reply",
                       "at most \(worst.passes) extra passes over four steps (\(worst.what))")
     }
 
-    /// Draws until the detail's height and Tell Chloe's width stop changing, for 3 passes in a
+    /// Draws until the detail's height and the Tell panel's width stop changing, for 3 passes in a
     /// row. Returns the passes before that.
     @discardableResult
     private func settle(_ rig: NativeRig) async throws -> Int {

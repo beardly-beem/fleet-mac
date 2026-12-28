@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 import Foundation
 
-/// A card's draft rewritten on the board while the app shows it. On 2026-12-08 Chloe cut a
+/// A card's draft rewritten on the board while the app shows it. On 2026-12-08 the agent cut a
 /// Slack draft from a long body to a short one and the app's Draft box kept the long one, even
 /// after the user reopened the card, so Send could have posted the old text. The box must follow the
 /// board unless the user has unsaved typing. Then the app says the draft changed and refuses to save

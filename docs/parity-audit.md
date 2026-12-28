@@ -24,8 +24,8 @@ The keyboard pass sends real key events through the window and the menus (native
 | Done, Dismiss, Snooze (presets and custom), Reopen, choices | Same, keyboard and buttons | native-actions, native-keys |
 | One request per action at a time, buttons disabled during a refresh | Same | native-actions |
 | Touch ID on sends and outward choices | One click, then Touch ID, no confirm sheet | native-actions |
-| Tell Chloe on cards and waiting items, with attachments | Inspector panel, Cmd+R | native-actions |
-| Chat with attachments, paste images, Chloe's dots | Chat view and Cmd+. | native-actions, quick |
+| The Tell panel on cards and waiting items, with attachments | Inspector panel, Cmd+R | native-actions |
+| Chat with attachments, paste images, the agent's dots | Chat view and Cmd+. | native-actions, quick |
 | Waiting detail: context, related card, also waiting | Same | native-parity |
 | Search (Cmd+K), groups, snippets, keyboard | Same groups and order | search (10 queries against the page's own) |
 | Keys 1 to 8, Esc, Cmd+K, Cmd+., Cmd+Return | Same keys, plus arrows, Return and menu shortcuts | native-keys, help |

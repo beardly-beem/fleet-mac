@@ -86,7 +86,7 @@ public struct CardDetail: Sendable, Hashable {
     public var drafts: Drafts?
     /// Newest first, with the user's own notes left out.
     public var activity: [ActivityLine]
-    /// The user's notes and Chloe's replies on the card, oldest first: the Tell Chloe log.
+    /// The user's notes and the agent's replies on the card, oldest first: the Tell panel log.
     public var conversation: [Message]
 
     public init(_ card: Card, cardIDs: Set<String>, zone: TimeZone = .current) {
@@ -179,17 +179,17 @@ public enum DraftTarget {
     }
 }
 
-/// One message in a conversation: the chat, or a card's Tell Chloe log.
+/// One message in a conversation: the chat, or a card's Tell panel log.
 public struct Message: Hashable, Sendable {
     public var fromChloe: Bool
     public var at: String
     public var text: String
     /// Paths on the board's Mac, served by `GET /api/upload?p=`.
     public var files: [String]
-    /// The card's sources, which Chloe's replies on the card cite as [n].
+    /// The card's sources, which the agent's replies on the card cite as [n].
     public var citations: [Int: Citation]
 
-    /// The user's notes from the card's log and Chloe's replies from its thread, oldest first.
+    /// The user's notes from the card's log and the agent's replies from its thread, oldest first.
     public static func conversation(_ card: Card?) -> [Message] {
         let marker = "Attachments (open each with the Read tool):"
         let user = (card?.log ?? []).filter { $0.what.hasPrefix("User: ") }.map { l -> Message in
@@ -210,9 +210,9 @@ public struct Message: Hashable, Sendable {
         return !fromChloe && at >= sent.at.prefix(16) && words(text).contains(words(sent.text))
     }
 
-    /// The text as the board shows it: Chloe's as Markdown, the user's as they typed it. Card ids
+    /// The text as the board shows it: the agent's as Markdown, the user's as they typed it. Card ids
     /// (`cardIDs`, the cards on the board) and Linear issue ids become links, bold or not,
-    /// and in Chloe's text each [n] citing a source becomes a citation.
+    /// and in the agent's text each [n] citing a source becomes a citation.
     public func blocks(cardIDs: Set<String>) -> [MarkdownBlock] {
         fromChloe ? Markdown.parse(text, cardIDs: cardIDs, citations: citations) : Markdown.message(text, cardIDs: cardIDs)
     }
@@ -248,12 +248,12 @@ public struct WaitingDetail: Sendable, Hashable {
     public var due: String?
     public var url: String?
     public var context: [MarkdownBlock]?
-    public static let noContext = "Chloe has not added context for this one yet. Ask on any related card, or in the chief pane."
+    public static let noContext = "\(AgentName.current) has not added context for this one yet. Ask on any related card, or in the chief pane."
     public var relatedCard: Related?
     public var others: [Related]
     /// Notes about a waiting item travel on its card, framed with what it is about.
     public var conversation: [Message]
-    public static let noCardNote = "This item has no related card, so a note cannot reach Chloe from here yet. Use the chat, and she will link a card."
+    public static let noCardNote = "This item has no related card, so a note cannot reach \(AgentName.midSentence) from here yet. Use the chat, and \(AgentName.midSentence) will link a card."
 
     public init?(_ key: WaitingKey, lists: BoardLists, zone: TimeZone = .current) {
         guard let w = lists.waitingItem(key) else { return nil }

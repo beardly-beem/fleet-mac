@@ -70,12 +70,12 @@ struct ScreensCheck {
         report.expect(saved.count >= 13, "a picture of every screen",
                       "\(saved.count) in docs/screens/glass at the attached screens' scale: \(saved.joined(separator: ", "))")
 
-        // This Mac's screens are 1x, so Retina is checked by drawing: Chloe's 24 point avatar
+        // This Mac's screens are 1x, so Retina is checked by drawing: the agent's 24 point avatar
         // drawn for a 2x screen must hold real detail, not a 1x picture blown up.
         if let avatar = BundleImages.avatar(points: 24) {
             let retina = Self.detail(Self.draw(avatar, pixels: 48))
             let upscaled = Self.detail(Self.draw(NSImage(cgImage: Self.draw(avatar, pixels: 24), size: NSSize(width: 24, height: 24)), pixels: 48))
-            report.expect(retina > upscaled * 1.3, "Chloe's picture is sharp on Retina",
+            report.expect(retina > upscaled * 1.3, "\(AgentName.current)'s picture is sharp on Retina",
                           "drawn at 2x it has \(String(format: "%.1f", retina / upscaled))x the fine detail of a 1x picture scaled up")
         }
     }

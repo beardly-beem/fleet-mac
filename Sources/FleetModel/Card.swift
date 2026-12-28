@@ -74,7 +74,7 @@ public struct ProjectFields: RecordFields {
     public enum CodingKeys: String, CodingKey, CaseIterable { case name, url }
 }
 
-/// One of Chloe's replies on the card's Tell Chloe thread.
+/// One of the agent's replies on the card's Tell panel thread.
 public typealias ThreadMessage = Record<ThreadMessageFields>
 public struct ThreadMessageFields: RecordFields {
     public var at: String

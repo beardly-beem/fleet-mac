@@ -16,7 +16,7 @@ public struct Chip: Hashable, Sendable {
     }
 }
 
-/// Where a Tell Chloe note on a card stands: Chloe has it (dots), or it waits for her.
+/// Where a Tell panel note on a card stands: the agent has it (dots), or it waits for the agent.
 public enum ReplyState: Sendable, Hashable {
     case chloeHasIt
     case queued

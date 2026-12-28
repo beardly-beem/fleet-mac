@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes Chloe's three notification chimes: square waves, a rising arpeggio each, soft and
+"""Makes Fleet's three notification chimes: square waves, a rising arpeggio each, soft and
 under a second. Writes Resources/Sounds/chloe-<name>.caf. Run it again only to change them.
 
     python3 scripts/make-chimes.py

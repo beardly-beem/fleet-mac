@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes Chloe's app icon from Resources/chloe-full.png (1254 x 1254) into
+"""Makes Fleet's app icon from Resources/chloe-full.png (1254 x 1254) into
 Resources/AppIcon-1024.png: the scene inside the picture's round frame, cropped so the frame
 and its dark corners fall outside, filling the macOS icon shape edge to edge.
 

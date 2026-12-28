@@ -7,7 +7,7 @@ public struct BoardActions: Sendable {
     public var open: @MainActor @Sendable (LinkTarget) -> Void
     /// Puts text on the clipboard.
     public var copy: @MainActor @Sendable (String) -> Void
-    /// What Cmd+V would paste into a box to Chloe: images and files as attachments, and the text.
+    /// What Cmd+V would paste into a box to the agent: images and files as attachments, and the text.
     public var clipboard: @MainActor @Sendable () -> Clipboard
     /// Reads files dropped or picked, as attachments.
     public var readFiles: @MainActor @Sendable ([URL]) -> [Attachment]

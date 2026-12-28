@@ -5,7 +5,7 @@ public struct BoardSnapshotFields: RecordFields {
     public var now: String
     public var watcherLastRun: String?
     public var attack: Quest?
-    /// Cards with an open Tell Chloe note: true once Chloe has it, false while it is queued.
+    /// Cards with an open Tell panel note: true once the agent has it, false while it is queued.
     public var replying: [String: Bool]
     public var claudeUsage: ClaudeUsage?
     /// Set by a server that checks Touch ID approvals.

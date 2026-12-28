@@ -101,7 +101,7 @@ public actor BoardClient {
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Stops Chloe's chat turn or cancels a queued note. Needs the write key and no Touch ID,
+    /// Stops the agent's chat turn or cancels a queued note. Needs the write key and no Touch ID,
     /// since nothing goes outward.
     public func stop(_ target: StopTarget) async throws -> StopResult {
         try JSONDecoder().decode(StopResult.self, from: try await post(target.path, json: Data("{}".utf8)))

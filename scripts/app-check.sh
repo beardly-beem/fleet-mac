@@ -4,13 +4,13 @@
 #   scripts/app-check.sh native-parity
 #
 # Builds the app bundle into .build/check-app (the installed app is left alone) and runs
-# `Chloe --check <name>`. Everything happens off screen. No permission is asked for.
+# `Fleet --check <name>`. Everything happens off screen. No permission is asked for.
 set -euo pipefail
 cd "${0:A:h}/.."
 dest=.build/check-app
 scripts/bundle.sh --dest "$dest" | grep -E "error|warning|Installed"
-# The check copy must never be the real Chloe: its own bundle id and no chloe:// scheme.
-info="$dest/Chloe.app/Contents/Info.plist"
+# The check copy must never be the real Fleet: its own bundle id and no chloe:// scheme.
+info="$dest/Fleet.app/Contents/Info.plist"
 id="$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$info")"
 if [[ "$id" != com.example.chloe.check.* ]] \
    || /usr/libexec/PlistBuddy -c "Print CFBundleURLTypes" "$info" >/dev/null 2>&1; then
@@ -30,7 +30,7 @@ extra=()
 # The list clipping check asks for scroll bars always shown, as a Mac with a mouse plugged in
 # does. The app must still use overlay bars.
 [[ "$1" == list-clipping ]] && extra=(-AppleShowScrollBars Always)
-"$dest/Chloe.app/Contents/MacOS/Chloe" --check "$1" -ApplePersistenceIgnoreState YES -NSQuitAlwaysKeepsWindows NO "${extra[@]}" &
+"$dest/Fleet.app/Contents/MacOS/Fleet" --check "$1" -ApplePersistenceIgnoreState YES -NSQuitAlwaysKeepsWindows NO "${extra[@]}" &
 app=$!
 trap 'kill $app 2>/dev/null || true' EXIT INT TERM HUP
 wait $app

@@ -22,7 +22,7 @@ public struct ChipView: View {
     }
 }
 
-/// Chloe's picture in a circle. The image is drawn from the full 512 pixel file at the
+/// The agent's picture in a circle. The image is drawn from the full 512 pixel file at the
 /// screen's scale, so it stays sharp on Retina.
 public struct AvatarView: View {
     let image: NSImage?
@@ -41,7 +41,7 @@ public struct AvatarView: View {
         .frame(width: size, height: size)
         .clipShape(Circle())
         .overlay(Circle().strokeBorder(.separator))
-        .accessibilityLabel("Chloe")
+        .accessibilityLabel(AgentName.current)
     }
 }
 
@@ -58,7 +58,7 @@ struct CountBadge: View {
     }
 }
 
-/// Why an action failed, under the part of the card it is about. Selectable, to copy it to Chloe.
+/// Why an action failed, under the part of the card it is about. Selectable, to copy it to the agent.
 struct ErrorLine: View {
     let text: String
     init(_ text: String) { self.text = text }
@@ -81,7 +81,7 @@ struct ModalScrim: View {
 }
 
 extension View {
-    /// A message's bubble in the chat and Tell Chloe, also around Chloe's working dots.
+    /// A message's bubble in the chat and the Tell panel, also around the agent's working dots.
     func bubble(_ fill: Color) -> some View {
         padding(.horizontal, 12).padding(.vertical, 8)
             .background(fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -141,8 +141,8 @@ extension SidebarRow {
     }
 }
 
-/// Where a Tell Chloe note stands: three dots while it is on its way and once Chloe has it,
-/// "Queued" when she has not picked it up. The note itself shows in the log at once, so the
+/// Where a Tell panel note stands: three dots while it is on its way and once the agent has it,
+/// "Queued" when the agent has not picked it up. The note itself shows in the log at once, so the
 /// dots are the only sign of the send.
 public struct ReplyStateView: View {
     let state: ReplyState
@@ -151,17 +151,17 @@ public struct ReplyStateView: View {
     public init(_ state: ReplyState, animated: Bool = true) { self.state = state; self.animated = animated }
 
     public var body: some View {
-        // One dots view for the send and for Chloe at work, so the hand-over never restarts them.
+        // One dots view for the send and for the agent at work, so the hand-over never restarts them.
         if state == .queued {
             Text("Queued").font(Fonts.small).foregroundStyle(.secondary)
         } else {
             WorkingDots(animated: animated).accessibilityElement()
-                .accessibilityLabel(state == .sending ? "Sending to Chloe" : "Chloe is on it")
+                .accessibilityLabel(state == .sending ? "Sending to \(AgentName.midSentence)" : "\(AgentName.current) is on it")
         }
     }
 }
 
-/// Chloe's working dots: three dots that rise and brighten in turn, as the web board's do.
+/// The agent's working dots: three dots that rise and brighten in turn, as the web board's do.
 /// The animation runs from the display's own clock, so it keeps going when the window is
 /// not key, and it ends when the dots leave the screen. Reduce motion holds them still.
 public struct WorkingDots: View {
@@ -314,15 +314,15 @@ public enum BoardLayout {
     static let railWidth: CGFloat = 68
     /// The center panel's inset from the window and the columns beside it.
     public static let panelInset: CGFloat = 8
-    /// Below this window width an open Tell Chloe folds the sidebar: the card keeps about 500
-    /// points at Tell Chloe's default width.
+    /// Below this window width an open Tell panel folds the sidebar: the card keeps about 500
+    /// points at the Tell panel's default width.
     public static let narrowWindow: CGFloat = 1340
     /// As a web app's page box (radius xl).
     static let panelRadius: CGFloat = 12
 }
 
 extension View {
-    /// Tell Chloe as a second sidebar: the sidebar's own glass panel, set in from the window's
+    /// The Tell panel as a second sidebar: the sidebar's own glass panel, set in from the window's
     /// top, right and bottom edges as the sidebar is from its top, left and bottom. Nothing is
     /// painted under it: the glass and the gutter around it sit on the window, as the sidebar's
     /// do, so both take the same tone on a real display.
@@ -412,7 +412,7 @@ struct RelativeTimeText: View {
 /// The glass the system draws behind the sidebar: AppKit's concentric glass container (its
 /// corners follow the window's) in its sidebar variant. AppKit gives the inspector the same
 /// class edge to edge in another variant, a darker tone (45 against the sidebar's 40 in an off
-/// screen picture), so Tell Chloe makes its own in the sidebar's and the window hides the
+/// screen picture), so the Tell panel makes its own in the sidebar's and the window hides the
 /// system's (`NativeBoard.hideSystemGlass`). Both are private, so without them it is the
 /// public glass, and `app-check.sh tell-chloe-panel` fails on the tone.
 struct SidebarGlass: NSViewRepresentable {

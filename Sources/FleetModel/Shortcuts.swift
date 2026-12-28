@@ -19,7 +19,7 @@ public enum BoardCommand: Hashable, Sendable {
     case snooze
     /// Preset 1 to 4, or 5 for Pick a time, while the snooze picker is open.
     case snoozePick(Int)
-    /// Opens Tell Chloe with the keyboard in its box, or closes it when it already has the keyboard.
+    /// Opens the Tell panel with the keyboard in its box, or closes it when it already has the keyboard.
     case replyToChloe, attachFiles
     case openSource, openProject
     case openChat
@@ -29,7 +29,7 @@ public enum BoardCommand: Hashable, Sendable {
     case back, forward
     /// Folds the sidebar to its rail of icons, or unfolds it.
     case toggleSidebar
-    /// Stops Chloe's chat turn, or cancels a Tell Chloe note she does not have yet.
+    /// Stops the agent's chat turn, or cancels a Tell panel note the agent does not have yet.
     case stop
     /// Opens or closes the sheet of every shortcut.
     case showHelp
@@ -100,9 +100,9 @@ public enum Shortcuts {
             Shortcut(command: .dismiss, title: "Dismiss", menu: "Card", key: .character("d"), modifiers: [.command, .shift]),
             Shortcut(command: .snooze, title: "Snooze\u{2026}", menu: "Card", key: .character("s"), modifiers: [.command, .option]),
             Shortcut(command: .reopen, title: "Reopen", menu: "Card", key: .character("r"), modifiers: [.command, .shift]),
-            Shortcut(command: .replyToChloe, title: "Tell Chloe", menu: "Card", key: .character("r"), modifiers: .command),
+            Shortcut(command: .replyToChloe, title: "Tell \(AgentName.midSentence)", menu: "Card", key: .character("r"), modifiers: .command),
             Shortcut(command: .attachFiles, title: "Attach Files\u{2026}", menu: "Card", key: .character("a"), modifiers: [.command, .shift]),
-            Shortcut(command: .stop, title: "Stop Chloe", menu: "Card", key: .character("."), modifiers: [.command, .shift]),
+            Shortcut(command: .stop, title: "Stop \(AgentName.midSentence)", menu: "Card", key: .character("."), modifiers: [.command, .shift]),
             Shortcut(command: .openSource, title: "Open Source", menu: "Card", key: .character("o"), modifiers: .command),
             Shortcut(command: .openProject, title: "Open Project", menu: "Card", key: .character("o"), modifiers: [.command, .shift]),
             Shortcut(command: .openInBrowser, title: "Open Board in Browser", menu: "Card", key: .character("e"), modifiers: .command),

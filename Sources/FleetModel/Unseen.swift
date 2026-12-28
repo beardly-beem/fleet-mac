@@ -1,6 +1,6 @@
 import Foundation
 
-/// New cards and Chloe's replies that the user has not opened in the app yet: the badge count, and
+/// New cards and the agent's replies that the user has not opened in the app yet: the badge count, and
 /// the newest of them at the top of the menu bar menu.
 public struct Unseen: Codable, Equatable, Sendable {
     /// Event key to where opening it happens.
@@ -85,7 +85,7 @@ public struct Unseen: Codable, Equatable, Sendable {
         /// Which item it is, for marking it read: its event key, `waiting|<card>` or `stale`.
         public var key: String
         public var title: String
-        /// What it is: "New card", "Chloe replied on the card", "Chloe in chat", "Waiting on your
+        /// What it is: "New card", "The agent replied on the card", "The agent in chat", "Waiting on your
         /// choice", "Send failed", "Watcher or check failing" or when the watcher last ran.
         public var kind: String
         /// Nil brings the board forward as it is (a stale watcher has no card).
@@ -103,10 +103,10 @@ public struct Unseen: Codable, Equatable, Sendable {
             let parts = key.split(separator: "|", maxSplits: 2).map(String.init)
             switch parts.first {
             case "card": return Entry(key: key, title: Self.short(cards[parts[1]]?.title ?? parts[1]), kind: "New card", target: target)
-            case "reply": return Entry(key: key, title: Self.short(cards[parts[1]]?.title ?? parts[1]), kind: "Chloe replied on the card", target: target)
+            case "reply": return Entry(key: key, title: Self.short(cards[parts[1]]?.title ?? parts[1]), kind: "\(AgentName.current) replied on the card", target: target)
             case "chat":
-                let text = chat.first { $0.id == parts[1] }?.text ?? "A reply from Chloe"
-                return Entry(key: key, title: Self.short(text), kind: "Chloe in chat", target: target)
+                let text = chat.first { $0.id == parts[1] }?.text ?? "A reply from \(AgentName.midSentence)"
+                return Entry(key: key, title: Self.short(text), kind: "\(AgentName.current) in chat", target: target)
             default: return nil
             }
         }

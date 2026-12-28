@@ -1,12 +1,12 @@
 import Foundation
 
-/// What the Stop button stops: Chloe's turn in her chat window, or a Tell Chloe note she does
-/// not have yet. A note she has is with the events pane, which Stop never touches.
+/// What the Stop button stops: the agent's turn in its chat window, or a Tell panel note the agent does
+/// not have yet. A note the agent has is with the events pane, which Stop never touches.
 public enum StopTarget: Hashable, Sendable {
     case chat
     case note(cardID: String)
 
-    /// Stop shows in place of Send while the chat shows Chloe's dots, or while a card's note
+    /// Stop shows in place of Send while the chat shows the agent's dots, or while a card's note
     /// shows Queued.
     public static func target(_ conversation: Conversation, cardID: String?, chat: [ChatMessage],
                               replying: [String: Bool]) -> StopTarget? {
@@ -28,10 +28,10 @@ public enum StopTarget: Hashable, Sendable {
     public func line(for result: StopResult) -> String? {
         switch self {
         case .chat:
-            if result.stopped == true { return "Stopped. Chloe got Esc in her chat window." }
-            return result.repeated == true ? nil : "Chloe's chat window is not open, so there was nothing to stop."
+            if result.stopped == true { return "Stopped. \(AgentName.current) got Esc in the chat window." }
+            return result.repeated == true ? nil : "\(AgentName.current)'s chat window is not open, so there was nothing to stop."
         case .note:
-            return "Note cancelled before Chloe had it."
+            return "Note cancelled before \(AgentName.midSentence) had it."
         }
     }
 }

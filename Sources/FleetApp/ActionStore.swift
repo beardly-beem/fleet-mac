@@ -53,7 +53,7 @@ final class ActionStore {
         return outcome
     }
 
-    /// Stops Chloe's chat turn or cancels a queued note, then reads the board again.
+    /// Stops the agent's chat turn or cancels a queued note, then reads the board again.
     func stop(_ target: StopTarget) async -> String? {
         let line: String?
         do {

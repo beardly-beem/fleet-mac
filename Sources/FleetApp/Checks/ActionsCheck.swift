@@ -119,7 +119,7 @@ struct NativeActionsCheck {
 
         model.open(card: "fx-github-multi")
         let reason = await rig.signer.reasons.last ?? ""
-        report.expect(reason.contains("PR 102") || reason.contains("drafts"), "Touch ID names the target", "the prompt read \"Chloe is trying to \(reason)\"")
+        report.expect(reason.contains("PR 102") || reason.contains("drafts"), "Touch ID names the target", "the prompt read \"Fleet is trying to \(reason)\"")
 
         try rig.sandbox.dropCard(id: "act-cancel", title: "Cancel at Touch ID",
                                  extra: ["draft": ["kind": "slack", "channel_id": "C1", "channel_label": "#sandbox", "body": "Never sent."]])
@@ -263,16 +263,16 @@ struct NativeActionsCheck {
         report.expect(keyPrompts == 1, "the action keys work through the menus",
                       "Cmd+D closed a card, Shift+Cmd+R reopened it, Shift+Cmd+D dismissed it, Cmd+Return sent a draft after one Touch ID prompt")
 
-        // MARK: Chat and Tell Chloe
+        // MARK: Chat and the Tell panel
 
-        // Tell Chloe's box grows with a long note, and is one line again once the note is sent.
+        // The Tell panel's box grows with a long note, and is one line again once the note is sent.
         model.open(card: "par-done-app")
         model.showInspector = true
         rig.render()
         func noteBox() -> NSScrollView? {
             rig.native.window.contentView.map(NativeKeysCheck.messageBoxes(in:))?.first?.enclosingScrollView
         }
-        try await waitUntil("Tell Chloe's box") { rig.render(); return noteBox() != nil }
+        try await waitUntil("Tell \(AgentName.midSentence)'s box") { rig.render(); return noteBox() != nil }
         let oneLine = noteBox()?.frame.height ?? 0
         // The glass box around the field, as the user sees it.
         func glassHeight() -> CGFloat { noteBox()?.superview?.superview?.frame.height ?? 0 }
@@ -287,7 +287,7 @@ struct NativeActionsCheck {
         let glassAfter = glassHeight()
         report.expect(oneLine > 0 && grown > oneLine && after == oneLine && glassAfter == glassBefore
                       && actions.composer(.card("par-done-app")).text.isEmpty,
-                      "Tell Chloe's box is one line again after a send",
+                      "Tell \(AgentName.midSentence)'s box is one line again after a send",
                       "field \(Int(oneLine)) points empty, \(Int(grown)) with four lines, \(Int(after)) once the note was sent. The box \(Int(glassBefore)) points before and \(Int(glassAfter)) after")
         try await x.page(#"await openCard(id); sideToggle(true); $("side-in").value = "A note from the page."; $("side-go").click(); await until("note", async () => (await onServer(id)).log.some((l) => l.what === "User: A note from the page."));"#,
                          card: "par-done-page")
@@ -305,7 +305,7 @@ struct NativeActionsCheck {
                       "waiting notes are framed as on the web board", framed)
         model.select(.waiting(WaitingKey(person: "IT", what: "A separate API key")))
         report.expect(model.conversation?.cardID == nil && { if case .waiting(let w) = model.detail { w.relatedCard == nil } else { false } }(),
-                      "a waiting item with no card shows the chat hint", "Tell Chloe shows \"\(WaitingDetail.noCardNote.prefix(60))...\" and no box")
+                      "a waiting item with no card shows the chat hint", "Tell \(AgentName.midSentence) shows \"\(WaitingDetail.noCardNote.prefix(60))...\" and no box")
 
         model.openChat()
         actions.setText("Hello from the app.", for: .chat)
@@ -318,10 +318,10 @@ struct NativeActionsCheck {
         await rig.feed.refresh()
         try await waitUntil("replies fetched") { model.chat.last?.text == "Reply **two**." }
         let pageUnread = try await x.page(#"localStorage.setItem(chatSeenKey, (await api("/api/chat")).messages.filter((m) => m.from === "chloe").slice(-3)[0].id); selected = null; await chatCheckUnread(); return String(chatUnread);"#, card: nil)
-        report.expect(typing && model.chatUnread == 2 && pageUnread == "2", "unread counts match", "the app shows \(model.chatUnread) new from Chloe and the page \(pageUnread), with dots while the user wrote last")
+        report.expect(typing && model.chatUnread == 2 && pageUnread == "2", "unread counts match", "the app shows \(model.chatUnread) new from \(AgentName.midSentence) and the page \(pageUnread), with dots while the user wrote last")
 
-        // The chat box keeps its frame from before Send, through sending, to Chloe's reply.
-        // The user's message shows in the log at once, with Chloe's dots under it and no "Sending" text.
+        // The chat box keeps its frame from before Send, through sending, to the agent's reply.
+        // The user's message shows in the log at once, with the agent's dots under it and no "Sending" text.
         model.openChat()
         actions.setText("Frame check.", for: .chat)
         rig.render()
@@ -355,7 +355,7 @@ struct NativeActionsCheck {
         frames.append(boxFrame())
         let moved = frames.filter { $0 != boxBefore }
         report.expect(boxBefore != .zero && sendingShown && moved.isEmpty, "the chat box keeps its size while sending",
-                      moved.isEmpty ? "\(NSStringFromRect(boxBefore)) before Send, in \(frames.count - 1) looks while sending and after Chloe's reply, with the message in the log at once"
+                      moved.isEmpty ? "\(NSStringFromRect(boxBefore)) before Send, in \(frames.count - 1) looks while sending and after \(AgentName.midSentence)'s reply, with the message in the log at once"
                                     : "\(NSStringFromRect(boxBefore)) before Send, then \(frames.map(NSStringFromRect)), message line \(actions.message(.composer(.chat)) ?? "none")")
 
         // MARK: Attachments
@@ -551,7 +551,7 @@ private struct Steps {
         try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]).write(to: url)
     }
 
-    /// The box to Chloe on screen.
+    /// The box to the agent on screen.
     func composerField() -> MessageTextView? {
         func find(_ v: NSView) -> MessageTextView? {
             if let t = v as? MessageTextView { return t }

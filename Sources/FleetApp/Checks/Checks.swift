@@ -3,7 +3,7 @@ import FleetAPI
 import Foundation
 import Sandbox
 
-/// Headless checks: `Chloe --check <name>`. Each starts its own sandbox copy of the board
+/// Headless checks: `Fleet --check <name>`. Each starts its own sandbox copy of the board
 /// server, works off screen, prints one line per result and quits with status 0 when all pass.
 /// None of them asks for a permission or posts a real notification.
 @MainActor

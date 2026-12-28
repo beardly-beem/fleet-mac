@@ -14,10 +14,10 @@ struct StopTests {
     }
 
     @Test func linesSayWhatHappened() {
-        #expect(StopTarget.chat.line(for: StopResult(ok: true, stopped: true)) == "Stopped. Chloe got Esc in her chat window.")
+        #expect(StopTarget.chat.line(for: StopResult(ok: true, stopped: true)) == "Stopped. \(AgentName.current) got Esc in the chat window.")
         #expect(StopTarget.chat.line(for: StopResult(ok: true, stopped: false, repeated: true)) == nil)
         #expect(StopTarget.chat.line(for: StopResult(ok: true, stopped: false))?.contains("not open") == true)
-        #expect(StopTarget.note(cardID: "c").line(for: StopResult(ok: true, cancelled: 1)) == "Note cancelled before Chloe had it.")
+        #expect(StopTarget.note(cardID: "c").line(for: StopResult(ok: true, cancelled: 1)) == "Note cancelled before \(AgentName.midSentence) had it.")
         #expect(StopTarget.note(cardID: "c 1").path == "/api/cards/c%201/reply/cancel")
     }
 }

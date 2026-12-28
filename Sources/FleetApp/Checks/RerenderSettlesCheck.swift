@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 import Foundation
 
-/// A card re-render settles: after a Tell Chloe note and Chloe's reply, and after a choice, the
+/// A card re-render settles: after a Tell panel note and the agent's reply, and after a choice, the
 /// long card's text runs are updated a bounded number of times and their text is replaced only
 /// when it changed. The text view once replaced its text on every update, which made SwiftUI lay
 /// it out again and update it again, and the window froze at 100% CPU.
@@ -37,7 +37,7 @@ struct RerenderSettlesCheck {
             try rig.sandbox.dropCard(id: id, title: "Three drafts with long notes", extra: [
                 "background": Self.long, "found": Self.long, "recommendation": Self.long,
                 "choices": ["Send all three", "Hold"], "effort": "focus",
-                "reply": "Chloe here. The second draft's To line is fixed, see **the draft** above and ENG-1234.",
+                "reply": "\(AgentName.current) here. The second draft's To line is fixed, see **the draft** above and ENG-1234.",
             ])
             await rig.feed.refresh()
         }
@@ -49,10 +49,10 @@ struct RerenderSettlesCheck {
         let zoom = try await measure("a zoom step") { _ = model.perform(.textBigger) }
         let afterZoom = try await measure("nothing after the zoom") {}
         let unzoom = try await measure("back to the default size") { _ = model.perform(.textDefault) }
-        // Three text runs on the card (background, found, recommendation) plus the Tell Chloe log.
+        // Three text runs on the card (background, found, recommendation) plus the Tell panel log.
         let bounded = { (m: (updates: Int, sets: Int)) in m.updates <= 60 && m.sets <= 12 }
         report.expect(idle.updates == 0 && idle.sets == 0 && bounded(note) && bounded(choice),
-                      "a long card's re-render settles after a Tell Chloe reply and after a choice",
+                      "a long card's re-render settles after a Tell \(AgentName.midSentence) reply and after a choice",
                       "idle: \(idle.updates) updates. Note and reply: \(note.updates) text run updates, \(note.sets) text replaced. "
                       + "Choice: \(choice.updates) updates, \(choice.sets) replaced")
         // A zoom replaces the text of every run on the card once, all of them since the detail

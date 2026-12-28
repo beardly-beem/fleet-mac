@@ -5,9 +5,9 @@ import Foundation
 public enum BoardEvent: Hashable, Sendable {
     /// An open card.
     case newCard(card: String)
-    /// A chat message from Chloe.
+    /// A chat message from the agent.
     case chloeChat(message: String)
-    /// Chloe's reply on a card's Tell Chloe thread.
+    /// The agent's reply on a card's Tell panel thread.
     case cardReply(card: String, at: String)
     /// A send that failed, on the card or on one of its drafts. `attempt` tells two failures apart.
     case sendFailed(card: String, item: Int?, attempt: String)
@@ -33,8 +33,8 @@ public enum BoardEvent: Hashable, Sendable {
         }
     }
 
-    /// A reply the user is reading as it lands: Chloe's chat message with the chat in front, or her
-    /// Tell Chloe reply with that card open. It gets no banner and no chime.
+    /// A reply the user is reading as it lands: the agent's chat message with the chat in front, or its
+    /// Tell panel reply with that card open. It gets no banner and no chime.
     public func isRead(lookingAt target: BoardTarget?) -> Bool {
         switch (self, target) {
         case (.chloeChat, .chat?): true

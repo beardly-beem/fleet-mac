@@ -29,7 +29,7 @@ What it changes in `board/server.py`:
    "board_approval_key": "<the base64 public key the app prints in Settings>"
    ```
 
-   That is the public key of the Touch ID key already made on this Mac. `~/Applications/Chloe.app/Contents/MacOS/Chloe --approval-key` prints it again.
+   That is the public key of the Touch ID key already made on this Mac. `~/Applications/Fleet.app/Contents/MacOS/Fleet --approval-key` prints it again.
 
 3. Check: `ls -l ~/fleet/state/board-token` shows `-rw-------`, and `curl -s http://127.0.0.1:4317/api/cards | grep -o '"api_version": 1'` prints a match.
 
@@ -84,7 +84,7 @@ The Projects view on the board page, so the phone has it too. It needs `board-se
 
 What it changes in `board/index.html`:
 
-- A ninth view, Projects (key 9 in a desktop browser), in the sidebar under Chat with Chloe. Its subtitle says how many projects are open.
+- A ninth view, Projects (key 9 in a desktop browser), in the sidebar under Chat with the agent. Its subtitle says how many projects are open.
 - The page fetches `/api/projects` beside `/api/cards` at every refresh. A board without it answers 404, and the rest of the page works as before.
 - One row per open project in the board's order, then Other, with the same fields as the Mac app: name, initiative, Linear status, health, target, milestone with progress, counts, the first three items, who it waits on and the last change. When the Linear copy is over 30 minutes old, or its last refresh failed, the list and the detail say how old it is and why.
 - A project's detail lists its Linear issues, tasks, cards and waiting items. An issue or task opens in Linear, a card opens on the page, a waiting item opens in Waiting on people. Open in Linear opens the project.
@@ -114,7 +114,7 @@ What they change:
 
 - `lib/fleetlib.py` gains `interrupt_chat()`. It presses Esc once in the chat pane (role chat) with `rex send-key ... escape` and never touches the events pane. It returns False when the chat pane is not open.
 - `board/server.py` gains `POST /api/chat/stop`. It calls `interrupt_chat()` once and ignores a repeat within 3 seconds, so a double press cannot open Claude Code's rewind menu. The first press after a server start always goes through. The answer is `{"ok": true, "stopped": true}`, or `"repeat": true` for an ignored press.
-- `board/server.py` gains `POST /api/cards/<id>/reply/cancel`. It closes the card's open board/reply events as `no_effect` only when none of them has been delivered, and adds "The user cancelled a note before Chloe had it" to the card log. It answers 404 when there is no open note, and 409 with `"delivered": true` when Chloe already has it.
+- `board/server.py` gains `POST /api/cards/<id>/reply/cancel`. It closes the card's open board/reply events as `no_effect` only when none of them has been delivered, and adds "The user cancelled a note before the agent had it" to the card log. It answers 404 when there is no open note, and 409 with `"delivered": true` when the agent already has it.
 - Both need the board write key, as every write does, and neither needs Touch ID, because nothing goes outward.
 
 Both diffs were made from the live files as they were on 2026-12-07 (board/server.py sha256 0b6742af..., lib/fleetlib.py sha256 a6cddf0e...).
@@ -153,4 +153,4 @@ Patch hashes (sha256):
 - `board-server-stop.patch` 60e76a026c446e3322e721e18f6f0559b835d02c112bcf8b0c83fe8e306fb597
 - `fleetlib-interrupt-chat.patch` 9ac1635d7c4afdf0fe2e264178fb4c6854d23594d528b1048f575450ea090260
 
-A note on the live server, outside these patches: it keys a Tell Chloe note by the second, so a second note on the same card within the same second is dropped.
+A note on the live server, outside these patches: it keys a Tell panel note by the second, so a second note on the same card within the same second is dropped.

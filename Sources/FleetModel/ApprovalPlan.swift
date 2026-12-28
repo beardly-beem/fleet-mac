@@ -5,7 +5,7 @@ import Foundation
 public enum ApprovalPlan: Equatable, Sendable {
     /// Not one that needs Touch ID, or the server does not check approvals: the page posts it as before.
     case passThrough
-    /// `reason` completes the Touch ID prompt's "Chloe is trying to ...".
+    /// `reason` completes the Touch ID prompt's "Fleet is trying to ...".
     case send(cardID: String, SendRequest, reason: String)
     case choose(cardID: String, choice: String, reason: String)
     case refuse(ApprovalRefusal)
@@ -32,7 +32,7 @@ public enum ApprovalPlan: Equatable, Sendable {
 }
 
 /// The Touch ID prompt's text for a send: what goes out and where, so the prompt itself is the
-/// confirm. macOS shows it as "Chloe is trying to <reason>."
+/// confirm. macOS shows it as "Fleet is trying to <reason>."
 public enum TouchIDReason {
     /// "send a Slack message to #team", "send 3 replies on PR 1234", "send 2 drafts from <card>".
     public static func send(card: Card, scope: SendScope) -> String {

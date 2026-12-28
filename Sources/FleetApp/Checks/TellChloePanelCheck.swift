@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 import Foundation
 
-/// Tell Chloe looks like the sidebar, with its header in the title bar's band. It opens again
+/// The Tell panel looks like the sidebar, with its header in the title bar's band. It opens again
 /// at the width the user last dragged it to, also after a relaunch, and a width the layout
 /// passes through is never kept.
 @MainActor
@@ -14,15 +14,15 @@ struct TellChloePanelCheck {
         let rig = try await NativeRig(web: false, defaults: Self.defaults)
         defer { rig.stop() }
         let model = rig.model, window = rig.native.window
-        // Wide enough that the columns leave Tell Chloe room for any width it may take.
+        // Wide enough that the columns leave the Tell panel room for any width it may take.
         window.setContentSize(NSSize(width: 1700, height: 900))
         model.open(card: "fx-slack-thread")
         try await settle(rig)
 
-        // The look, from a picture of the window: Tell Chloe is the sidebar's mirror image. Each
+        // The look, from a picture of the window: the Tell panel is the sidebar's mirror image. Each
         // sample on the sidebar (its glass, the gutter outside its edges, the first point inside
         // them and along its top corner) has the same tone at the same place mirrored on Tell
-        // Chloe. Then its title and close button sit level with the window buttons and the
+        // the agent. Then its title and close button sit level with the window buttons and the
         // sidebar button, in the title bar's band, and a click on the close button reaches it.
         let image = try Snapshot.image(window)
         let scale = CGFloat(image.width) / window.frame.width
@@ -47,14 +47,14 @@ struct TellChloePanelCheck {
         let picture = FileManager.default.temporaryDirectory.appending(path: "chloe-tell-chloe-panel.png")
         try? Snapshot.write(image, to: picture)
         report.expect(side > 0 && pairs[0].sidebar != pairs[1].sidebar && differ.isEmpty,
-                      "Tell Chloe has the sidebar's glass, tone, inset and corner",
-                      "sidebar/Tell Chloe: " + pairs.prefix(7).map { "\($0.name) \($0.sidebar)/\($0.panel)" }.joined(separator: ", ")
+                      "Tell \(AgentName.midSentence) has the sidebar's glass, tone, inset and corner",
+                      "sidebar/Tell \(AgentName.midSentence): " + pairs.prefix(7).map { "\($0.name) \($0.sidebar)/\($0.panel)" }.joined(separator: ", ")
                       + (differ.isEmpty ? ", and the corner" : "; differ at " + differ.map(\.name).joined(separator: ", ")) + " (\(picture.lastPathComponent))")
 
         // The system's own inspector glass draws a bright line down the pane's leading edge on
         // a real display and takes the fill from any glass inside it, so none may be showing.
         let systemGlass = Self.pane(in: window)?.view.subviews.filter { $0 is NSGlassEffectView && !$0.isHidden }.count
-        report.expect(systemGlass == 0, "The system's inspector glass is hidden under Tell Chloe",
+        report.expect(systemGlass == 0, "The system's inspector glass is hidden under Tell \(AgentName.midSentence)",
                       systemGlass.map { "\($0) showing in the pane" } ?? "no pane found")
 
         // Rows of the title bar band where the picture is brighter than the glass, in a column
@@ -68,7 +68,7 @@ struct TellChloePanelCheck {
         let buttons = window.standardWindowButton(.closeButton).map { h - $0.convert($0.bounds, to: nil).midY } ?? 0
         let title = middle(paneLeft + 12...paneLeft + 100), close = middle(w - inset - 36...w - inset - 8)
         // A click where the close button draws, played into the window as the card id check's
-        // is (the mouse up waits in the queue to end the button's tracking), hides Tell Chloe.
+        // is (the mouse up waits in the queue to end the button's tracking), hides the Tell panel.
         let at = NSPoint(x: w - inset - 22, y: h - (close ?? 0))
         func event(_ type: NSEvent.EventType) -> NSEvent? {
             NSEvent.mouseEvent(with: type, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
@@ -83,10 +83,10 @@ struct TellChloePanelCheck {
         model.showInspector = true
         try await settle(rig)
         report.expect(title.map { abs($0 - buttons) <= 2 } == true && close.map { abs($0 - buttons) <= 2 } == true && hidden,
-                      "Tell Chloe's title and close button sit level with the sidebar's top row, and a click on the close button hides it",
+                      "Tell \(AgentName.midSentence)'s title and close button sit level with the sidebar's top row, and a click on the close button hides it",
                       "middles from the window's top: the window buttons \(buttons), the title \(title.map { "\($0)" } ?? "not found"), "
                       + "the close button \(close.map { "\($0)" } ?? "not found"); a click on it "
-                      + (hidden ? "hides Tell Chloe" : "leaves Tell Chloe open"))
+                      + (hidden ? "hides Tell \(AgentName.midSentence)" : "leaves Tell \(AgentName.midSentence) open"))
 
         // The box: one line tall with nothing typed (no placeholder to wrap), and a click
         // anywhere in its text row, past the end of the text too, lands on the text view, which
@@ -95,7 +95,7 @@ struct TellChloePanelCheck {
         // the click lands is what is checked.)
         guard let field = TextSizeCheck.views(in: window.contentView, where: { $0 is MessageTextView }).first(where: { $0.convert($0.bounds, to: nil).minX > w / 2 }),
               let scroll = field.enclosingScrollView else {
-            throw CheckError.missing("Tell Chloe's box")
+            throw CheckError.missing("Tell \(AgentName.midSentence)'s box")
         }
         let row = scroll.convert(scroll.bounds, to: nil)
         model.actions.setText("Thanks", for: .card("fx-slack-thread"))
@@ -107,7 +107,7 @@ struct TellChloePanelCheck {
         try await settle(rig)
         let empty = window.contentView?.superview?.hitTest(NSPoint(x: row.maxX - 4, y: row.midY))
         report.expect(abs(row.height - typed) < 1 && row.height < 40 && pastText === field && empty === field,
-                      "Tell Chloe's box is one line tall and a click anywhere in it reaches the text",
+                      "Tell \(AgentName.midSentence)'s box is one line tall and a click anywhere in it reaches the text",
                       "the empty box is \(Int(row.height)) pt tall, \(Int(typed)) with a word typed; a click at its right end lands on "
                       + "\(empty.map { "\(type(of: $0))" } ?? "nothing") when empty, \(pastText.map { "\(type(of: $0))" } ?? "nothing") past a word")
 
@@ -115,7 +115,7 @@ struct TellChloePanelCheck {
         try await slide(rig, into: &report)
     }
 
-    /// The title bar pill moves with Tell Chloe's edge at every frame of its slide shut and open,
+    /// The title bar pill moves with the Tell panel's edge at every frame of its slide shut and open,
     /// never ahead of it. Needs an awake display: with none, AppKit runs no slide at all.
     private func slide(_ rig: NativeRig, into report: inout CheckReport) async throws {
         let model = rig.model, window = rig.native.window
@@ -140,7 +140,7 @@ struct TellChloePanelCheck {
             ok = ok && widths.count >= 4 && worst < 2
             details.append("\(step): the edge passed \(widths.map(String.init).joined(separator: " ")), the pill off it by \(Int(worst)) pt at most")
         }
-        report.expect(ok, "The title bar pill slides with Tell Chloe, in the same animation", details.joined(separator: "; "))
+        report.expect(ok, "The title bar pill slides with Tell \(AgentName.midSentence), in the same animation", details.joined(separator: "; "))
     }
 
     /// The width: a drag of the left edge moves the column and is kept, the title bar pill
@@ -152,7 +152,7 @@ struct TellChloePanelCheck {
         model.showInspector = true
         try await settle(rig)
         let pane = { TellChloePanelCheck.pane(in: window) }
-        guard let split = pane()?.split, let start = pane()?.view.frame.width else { throw CheckError.missing("Tell Chloe's pane") }
+        guard let split = pane()?.split, let start = pane()?.view.frame.width else { throw CheckError.missing("Tell \(AgentName.midSentence)'s pane") }
 
         rig.native.mouseIsDown = { true }
         split.setPosition(split.bounds.width - start - 130, ofDividerAt: split.arrangedSubviews.count - 2)
@@ -162,7 +162,7 @@ struct TellChloePanelCheck {
         let dragged = pane()?.view.frame.width ?? 0
         let settled = Set(pill.suffix(10)).count == 1 && abs(model.inspectorWidth - dragged) < 1
         report.expect(abs(dragged - start - 130) < 2 && abs(model.tellChloeWidth - dragged) < 1 && settled,
-                      "A drag of Tell Chloe's left edge widens it, and the title bar pill follows and settles",
+                      "A drag of Tell \(AgentName.midSentence)'s left edge widens it, and the title bar pill follows and settles",
                       "\(Int(start)) to \(Int(dragged)) pt, kept \(Int(model.tellChloeWidth)); the pill's clearance over 15 frames: "
                       + pill.map { "\(Int($0))" }.joined(separator: " "))
 
@@ -193,12 +193,12 @@ struct TellChloePanelCheck {
         for _ in 0..<10 { (again.window.contentView?.superview)?.layoutSubtreeIfNeeded(); again.window.displayIfNeeded(); try await Task.sleep(for: .milliseconds(60)) }
         let relaunched = TellChloePanelCheck.pane(in: again.window)?.view.frame.width ?? 0
         report.expect(abs(reopened - dragged) < 1 && abs(saved - dragged) < 1 && abs(relaunched - dragged) < 1,
-                      "Tell Chloe opens at the width the user dragged it to, also after a relaunch",
+                      "Tell \(AgentName.midSentence) opens at the width the user dragged it to, also after a relaunch",
                       "dragged to \(Int(dragged)), reopens at \(Int(reopened)), \(Int(saved)) saved after a narrow and a wide window "
                       + "and a reopen, a relaunch opens at \(Int(relaunched))")
     }
 
-    /// Tell Chloe's pane in a window, with the split view that holds it.
+    /// The Tell panel's pane in a window, with the split view that holds it.
     static func pane(in window: NSWindow) -> (split: NSSplitView, view: NSView)? {
         for case let split as NSSplitView in TextSizeCheck.views(in: window.contentView, where: { $0 is NSSplitView }) {
             if let view = NativeBoard.tellChloePane(split) { return (split, view) }

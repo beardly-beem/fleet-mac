@@ -3,7 +3,7 @@ import FleetModel
 import SwiftUI
 
 /// The native board window: the views in a glass sidebar, the chosen view's list, the detail and
-/// the Tell Chloe inspector, with the board's status in the toolbar and the watcher warning on top.
+/// the Tell panel inspector, with the board's status in the toolbar and the watcher warning on top.
 public struct BoardRootView: View {
     @Bindable var model: BoardModel
     let avatar: NSImage?
@@ -17,7 +17,7 @@ public struct BoardRootView: View {
 
     /// The system's sidebar button asks to hide the sidebar. The board folds it instead.
     @State private var columns = NavigationSplitViewVisibility.all
-    /// Tell Chloe's ideal width while it is open: the saved width as it opens, then left alone.
+    /// The Tell panel's ideal width while it is open: the saved width as it opens, then left alone.
     /// A new ideal re-lays out every split pane in the window, and a width saved during a layout
     /// pass (the mouse held down while a card opens) fed back into that pass until AppKit gave
     /// up and quit the app (Dec 8). A width saved while it is open takes effect at the next open.
@@ -50,7 +50,7 @@ public struct BoardRootView: View {
                 // A panel on the window's background, as a web app's page box:
                 // inset from the edges, rounded, with a hairline edge.
                 .floatingPanel()
-                // The toolbar runs over Tell Chloe too, so the pill draws its own glass and keeps
+                // The toolbar runs over the Tell panel too, so the pill draws its own glass and keeps
                 // the panel's width clear on its right: it sits at the detail's right edge.
                 .toolbar {
                     ToolbarSpacer(.flexible)
@@ -105,7 +105,7 @@ public struct BoardRootView: View {
     }
 }
 
-/// Chloe's picture at the start of the toolbar.
+/// The agent's picture at the start of the toolbar.
 public struct TopBarLead: View {
     let avatar: NSImage?
     let status: String
@@ -154,8 +154,8 @@ public struct TopBarTrail: View {
                     }
                 }
             }
-            .help("Chat with Chloe (\u{2318}8)")
-            .accessibilityLabel(model.chatUnread > 0 ? "Chat with Chloe, \(model.chatUnread) new" : "Chat with Chloe")
+            .help("Chat with \(AgentName.midSentence) (\u{2318}8)")
+            .accessibilityLabel(model.chatUnread > 0 ? "Chat with \(AgentName.midSentence), \(model.chatUnread) new" : "Chat with \(AgentName.midSentence)")
         }
         // Room inside the toolbar's glass pill, so nothing runs into its edges.
         .padding(.horizontal, 12)
@@ -237,7 +237,7 @@ struct BellList: View {
 }
 
 /// The status pill in its place: as tall as the left pill (the back and forward buttons' glass),
-/// and clear of Tell Chloe on its right, where Tell Chloe's header sits. Tell Chloe's width is
+/// and clear of the Tell panel on its right, where the Tell panel's header sits. The Tell panel's width is
 /// read here, not in the board's body: it changes during layout, and a read there made every
 /// column lay out again. The width
 /// is the panel's on screen at every step of its slide, so the pill moves with the panel's edge

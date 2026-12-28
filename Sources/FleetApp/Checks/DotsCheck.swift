@@ -4,7 +4,7 @@ import FleetUI
 import Observation
 import SwiftUI
 
-/// Chloe's working dots, far off every screen in a window that is not key while another
+/// The agent's working dots, far off every screen in a window that is not key while another
 /// window has the keyboard (or none does): they keep drawing new frames and the picture changes, and once
 /// they hide no more frames are drawn.
 @MainActor

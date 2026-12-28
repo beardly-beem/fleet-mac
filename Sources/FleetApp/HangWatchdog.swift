@@ -46,7 +46,7 @@ final class HangWatchdog: @unchecked Sendable {
     /// The default place: Application Support/<bundle id>/hangs.
     static var standardFolder: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appending(path: Bundle.main.bundleIdentifier ?? "Chloe").appending(path: "hangs")
+        return base.appending(path: Bundle.main.bundleIdentifier ?? "Fleet").appending(path: "hangs")
     }
 
     /// Remembers one thing the app did (a poll, an action, a view change), for the next report.
@@ -86,7 +86,7 @@ final class HangWatchdog: @unchecked Sendable {
         let (place, trail) = lock.withLock { (lastPlace, self.trail) }
         let info = Bundle.main.infoDictionary ?? [:]
         var text = """
-        Chloe main thread not answering for \(stalled.formatted(.units(allowed: [.seconds, .milliseconds], width: .abbreviated)))
+        Fleet main thread not answering for \(stalled.formatted(.units(allowed: [.seconds, .milliseconds], width: .abbreviated)))
         Time: \(Date().formatted(.iso8601))
         Version: \(info["CFBundleShortVersionString"] as? String ?? "?") (\(info["CFBundleVersion"] as? String ?? "?"))
         Commit: \(info["ChloeCommit"] as? String ?? "unknown")
