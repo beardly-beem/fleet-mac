@@ -4,7 +4,7 @@ import Testing
 
 struct MarkdownTests {
     /// The user's note: **mac-app-progress** in chat showed only as bold. A card id links inside
-    /// bold, and an issue id links in plain text, in Chloe's messages and in the user's.
+    /// bold, and an issue id links in plain text, in the agent's messages and in the user's.
     @Test func chatLinksCardIdsInBoldAndIssueIds() {
         let ids: Set<String> = ["mac-app-progress"]
         for fromChloe in [true, false] {
@@ -15,7 +15,7 @@ struct MarkdownTests {
                 InlineRun(" and "),
                 InlineRun("ABC-1294", link: .url("https://linear.app/your-workspace/issue/ABC-1294")),
                 InlineRun("."),
-            ])], "from Chloe: \(fromChloe)")
+            ])], "from \(AgentName.midSentence): \(fromChloe)")
         }
     }
 

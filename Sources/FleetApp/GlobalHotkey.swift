@@ -48,7 +48,7 @@ final class GlobalHotkey {
         }
     }
 
-    /// Why macOS would take this key before Chloe sees it, or nil.
+    /// Why macOS would take this key before Fleet sees it, or nil.
     static func systemClash(_ key: Hotkey) -> String? {
         let mods = carbonModifiers(key.modifiers)
         return systemShortcuts().contains { $0.code == key.keyCode && $0.modifiers == mods }

@@ -1,7 +1,7 @@
 import Foundation
 import ServiceManagement
 
-/// Starts Chloe at login: the system login item service, or a launch agent in
+/// Starts Fleet at login: the system login item service, or a launch agent in
 /// ~/Library/LaunchAgents when the service refuses an ad hoc signed app.
 @MainActor
 protocol LoginItem {

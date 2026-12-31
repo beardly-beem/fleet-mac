@@ -4,7 +4,7 @@ import FleetModel
 import FleetUI
 
 /// A picture of every main screen drawn from the running board, for a before and after look at
-/// the UI with real cards: the lists, cards of each shape, Tell Chloe, the chat, the bell, search,
+/// the UI with real cards: the lists, cards of each shape, the Tell panel, the chat, the bell, search,
 /// the shortcut sheet, Settings and the quick command. The board is read with GET requests at run
 /// time and never saved, and the pictures go to `CHLOE_SHOTS_DIR`, which must be outside the
 /// checkout. Each screen is drawn with macOS in Dark and in Light (`<screen>-dark.png`,

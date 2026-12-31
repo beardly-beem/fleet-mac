@@ -6,7 +6,7 @@ struct StateFile<Value: Codable> {
 
     static func named(_ name: String) -> StateFile {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return StateFile(url: base.appending(path: Bundle.main.bundleIdentifier ?? "Chloe").appending(path: name))
+        return StateFile(url: base.appending(path: Bundle.main.bundleIdentifier ?? "Fleet").appending(path: name))
     }
 
     func load() -> Value? {

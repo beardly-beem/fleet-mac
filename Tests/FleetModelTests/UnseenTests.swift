@@ -52,7 +52,7 @@ struct UnseenMenuTests {
         let json = #"{"id": "m1", "at": "2026-12-07T10:00:00Z", "from": "chloe", "text": "Here is the summary.\nMore lines."}"#
         let chat = [try! JSONDecoder().decode(ChatMessage.self, from: Data(json.utf8))]
         let entries = unseen.needsYou(board: board, chat: chat, now: BoardSamples.noon)
-        #expect(entries.map(\.kind) == ["Chloe replied on the card", "Chloe in chat", "New card"])
+        #expect(entries.map(\.kind) == ["\(AgentName.current) replied on the card", "\(AgentName.current) in chat", "New card"])
         #expect(entries.map(\.target) == [.card("b"), .chat, .card("a")] as [BoardTarget?])
         #expect(entries[1].title == "Here is the summary.")
         unseen.open(.chat)

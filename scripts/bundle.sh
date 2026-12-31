@@ -1,13 +1,13 @@
 #!/bin/zsh
-# Build the release binary, assemble Chloe.app, sign it ad hoc and install it.
+# Build the release binary, assemble Fleet.app, sign it ad hoc and install it.
 #
-#   scripts/bundle.sh                 install to ~/Applications/Chloe.app
+#   scripts/bundle.sh                 install to ~/Applications/Fleet.app
 #   scripts/bundle.sh --dest <dir>   a check copy somewhere else
 #
-# Only the install in ~/Applications is the real Chloe. A copy anywhere else is a check copy
+# Only the install in ~/Applications is the real Fleet. A copy anywhere else is a check copy
 # with its own identity, so checks never share the user's settings, state, notifications, crash
 # dialogs, links or login item: the bundle id com.example.chloe.check.<checkout folder>,
-# the name "Chloe Check <checkout folder>", and no chloe:// scheme. The app refuses to run a
+# the name "Fleet Check <checkout folder>", and no chloe:// scheme. The app refuses to run a
 # check copy as the full app (AppDelegate).
 #
 # Every build gets a new CFBundleVersion (a timestamp), so each one is a different signed
@@ -19,7 +19,7 @@ install="$HOME/Applications"
 dest="$install"
 if [[ "${1:-}" == "--dest" ]]; then dest="$2"; fi
 
-name="Chloe"
+name="Fleet"
 bundle_id="com.example.chloe"
 display_name="$name"
 check_copy=0
@@ -28,7 +28,7 @@ if [[ "${dest:A}" != "${install:A}" ]]; then
   # The checkout folder (fleet-mac, or a worker's worktree), with what a bundle id can't hold made "-".
   checkout="${${PWD:t}//[^A-Za-z0-9-]/-}"
   bundle_id="$bundle_id.check.$checkout"
-  display_name="Chloe Check $checkout"
+  display_name="Fleet Check $checkout"
 fi
 short_version="0.1.0"
 build_number="$(date -u +%Y%m%d%H%M%S)"
@@ -45,7 +45,7 @@ cp Resources/chloe-512.png "$app/Contents/Resources/"
 # The notification chimes (scripts/make-chimes.py). The app copies them to ~/Library/Sounds, where notifications find them.
 cp Resources/Sounds/*.caf "$app/Contents/Resources/"
 
-# App icon: Chloe's picture filling the macOS icon shape (scripts/make-icon.py makes the
+# App icon: the agent's picture filling the macOS icon shape (scripts/make-icon.py makes the
 # 1024 pixel master). Every size, up to 512@2x, is scaled down from it, never up.
 iconset="$stage/AppIcon.iconset"
 mkdir -p "$iconset"

@@ -7,13 +7,13 @@ cd "${0:A:h}/.."
 dest=.build/check-app
 key() {
   scripts/bundle.sh --dest "$dest" | grep -E "error:|warning:" || true
-  "$dest/Chloe.app/Contents/MacOS/Chloe" --approval-key
+  "$dest/Fleet.app/Contents/MacOS/Fleet" --approval-key
 }
 first=$(key)
-build1=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$dest/Chloe.app/Contents/Info.plist")
+build1=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$dest/Fleet.app/Contents/Info.plist")
 sleep 1
 second=$(key)
-build2=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$dest/Chloe.app/Contents/Info.plist")
+build2=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$dest/Fleet.app/Contents/Info.plist")
 if [[ "$first" == "$second" && "$build1" != "$build2" ]]; then
   echo "PASS  key survives a rebuild: build $build1 and build $build2 export the same key"
 else

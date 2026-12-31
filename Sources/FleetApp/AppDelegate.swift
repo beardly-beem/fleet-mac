@@ -36,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // a login item, a hotkey and a menu bar item and ask for notifications under its own id.
         if Bundle.main.object(forInfoDictionaryKey: "ChloeCheckCopy") as? Bool == true,
            config.check == nil, !arguments.contains("--self-check") {
-            print("This is a check copy of Chloe. It runs only with --check <name> or --self-check.")
+            print("This is a check copy of Fleet. It runs only with --check <name> or --self-check.")
             exit(0)
         }
         if let mode = TrialMode(arguments: arguments) {
@@ -56,7 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             exit(0)
         }
         if let other = SingleInstance.otherCopy() {
-            print("Chloe is already running (pid \(other)). This copy quits.")
+            print("Fleet is already running (pid \(other)). This copy quits.")
             exit(0)
         }
         NSApp.setActivationPolicy(.regular)
@@ -143,7 +143,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         actions.onRun = { watchdog.note($0) }
     }
 
-    /// Closing the window keeps Chloe running in the menu bar.
+    /// Closing the window keeps Fleet running in the menu bar.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
     }

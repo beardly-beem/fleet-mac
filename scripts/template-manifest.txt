@@ -122,6 +122,7 @@ mirror	-	Sources/FleetApp/Trial/TrialReport.swift
 mirror	-	Sources/FleetApp/Trial/TrialRunner.swift
 mirror	-	Sources/FleetApp/Wiring.swift
 mirror	-	Sources/FleetApp/main.swift
+curated	-	Sources/FleetModel/AgentName.swift
 mirror	-	Sources/FleetModel/AppLink.swift
 mirror	-	Sources/FleetModel/AppSettings.swift
 mirror	-	Sources/FleetModel/Approval.swift
@@ -196,6 +197,7 @@ mirror	-	Tests/FleetAPITests/FolderWatcherTests.swift
 mirror	-	Tests/FleetAPITests/LiveContractTests.swift
 mirror	-	Tests/FleetAPITests/SandboxClientTests.swift
 curated	19f5c6d022a79fdf4f09163bb58b96ba99db9a7b	Tests/FleetModelTests/ActionRulesTests.swift
+curated	-	Tests/FleetModelTests/AgentNameTests.swift
 curated	85668f80525e4b5db927bc45247a9353489b9447	Tests/FleetModelTests/AppLinkTests.swift
 mirror	-	Tests/FleetModelTests/AppSettingsTests.swift
 mirror	-	Tests/FleetModelTests/ApprovalMessageTests.swift

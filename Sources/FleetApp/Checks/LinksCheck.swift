@@ -73,7 +73,7 @@ struct LinksCheck {
         report.expect(model.selection == .chat, "the quick command opens the chat", "the board shows \(String(describing: model.selection))")
 
         // A chloe:// link from another app, as macOS hands it to the app delegate.
-        let delegate = AppDelegate(arguments: ["Chloe"])
+        let delegate = AppDelegate(arguments: ["Fleet"])
         delegate.native = native
         delegate.application(NSApp, open: [URL(string: "chloe://card/fx-choice-task")!, URL(string: "https://example.com")!])
         report.expect(model.selection == .card("fx-choice-task"), "a chloe:// link opens its card", "other links are left alone")

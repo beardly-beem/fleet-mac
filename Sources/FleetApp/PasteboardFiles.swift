@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 import FleetModel
 import FleetUI
 
-/// Files for messages to Chloe from the clipboard, a drop or the open panel.
+/// Files for messages to the agent from the clipboard, a drop or the open panel.
 @MainActor
 enum PasteboardFiles {
     /// What Cmd+V attaches and pastes. Copied files attach (their names are not pasted as text).

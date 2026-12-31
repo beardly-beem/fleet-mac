@@ -9,15 +9,15 @@ enum MainMenu {
     /// with the command's index in `Shortcuts.all` as the item's tag.
     static func make(openBoard: Selector, commands: AnyObject, openSettings: Selector? = nil) -> NSMenu {
         let main = NSMenu()
-        main.addItem(submenu("Chloe", [
-            item("About Chloe", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+        main.addItem(submenu("Fleet", [
+            item("About Fleet", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
             .separator(),
         ] + (openSettings.map { [item("Settings\u{2026}", $0, ","), .separator()] } ?? []) + [
-            item("Hide Chloe", #selector(NSApplication.hide(_:)), "h"),
+            item("Hide Fleet", #selector(NSApplication.hide(_:)), "h"),
             item("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]),
             item("Show All", #selector(NSApplication.unhideAllApplications(_:))),
             .separator(),
-            item("Quit Chloe", #selector(NSApplication.terminate(_:)), "q"),
+            item("Quit Fleet", #selector(NSApplication.terminate(_:)), "q"),
         ]))
         main.addItem(submenu("Edit", [
             item("Undo", Selector(("undo:")), "z"),

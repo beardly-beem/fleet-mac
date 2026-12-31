@@ -6,9 +6,9 @@ import Foundation
 /// The chat from Cmd+. and through a send, with a full chat of 200 messages (all the server
 /// serves). Cmd+. shows the chat in the frame it is pressed, at the newest message, with the
 /// cursor in its box. After Send the log stays on the newest message in every frame while
-/// The user's message, Chloe's dots and her reply arrive. Scrolled up, a new message leaves it put.
+/// The user's message, the agent's dots and its reply arrive. Scrolled up, a new message leaves it put.
 /// Scrolled up by a finger, a refresh and new notes never pull the log back toward the end.
-/// Tell Chloe keeps to its newest note the same way, on every card it shows.
+/// The Tell panel keeps to its newest note the same way, on every card it shows.
 @MainActor
 struct ChatScrollCheck {
     func run(into report: inout CheckReport) async throws {
@@ -63,7 +63,7 @@ struct ChatScrollCheck {
         // MARK: Send, dots and reply
 
         var gaps: [CGFloat] = []
-        // From Send to Chloe's reply, whether the dots showed in each frame.
+        // From Send to the agent's reply, whether the dots showed in each frame.
         var dotsFrames: [Bool] = [], counting = false
         func look() {
             rig.render()
@@ -94,12 +94,12 @@ struct ChatScrollCheck {
         while model.chat.last?.text.hasPrefix("Steady.") != true { look(); try await Task.sleep(for: .milliseconds(2)) }
         counting = false
         let gapsInDots = dotsFrames.enumerated().filter { !$0.element }.map(\.offset)
-        report.expect(!dotsFrames.isEmpty && gapsInDots.isEmpty, "Chloe's dots stay from Send to her reply",
+        report.expect(!dotsFrames.isEmpty && gapsInDots.isEmpty, "\(AgentName.current)'s dots stay from Send to the reply",
                       gapsInDots.isEmpty ? "\(dotsFrames.count) frames, dots in every one" : "no dots in \(gapsInDots.count) of \(dotsFrames.count) frames (\(gapsInDots.prefix(10)))")
         for _ in 0..<30 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let away = gaps.enumerated().filter { $0.element > 2 }
         report.expect(dots && !gaps.isEmpty && away.isEmpty, "the chat stays at the newest message through a send",
-                      away.isEmpty ? "\(gaps.count) frames through the user's message, Chloe's dots and her reply, every one at the end of the log"
+                      away.isEmpty ? "\(gaps.count) frames through the user's message, \(AgentName.midSentence)'s dots and the reply, every one at the end of the log"
                                    : "\(away.count) of \(gaps.count) frames left the end, by up to \(Int(away.map(\.element).max() ?? 0)) points (frames \(away.prefix(8).map(\.offset)))")
 
         // MARK: Scrolled up stays put
@@ -126,12 +126,12 @@ struct ChatScrollCheck {
         } during: { n in
             try rig.sandbox.appendChat(["id": "c-during-\(n)", "at": Date().formatted(.iso8601), "from": "chloe", "text": "A note while the user scrolls, \(n)."])
         }
-        try await fingerScrollUp(rig, "Tell Chloe", log: { Self.tellChloeLog(in: window) }, into: &report) {
+        try await fingerScrollUp(rig, "Tell \(AgentName.midSentence)", log: { Self.tellChloeLog(in: window) }, into: &report) {
             model.show(.focus)
             model.select(.card("pin-b"))
             model.showInspector = true
         } during: { n in
-            _ = try rig.sandbox.dropCard(id: "pin-b", title: "Long Tell Chloe thread pin-b",
+            _ = try rig.sandbox.dropCard(id: "pin-b", title: "Long Tell \(AgentName.midSentence) thread pin-b",
                                          extra: ["thread": (0..<(30 + n)).map { ["at": Date().addingTimeInterval(Double($0 - 40) * 60).formatted(.iso8601), "text": Self.message($0 * 2 + 1, at: Date())["text"]!] }])
         }
     }
@@ -196,9 +196,9 @@ struct ChatScrollCheck {
         if step == steps - 1 { center.post(name: NSScrollView.didEndLiveScrollNotification, object: scroll) }
     }
 
-    /// Tell Chloe on two cards with long threads: it opens at the newest note, a switch to the
+    /// The Tell panel on two cards with long threads: it opens at the newest note, a switch to the
     /// other card lands at the end of that card's notes even when the first was scrolled up, and
-    /// it stays at the end in every frame while the user's note, the dots and Chloe's reply arrive.
+    /// it stays at the end in every frame while the user's note, the dots and the agent's reply arrive.
     private func tellChloe(_ rig: NativeRig, into report: inout CheckReport) async throws {
         let model = rig.model, window = rig.native.window
         let start = Date().addingTimeInterval(-86_400)
@@ -206,7 +206,7 @@ struct ChatScrollCheck {
             (0..<n).map { ["at": start.addingTimeInterval(Double($0) * 60).formatted(.iso8601), "text": Self.message($0 * 2 + 1, at: start)["text"]!] }
         }
         for id in ["pin-a", "pin-b"] {
-            _ = try rig.sandbox.dropCard(id: id, title: "Long Tell Chloe thread \(id)", extra: ["thread": thread(30)])
+            _ = try rig.sandbox.dropCard(id: id, title: "Long Tell \(AgentName.midSentence) thread \(id)", extra: ["thread": thread(30)])
         }
         await rig.feed.refresh()
         try await waitUntil("the two cards") { model.lists?.card("pin-a") != nil && model.lists?.card("pin-b") != nil }
@@ -216,7 +216,7 @@ struct ChatScrollCheck {
         var gaps: [String] = []
         func settle(_ what: String) async throws {
             for _ in 0..<15 { try await Task.sleep(for: .milliseconds(20)); rig.render() }
-            guard let log = Self.tellChloeLog(in: window) else { gaps.append("\(what): no Tell Chloe log"); return }
+            guard let log = Self.tellChloeLog(in: window) else { gaps.append("\(what): no Tell \(AgentName.midSentence) log"); return }
             if Self.gap(log) > 2 { gaps.append("\(what): \(Int(Self.gap(log))) points above the end") }
         }
         try await settle("opened on pin-a")
@@ -232,7 +232,7 @@ struct ChatScrollCheck {
         try await settle("switched to pin-b after scrolling pin-a up")
         model.select(.card("pin-a"))
         try await settle("back on pin-a")
-        report.expect(gaps.isEmpty, "Tell Chloe opens at the newest note, also after a card switch",
+        report.expect(gaps.isEmpty, "Tell \(AgentName.midSentence) opens at the newest note, also after a card switch",
                       gaps.isEmpty ? "at the end on opening, after switching from a card scrolled to the top, and on switching back" : gaps.joined(separator: "; "))
 
         var frames: [CGFloat] = []
@@ -240,28 +240,28 @@ struct ChatScrollCheck {
             rig.render()
             if let log = Self.tellChloeLog(in: window) { frames.append(Self.gap(log)) }
         }
-        model.actions.setText("Is Tell Chloe steady after a note?", for: .card("pin-a"))
+        model.actions.setText("Is Tell \(AgentName.midSentence) steady after a note?", for: .card("pin-a"))
         var finished = false
         Task { await model.actions.sendMessage(.card("pin-a"), toCard: "pin-a"); finished = true }
         while !finished { look(); try await Task.sleep(for: .milliseconds(2)) }
         await rig.feed.refresh()
-        try await waitUntil("The user's note") { model.lists?.card("pin-a")?.log?.contains { $0.what.hasPrefix("User: Is Tell Chloe") } == true }
+        try await waitUntil("The user's note") { model.lists?.card("pin-a")?.log?.contains { $0.what.hasPrefix("User: Is Tell \(AgentName.midSentence)") } == true }
         let noteEnd = frames.count
         for _ in 0..<20 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let reply = "Steady.\n\n```\nline one\nline two\nline three\n```\n\nA longer paragraph after the code, so the reply is taller than the dots it replaces."
-        _ = try rig.sandbox.dropCard(id: "pin-a", title: "Long Tell Chloe thread pin-a",
+        _ = try rig.sandbox.dropCard(id: "pin-a", title: "Long Tell \(AgentName.midSentence) thread pin-a",
                                      extra: ["thread": thread(30) + [["at": Date().formatted(.iso8601), "text": reply]]])
         await rig.feed.refresh()
         while model.lists?.card("pin-a")?.thread?.last?.text.hasPrefix("Steady.") != true { look(); try await Task.sleep(for: .milliseconds(2)) }
         let replyAt = frames.count
         for _ in 0..<30 { look(); try await Task.sleep(for: .milliseconds(5)) }
         let away = frames.enumerated().filter { $0.element > 2 }
-        report.expect(!frames.isEmpty && away.isEmpty, "Tell Chloe stays at the newest note through a note and a reply",
-                      away.isEmpty ? "\(frames.count) frames through the user's note, the dots and Chloe's reply, every one at the end of the log"
+        report.expect(!frames.isEmpty && away.isEmpty, "Tell \(AgentName.midSentence) stays at the newest note through a note and a reply",
+                      away.isEmpty ? "\(frames.count) frames through the user's note, the dots and \(AgentName.midSentence)'s reply, every one at the end of the log"
                                    : "\(away.count) of \(frames.count) frames left the end, by up to \(Int(away.map(\.element).max() ?? 0)) points (frames \(away.map(\.offset)); the note ended at \(noteEnd), the reply landed at \(replyAt))")
     }
 
-    /// The Tell Chloe log: of the scroll views on screen that are not text boxes and do not sit
+    /// The Tell panel log: of the scroll views on screen that are not text boxes and do not sit
     /// inside another (code blocks do), the rightmost.
     static func tellChloeLog(in window: NSWindow) -> NSScrollView? {
         func all(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(all) }
@@ -287,7 +287,7 @@ struct ChatScrollCheck {
         return doc.isFlipped ? doc.frame.height + insets.bottom - visible.maxY : visible.minY + insets.bottom
     }
 
-    /// A chat message like the real ones: Chloe's in Markdown with lists, code and card ids, the user's plain.
+    /// A chat message like the real ones: the agent's in Markdown with lists, code and card ids, the user's plain.
     static func message(_ i: Int, at date: Date) -> [String: Any] {
         let chloe = i % 2 == 1
         let text = chloe ? [

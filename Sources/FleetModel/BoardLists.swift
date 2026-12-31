@@ -60,9 +60,9 @@ public struct BoardLists: Sendable {
         return n == 0 ? "All clear" : "\(n) need\(n == 1 ? "s" : "") you"
     }
 
-    /// "(3) Chloe's board", or the plain title when nothing needs the user.
+    /// "(3) the agent's board", or the plain title when nothing needs the user.
     public var windowTitle: String {
-        everything.isEmpty ? "Chloe's board" : "(\(everything.count)) Chloe's board"
+        everything.isEmpty ? "\(AgentName.current)'s board" : "(\(everything.count)) \(AgentName.midSentence)'s board"
     }
 
     /// The view to show when none is remembered.
@@ -93,7 +93,7 @@ public struct BoardLists: Sendable {
             return NavEntry(view: v, subtitle: n == 0 ? doneSub : sub, count: n, done: n == 0)
         }
         return [
-            tile(.quest, "Needs you now, ranked by Chloe", questOpen.count),
+            tile(.quest, "Needs you now, ranked by \(AgentName.midSentence)", questOpen.count),
             tile(.quick, "Small things, a few minutes each", quick.count),
             tile(.focus, "Big things that need a block of time", focus.count),
             NavEntry(view: .everything, subtitle: "\(everything.count) open", count: everything.count, done: false),
@@ -101,7 +101,7 @@ public struct BoardLists: Sendable {
             NavEntry(view: .waiting, subtitle: "\(waiting.count) waiting" + (late > 0 ? " · \(late) late" : ""),
                      count: waiting.count, done: false, tone: late > 0 ? .late : nil),
             NavEntry(view: .closed, subtitle: "\(closed.count) closed", count: closed.count, done: false),
-            NavEntry(view: .chat, subtitle: chatUnread > 0 ? "\(chatUnread) new from Chloe" : "Anything, no card needed",
+            NavEntry(view: .chat, subtitle: chatUnread > 0 ? "\(chatUnread) new from \(AgentName.midSentence)" : "Anything, no card needed",
                      count: chatUnread > 0 ? chatUnread : nil, done: false, tone: chatUnread > 0 ? .new : nil),
             NavEntry(view: .projects, subtitle: projectsSubtitle, count: projectCount, done: false),
         ]

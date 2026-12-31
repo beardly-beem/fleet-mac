@@ -2,8 +2,8 @@ import AppKit
 import FleetModel
 import FleetUI
 
-/// Chloe in the menu bar with the bell's count, and the app's menu: what needs the user, newest
-/// first (the title bar bell's list), the top of today's Quest log, Ask Chloe, Open
+/// The agent in the menu bar with the bell's count, and the app's menu: what needs the user, newest
+/// first (the title bar bell's list), the top of today's Quest log, Ask the agent, Open
 /// Board and Quit. The menu is built each time it opens.
 @MainActor
 final class MenuBarItem: NSObject, NSMenuDelegate {
@@ -41,7 +41,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
 
     func show(count: Int) {
         item.button?.image = MenuBarImage.make(avatar: avatar, badge: Unseen.badge(count))
-        item.button?.setAccessibilityLabel(count == 0 ? "Chloe" : "Chloe, \(count) need you")
+        item.button?.setAccessibilityLabel(count == 0 ? AgentName.current : "\(AgentName.current), \(count) need you")
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -70,10 +70,10 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
             }
             menu.addItem(.separator())
         }
-        menu.addItem(action("Ask Chloe…", #selector(askChloe)))
+        menu.addItem(action("Ask \(AgentName.midSentence)…", #selector(askChloe)))
         menu.addItem(action("Open Board", #selector(openBoard)))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Chloe", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Fleet", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     private func action(_ title: String, _ selector: Selector) -> NSMenuItem {

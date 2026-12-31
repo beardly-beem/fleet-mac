@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// A borderless field for writing to Chloe that grows with its text, used by the quick command,
-/// the chat and Tell Chloe. Return sends, Shift+Return adds a line, Cmd+Return also sends.
+/// A borderless field for writing to the agent that grows with its text, used by the quick command,
+/// the chat and the Tell panel. Return sends, Shift+Return adds a line, Cmd+Return also sends.
 /// Cmd+V and dropped files go to the caller, so an image or a file becomes an attachment.
 struct MessageField: NSViewRepresentable {
     struct Style {
@@ -12,7 +12,7 @@ struct MessageField: NSViewRepresentable {
         var takesFocusOnAppear: Bool
 
         static let quick = Style(fontSize: 22, lineHeight: 30, maxHeight: 160, takesFocusOnAppear: true)
-        /// The chat and Tell Chloe box, at the app's text size: 15 point at the default step.
+        /// The chat and the Tell panel box, at the app's text size: 15 point at the default step.
         @MainActor static var board: Style {
             Style(fontSize: Fonts.size(15), lineHeight: Fonts.size(21), maxHeight: Fonts.size(190), takesFocusOnAppear: false)
         }
@@ -87,7 +87,7 @@ struct MessageField: NSViewRepresentable {
 
     /// Makes the view first responder once it is in a window and shown. A new view, or one in
     /// a panel that is sliding back in, may need a while: it tries every 25 ms for 2 seconds.
-    /// Counting run loop turns instead gave up within a few milliseconds while Tell Chloe was
+    /// Counting run loop turns instead gave up within a few milliseconds while the Tell panel was
     /// still opening, so the reopened box had no cursor and the next Cmd+R only focused it.
     private static func takeKeyboard(_ view: NSView, tries: Int = 80, delay: Double = 0) {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
@@ -150,7 +150,7 @@ public final class MessageTextView: NSTextView {
     }
 
     /// Cmd+V and Cmd+Return are handled here, before any menu. The quick command panel takes
-    /// the keyboard without making Chloe the active app, so the Edit menu may never see the key.
+    /// the keyboard without making Fleet the active app, so the Edit menu may never see the key.
     /// And a plain text view greys out Paste when the clipboard holds only an image, which this
     /// field takes as an attachment.
     public override func performKeyEquivalent(with event: NSEvent) -> Bool {

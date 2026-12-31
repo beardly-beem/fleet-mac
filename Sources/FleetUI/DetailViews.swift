@@ -26,7 +26,7 @@ public struct DetailColumn: View {
             VStack(spacing: 16) {
                 switch model.detail {
                 case .none: placeholder("Pick a card. Start with the Quest log.")
-                case .gone: placeholder("That item is gone. Chloe may have closed it.")
+                case .gone: placeholder("That item is gone. \(AgentName.current) may have closed it.")
                 case .card(let d): CardDetailView(detail: d, model: model)
                 case .waiting(let w): WaitingDetailView(detail: w, model: model)
                 case .project(let p): ProjectDetailView(detail: p, model: model)
@@ -385,13 +385,13 @@ public struct WaitingDetailView: View {
                 }
                 .padding(.top, 20)
             }
-            Button("Tell Chloe") { model.focusComposer(.waiting(detail.key)) }.buttonStyle(.glass).controlSize(.large).padding(.top, 20)
+            Button("Tell \(AgentName.midSentence)") { model.focusComposer(.waiting(detail.key)) }.buttonStyle(.glass).controlSize(.large).padding(.top, 20)
         }
     }
 }
 
-/// A conversation: the chat, or a card's Tell Chloe log. Chloe's messages render as Markdown,
-/// The user's as plain text. `typing` adds Chloe's dots, or "Queued" while she does not have it yet.
+/// A conversation: the chat, or a card's Tell panel log. The agent's messages render as Markdown,
+/// The user's as plain text. `typing` adds the agent's dots, or "Queued" while the agent does not have it yet.
 public struct ChatLogView: View {
     let messages: [Message]
     let cardIDs: Set<String>
@@ -408,7 +408,7 @@ public struct ChatLogView: View {
         self.lazy = lazy
     }
 
-    /// The full chat is lazy. Tell Chloe is laid out whole: a lazy log guesses the height of
+    /// The full chat is lazy. The Tell panel is laid out whole: a lazy log guesses the height of
     /// the notes off screen and corrects it as they come into view, and a log anchored to its
     /// end moves by every correction below what the user reads, which pulled him down mid-scroll.
     public var body: some View {
@@ -432,7 +432,7 @@ public struct ChatLogView: View {
     }
 }
 
-/// The room a note leaves on its other side: 60 points in the wide chat. Tell Chloe's narrow
+/// The room a note leaves on its other side: 60 points in the wide chat. The Tell panel's narrow
 /// panel sets 24, so a sentence still fits on a line.
 private struct NoteGutterKey: EnvironmentKey {
     static let defaultValue: CGFloat = 60
@@ -511,7 +511,7 @@ struct ChatPane: View {
     }
 }
 
-/// Tell Chloe's title and close button, in the title bar's row over the panel, level with the
+/// The Tell panel's title and close button, in the title bar's row over the panel, level with the
 /// window buttons and the sidebar button as the panel runs up under the title bar as the sidebar
 /// does. The title bar pill's item holds it in the room it keeps for the panel (TopBarTrailSlot):
 /// a view of the panel's own there would sit under that item, which takes its clicks.
@@ -520,11 +520,11 @@ struct TellChloeHeader: View {
 
     var body: some View {
         HStack {
-            Text("Tell Chloe").font(Fonts.heading).foregroundStyle(Color.primary).lineLimit(1).fixedSize()
+            Text("Tell \(AgentName.midSentence)").font(Fonts.heading).foregroundStyle(Color.primary).lineLimit(1).fixedSize()
             Spacer(minLength: 0)
             Button { model.hideTellChloe() } label: { Image(systemName: "xmark") }
                 .buttonStyle(.borderless).foregroundStyle(.secondary)
-                .help("Hide Tell Chloe (\u{2318}R, or Esc)").accessibilityLabel("Hide Tell Chloe")
+                .help("Hide Tell \(AgentName.midSentence) (\u{2318}R, or Esc)").accessibilityLabel("Hide Tell \(AgentName.midSentence)")
         }
         // The room starts at the pill's 8 point gap and ends at the panel's right edge; inside
         // the panel the text keeps the log's 16 point margin.
@@ -532,8 +532,8 @@ struct TellChloeHeader: View {
     }
 }
 
-/// The inspector beside the detail: the Tell Chloe log for the selected card or waiting item,
-/// on its newest note as the chat is, and the box to write to her. A waiting item's notes travel on its card.
+/// The inspector beside the detail: the Tell panel log for the selected card or waiting item,
+/// on its newest note as the chat is, and the box to write to the agent. A waiting item's notes travel on its card.
 public struct InspectorView: View {
     let model: BoardModel
 
@@ -566,7 +566,7 @@ public struct InspectorView: View {
         .sidePanel()
     }
 
-    /// What shows under the notes: the user's note on its way, then Chloe's dots or Queued.
+    /// What shows under the notes: the user's note on its way, then the agent's dots or Queued.
     private func typing(_ cardID: String, _ log: [Message]) -> ReplyState? {
         let board = model.lists.flatMap { ReplyState(cardID: cardID, replying: $0.board.replying) }
         guard let (conversation, _) = model.conversation else { return board }

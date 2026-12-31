@@ -88,7 +88,7 @@ public enum Fonts {
     public static var caption: Font { .system(size: size(12)) }
     public static var chip: Font { .system(size: size(12), weight: .medium) }
     public static var title: Font { .system(size: size(21), weight: .semibold) }
-    /// A card's headings and its section titles (Activity, Tell Chloe).
+    /// A card's headings and its section titles (Activity, the Tell panel).
     public static var heading: Font { .system(size: size(17), weight: .semibold) }
     public static var section: Font { .system(size: size(13), weight: .semibold) }
     public static var code: Font { .system(size: size(13), design: .monospaced) }

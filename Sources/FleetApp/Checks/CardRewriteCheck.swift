@@ -36,7 +36,7 @@ struct CardRewriteCheck {
             default: break
             }
             try await settle(rig)
-            // As the user did: a Tell Chloe note, so the log shows it and Chloe's dots, then her
+            // As the user did: a Tell panel note, so the log shows it and the agent's dots, then its
             // rewrite of the card lands while they show.
             model.actions.setText("Make it a reply in the thread.", for: .card(id))
             await model.actions.sendMessage(.card(id), toCard: id)
@@ -111,7 +111,7 @@ struct CardRewriteCheck {
                             "thread_ts": "1765218000.123456", "body": reply]]
         after["details_for_thread"] = reply
         after["thread"] = [["at": "2026-12-08T18:30:00Z", "text": "User: make it a thread reply"],
-                           ["at": "2026-12-08T18:40:00Z", "text": "Chloe: Done, it now replies under the post."]]
+                           ["at": "2026-12-08T18:40:00Z", "text": "\(AgentName.current): Done, it now replies under the post."]]
         // The draft read-only after the rewrite, as a sent or sending card shows it: its body
         // becomes selectable text.
         var sent = after

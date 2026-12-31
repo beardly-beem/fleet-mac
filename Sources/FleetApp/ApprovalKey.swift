@@ -15,7 +15,7 @@ struct ApprovalKey: ApprovalSigner {
     let file: URL
 
     static let standard = ApprovalKey(file: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appending(path: Bundle.main.bundleIdentifier ?? "Chloe").appending(path: "approval-key.blob"))
+        .appending(path: Bundle.main.bundleIdentifier ?? "Fleet").appending(path: "approval-key.blob"))
 
     /// The public key, in the form the server pins: base64 of its DER (SubjectPublicKeyInfo).
     /// Creates the key on first use. Neither creating nor loading asks for Touch ID.

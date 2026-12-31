@@ -92,7 +92,7 @@ final class SettingsWindow {
         }
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 520), styleMask: [.titled, .closable],
                           backing: .buffered, defer: false)
-        window.title = "Chloe Settings"
+        window.title = "Fleet Settings"
         window.isReleasedWhenClosed = false
         window.appearance = NSAppearance(named: .darkAqua)
         window.contentViewController = NSHostingController(rootView: SettingsView(model: model))

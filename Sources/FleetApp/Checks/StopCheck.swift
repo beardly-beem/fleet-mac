@@ -33,16 +33,16 @@ struct StopCheck {
             if !menu.performKeyEquivalent(with: e) { window.sendEvent(e) }
         }
 
-        // The chat: Stop shows while Chloe's dots do, and sends one Esc to her chat pane.
+        // The chat: Stop shows while the agent's dots do, and sends one Esc to its chat pane.
         model.perform(.openChat)
         model.actions.setText("Stop check message", for: .chat)
         await model.actions.sendMessage(.chat, toCard: nil)
-        try await waitUntil("Chloe's dots in the chat", timeout: .seconds(5)) { model.stopTarget(.chat, cardID: nil) == .chat }
+        try await waitUntil("\(AgentName.current)'s dots in the chat", timeout: .seconds(5)) { model.stopTarget(.chat, cardID: nil) == .chat }
         report.pass("Stop takes Send's place while the dots show", "after a chat message")
         pressStop()
         try await waitUntil("the Esc", timeout: .seconds(5)) { !keys().isEmpty && !model.actions.stopping.contains(.chat) }
         report.expect(keys() == [["send-key", "-s", "sandbox", "-w", "w-chat", "escape"]]
-                      && model.actions.message(.composer(.chat)) == "Stopped. Chloe got Esc in her chat window.",
+                      && model.actions.message(.composer(.chat)) == "Stopped. \(AgentName.current) got Esc in the chat window.",
                       "\u{21E7}\u{2318}. sends one Esc, to the chat pane only", "\(keys()), line \(model.actions.message(.composer(.chat)) ?? "none")")
         pressStop()
         try await waitUntil("the repeat answered", timeout: .seconds(5)) { !model.actions.stopping.contains(.chat) }
@@ -54,16 +54,16 @@ struct StopCheck {
         let cardID = "fx-big-brief"
         model.open(card: cardID)
         let note = Conversation.card(cardID)
-        report.expect(model.stopTarget(note, cardID: cardID) == nil, "the Tell Chloe box shows Send with no note queued", "")
+        report.expect(model.stopTarget(note, cardID: cardID) == nil, "the Tell \(AgentName.midSentence) box shows Send with no note queued", "")
         model.actions.setText("Stop check note", for: note)
         await model.actions.sendMessage(note, toCard: cardID)
         try await waitUntil("the note queued", timeout: .seconds(5)) { model.stopTarget(note, cardID: cardID) == .note(cardID: cardID) }
-        report.pass("Stop takes Send's place while the note shows Queued", "after a Tell Chloe note")
+        report.pass("Stop takes Send's place while the note shows Queued", "after a Tell \(AgentName.midSentence) note")
         pressStop()
         try await waitUntil("the note cancelled", timeout: .seconds(5)) {
             !model.actions.stopping.contains(note) && model.stopTarget(note, cardID: cardID) == nil
         }
-        report.expect(model.actions.message(.composer(note)) == "Note cancelled before Chloe had it." && keys().count == 1,
+        report.expect(model.actions.message(.composer(note)) == "Note cancelled before \(AgentName.midSentence) had it." && keys().count == 1,
                       "\u{21E7}\u{2318}. cancels a queued note and sends no key", model.actions.message(.composer(note)) ?? "no line")
         report.expect(keys().allSatisfy { $0.contains("w-chat") }, "the events pane never gets a key", "\(keys())")
     }

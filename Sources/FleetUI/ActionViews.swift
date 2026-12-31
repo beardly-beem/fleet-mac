@@ -41,7 +41,7 @@ struct DecisionView: View {
     }
 }
 
-/// Done, Tell Chloe, Dismiss and Snooze on an open card, Reopen and Tell Chloe on a closed one.
+/// Done, Tell, Dismiss and Snooze on an open card, Reopen and Tell on a closed one.
 /// Snooze is a menu, and Option+Cmd+S opens the same times as a list where 1 to 5 pick.
 struct CardControls: View {
     let detail: CardDetail
@@ -81,7 +81,7 @@ struct CardControls: View {
     }
 
     private var tellChloe: some View {
-        Button("Tell Chloe") { model.focusComposer(.card(detail.id)) }.help("\u{2318}R")
+        Button("Tell \(AgentName.midSentence)") { model.focusComposer(.card(detail.id)) }.help("\u{2318}R")
     }
 
     /// The keyboard's snooze list: press 1 to 5, or Esc.
@@ -196,7 +196,7 @@ struct DraftsView: View {
     private func changedNotice(_ item: CardDetail.DraftItem) -> some View {
         notice {
             Text("Draft changed on the board").font(Fonts.body.weight(.semibold))
-            Text("Chloe rewrote this draft while you had unsaved edits. Send and Save edits are off until you pick. The board now has:")
+            Text("\(AgentName.current) rewrote this draft while you had unsaved edits. Send and Save edits are off until you pick. The board now has:")
                 .font(Fonts.small).foregroundStyle(Color.secondary)
             readOnly(DraftEdits.served(item.field, on: card), minHeight: 0)
             HStack(spacing: 8) {
@@ -210,7 +210,7 @@ struct DraftsView: View {
     private func setAsideNotice(_ mine: String) -> some View {
         notice {
             Text("Draft changed on the board").font(Fonts.body.weight(.semibold))
-            Text("Chloe replaced this card's draft while you had unsaved edits, so they no longer fit it and were not saved. The boxes below show the board's drafts.")
+            Text("\(AgentName.current) replaced this card's draft while you had unsaved edits, so they no longer fit it and were not saved. The boxes below show the board's drafts.")
                 .font(Fonts.small).foregroundStyle(Color.secondary)
             HStack(spacing: 8) {
                 Button("Copy my edits") { model.onCopy(mine) }.buttonStyle(.glass)

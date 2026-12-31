@@ -44,7 +44,7 @@ struct LayoutCheck {
         func sidebarWidth() -> CGFloat {
             Self.views(in: window.contentView!) { "\(type(of: $0))".contains("SidebarStyleContext") }.first?.frame.width ?? -1
         }
-        // First what Tell Chloe does on its own: open in a window this narrow it folds the
+        // First what the Tell panel does on its own: open in a window this narrow it folds the
         // sidebar, and closing it unfolds the sidebar again. The user's own fold is untouched.
         let narrow = window.frame.width < BoardLayout.narrowWindow, open = model.inspectorAvailable
         let beside = sidebarWidth()
@@ -53,8 +53,8 @@ struct LayoutCheck {
         try await settle(rig)
         let full = sidebarWidth()
         report.expect(narrow && open && beside < 100 && full >= 200 && !model.sidebarRail,
-                      "in a narrow window the sidebar is a rail while Tell Chloe is open, and full again when it closes",
-                      "window \(Int(window.frame.width)) pt wide, sidebar \(Int(beside)) pt beside Tell Chloe, \(Int(full)) pt without it")
+                      "in a narrow window the sidebar is a rail while Tell \(AgentName.midSentence) is open, and full again when it closes",
+                      "window \(Int(window.frame.width)) pt wide, sidebar \(Int(beside)) pt beside Tell \(AgentName.midSentence), \(Int(full)) pt without it")
         // As the toolbar button and Ctrl+Cmd+S do.
         func toggle() { model.perform(.toggleSidebar) }
         toggle()

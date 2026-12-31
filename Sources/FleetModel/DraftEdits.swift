@@ -51,7 +51,7 @@ public enum DraftField: Hashable, Sendable {
 /// serves are held, so a refetch never loses an edit and a saved edit drops out by itself.
 ///
 /// Each edit remembers the board's text it started from. When the board's text moves on under
-/// an edit (Chloe rewrote the draft), the item is changed on the board: the user picks Use new or
+/// an edit (the agent rewrote the draft), the item is changed on the board: the user picks Use new or
 /// Keep mine before it saves or sends, so nothing goes out that differs from both. An edit whose
 /// draft is gone (a single draft became several, or the other way round) is set aside for the user
 /// to copy or discard, and never saved.

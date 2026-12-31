@@ -2,7 +2,7 @@ import AppKit
 import FleetModel
 import SwiftUI
 
-/// The floating "ask Chloe" panel, in the style of Spotlight: one large field on glass.
+/// The floating "ask the agent" panel, in the style of Spotlight: one large field on glass.
 /// Return sends, Shift+Return adds a line, Cmd+V pastes text or attaches an image or files,
 /// dropped files attach, the paperclip (or Shift+Cmd+A) picks files, Esc closes.
 public struct QuickCommandView: View {
@@ -32,7 +32,7 @@ public struct QuickCommandView: View {
                 AvatarView(avatar, size: 30).padding(.top, 1)
                 ZStack(alignment: .topLeading) {
                     if model.text.isEmpty {
-                        Text("Ask Chloe").font(.system(size: MessageField.Style.quick.fontSize)).foregroundStyle(.tertiary)
+                        Text("Ask \(AgentName.midSentence)").font(.system(size: MessageField.Style.quick.fontSize)).foregroundStyle(.tertiary)
                             .allowsHitTesting(false)
                     }
                     MessageField(text: $model.text, height: $model.fieldHeight, style: .quick,
@@ -58,7 +58,7 @@ public struct QuickCommandView: View {
                 Button(action: openChat) { Image(systemName: "bubble.left.and.bubble.right").font(.system(size: 15)) }
                     .buttonStyle(.plain).foregroundStyle(.secondary).padding(.top, 8)
                     .keyboardShortcut("o", modifiers: .command)
-                    .help("Open the chat in Chloe (\u{2318}O)").accessibilityLabel("Open the chat")
+                    .help("Open the chat in Fleet (\u{2318}O)").accessibilityLabel("Open the chat")
             }
             if !model.files.isEmpty {
                 AttachmentChips(files: model.files) { model.removeFile(at: $0) }.padding(.leading, 42)

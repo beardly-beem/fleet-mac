@@ -15,7 +15,7 @@ public enum BoardView: String, CaseIterable, Codable, Sendable, Hashable {
         case .snoozed: "Snoozed"
         case .waiting: "Waiting on people"
         case .closed: "Closed this week"
-        case .chat: "Chat with Chloe"
+        case .chat: "Chat with \(AgentName.midSentence)"
         case .projects: "Projects"
         }
     }

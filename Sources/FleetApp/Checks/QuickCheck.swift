@@ -23,7 +23,7 @@ struct QuickCheck {
         let panel = quick.panel
         report.expect(panel.styleMask.contains(.nonactivatingPanel) && panel.canBecomeKey && panel.level == .floating
                       && panel.collectionBehavior.isSuperset(of: [.canJoinAllSpaces, .fullScreenAuxiliary]),
-                      "panel floats over every app", "floating, joins all Spaces and full-screen apps, takes the keyboard without activating Chloe")
+                      "panel floats over every app", "floating, joins all Spaces and full-screen apps, takes the keyboard without activating Fleet")
         report.expect(!panel.styleMask.contains(.titled) && !panel.isOpaque && panel.hasShadow, "panel looks like Spotlight",
                       "no title bar and no buttons, the view draws a rounded glass panel with a shadow")
 
@@ -38,11 +38,11 @@ struct QuickCheck {
         let text = field(in: panel)!
 
         // A real Cmd+V key event through the app, as macOS delivers it while another app is
-        // active: the panel is key, Chloe is not the active app, and the app has its menus.
+        // active: the panel is key, Fleet is not the active app, and the app has its menus.
         NSApp.mainMenu = MainMenu.make(openBoard: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), commands: NSObject())
         quick.show(on: Self.offScreen)
         try await waitUntil("panel is key with the field") { panel.isKeyWindow && panel.firstResponder === text }
-        report.pass("the field has the keyboard when the panel shows", "panel is key and the field is first responder, Chloe active: \(NSApp.isActive)")
+        report.pass("the field has the keyboard when the panel shows", "panel is key and the field is first responder, Fleet active: \(NSApp.isActive)")
         pasteboard.clearContents()
         pasteboard.writeObjects([BundleImages.avatar].compactMap { $0 })
         NSApp.sendEvent(key(9, "v", command: true, window: panel))

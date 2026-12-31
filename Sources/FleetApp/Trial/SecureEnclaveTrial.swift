@@ -22,7 +22,7 @@ enum SecureEnclaveTrial {
             }
             let key: SecureEnclave.P256.Signing.PrivateKey
             let context = LAContext()
-            context.localizedReason = "sign a test message for the Chloe trial"
+            context.localizedReason = "sign a test message for the Fleet trial"
             if let existing {
                 key = try SecureEnclave.P256.Signing.PrivateKey(dataRepresentation: existing, authenticationContext: context)
             } else {

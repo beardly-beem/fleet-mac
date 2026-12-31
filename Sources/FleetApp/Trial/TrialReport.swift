@@ -46,7 +46,7 @@ struct TrialReport: Codable, Sendable {
 enum TrialFiles {
     static var folder: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let folder = base.appending(path: Bundle.main.bundleIdentifier ?? "Chloe").appending(path: "trial")
+        let folder = base.appending(path: Bundle.main.bundleIdentifier ?? "Fleet").appending(path: "trial")
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }

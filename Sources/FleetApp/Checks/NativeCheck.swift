@@ -364,7 +364,7 @@ struct NativeParityCheck {
 /// text field is being typed in.
 @MainActor
 struct NativeKeysCheck {
-    /// Tell Chloe's column in window coordinates, or nil when it is hidden.
+    /// The Tell panel's column in window coordinates, or nil when it is hidden.
     static func inspectorFrame(in window: NSWindow) -> NSRect? {
         func find(_ v: NSView) -> NSView? {
             if "\(type(of: v))".contains("InspectorStyleContext"), !v.isHidden, v.frame.width > 0 { return v }
@@ -374,7 +374,7 @@ struct NativeKeysCheck {
     }
 
     /// The status pill (Live, the usage ring and the chat button), in window coordinates: the
-    /// rightmost toolbar item, less the space it keeps clear on its right for Tell Chloe.
+    /// rightmost toolbar item, less the space it keeps clear on its right for the Tell panel.
     static func statusPillFrame(in window: NSWindow, clear: CGFloat) -> NSRect? {
         let frames = (window.toolbar?.items ?? []).compactMap { item -> NSRect? in
             guard let view = item.view, view.window != nil, view.frame.width > 40 else { return nil }
@@ -474,21 +474,21 @@ struct NativeKeysCheck {
         report.expect(!quickShowed && !early && held && released, "key hints show only while Command is held",
                       "a quick \u{2318}2 showed none, holding \u{2318} showed them after \(KeyHints.delay) and not at 0.2 s, letting go hid them")
 
-        // The status pill sits at the detail's right edge, left of an open Tell Chloe panel.
-        try? await waitUntil("Tell Chloe on screen", timeout: .seconds(3)) {
+        // The status pill sits at the detail's right edge, left of an open Tell panel.
+        try? await waitUntil("Tell \(AgentName.midSentence) on screen", timeout: .seconds(3)) {
             rig.render()
             return (Self.inspectorFrame(in: window)?.maxX ?? .infinity) <= window.frame.width + 1
         }
         let panel = Self.inspectorFrame(in: window)
         let pill = Self.statusPillFrame(in: window, clear: model.inspectorAvailable ? model.inspectorWidth : 0)
-        report.expect(panel != nil && pill != nil && pill!.maxX <= panel!.minX + 1 && pill!.maxX >= panel!.minX - 24 && abs(model.inspectorWidth - panel!.width) < 1, "the status pill sits at the detail's right edge, left of Tell Chloe",
-                      "pill \(pill.map(NSStringFromRect) ?? "missing"), Tell Chloe \(panel.map(NSStringFromRect) ?? "missing"), window \(Int(window.frame.width)) wide")
+        report.expect(panel != nil && pill != nil && pill!.maxX <= panel!.minX + 1 && pill!.maxX >= panel!.minX - 24 && abs(model.inspectorWidth - panel!.width) < 1, "the status pill sits at the detail's right edge, left of Tell \(AgentName.midSentence)",
+                      "pill \(pill.map(NSStringFromRect) ?? "missing"), Tell \(AgentName.midSentence) \(panel.map(NSStringFromRect) ?? "missing"), window \(Int(window.frame.width)) wide")
 
-        // Hiding Tell Chloe: Esc with the panel focused, Cmd+R both ways (open with the cursor
+        // Hiding the Tell panel: Esc with the panel focused, Cmd+R both ways (open with the cursor
         // in the box, then closed), Esc from its box (first the box, then the panel), and the
         // close button's action.
         func boxHasCursor(_ step: String) async throws {
-            try await waitUntil("Tell Chloe's box has the cursor (\(step))", timeout: .seconds(3)) {
+            try await waitUntil("Tell \(AgentName.midSentence)'s box has the cursor (\(step))", timeout: .seconds(3)) {
                 rig.render()
                 return window.firstResponder is MessageTextView && model.focusedComposer != nil
             }
@@ -521,11 +521,11 @@ struct NativeKeysCheck {
         try await boxHasCursor("to leave the panel showing")
         press(.escape)
         report.expect(escHid && toggledOn && toggledOff && boxThenPanel && closeButton && oldKey == nil && model.inspectorAvailable,
-                      "Tell Chloe hides and shows again",
+                      "Tell \(AgentName.midSentence) hides and shows again",
                       "Esc with the panel focused hid it, \u{2318}R opened it with the cursor in the box and closed it again, Esc in its box left the box and a second Esc hid the panel, the close button's action hid it, \u{2325}\u{2318}I does nothing now")
 
         // Cmd+R through the whole app, as a key press travels in the user's app: NSApp hands it to
-        // the key window, then the main menu. With the cursor in the Tell Chloe box, one press
+        // the key window, then the main menu. With the cursor in the Tell panel box, one press
         // closes the panel, and the next opens it with the cursor in the box again.
         let oldMenu = NSApp.mainMenu
         NSApp.mainMenu = menu
@@ -553,7 +553,7 @@ struct NativeKeysCheck {
         }
         NSApp.mainMenu = oldMenu
         report.expect(rounds.allSatisfy { $0 == "closed then open with the cursor" },
-                      "one Cmd+R closes Tell Chloe from its box, the next opens it with the cursor in the box",
+                      "one Cmd+R closes Tell \(AgentName.midSentence) from its box, the next opens it with the cursor in the box",
                       rounds.joined(separator: "; "))
         press(.escape)
 
@@ -898,7 +898,7 @@ struct NativeSpeedCheck {
         report.expect((summary["open_card"]?["p95"] ?? .infinity) <= 100, "open card under 100 ms p95", line("open_card"))
         report.expect((summary["new_card_shows"]?["p95"] ?? .infinity) <= 1000, "new card under 1 s p95", line("new_card_shows"))
         report.expect(true, "cold load", line("cold_load"))
-        // A median: the whole Tell Chloe log (laid out whole so it holds still while the user scrolls,
+        // A median: the whole Tell panel log (laid out whole so it holds still while the user scrolls,
         // see docs/speed.md) makes this switch's p95 swing between runs.
         report.expect((summary["switch_to_quest"]?["median"] ?? .infinity) <= 250, "back to the Quest log under 250 ms median, its first card the size of the user's largest",
                       "from Everything, Waiting on people and the chat on a 340-card board: " + line("switch_to_quest"))
@@ -949,7 +949,7 @@ struct NativeSpeedCheck {
     }
 
     /// A card shaped like the biggest on the user's board: about 12 KB of found with five code blocks,
-    /// a table and a list, a 2.8 KB email draft and a Tell Chloe thread of twelve notes.
+    /// a table and a list, a 2.8 KB email draft and a Tell panel thread of twelve notes.
     static func bigCard() -> [String: Any] {
         let para = "A paragraph of what I found, long enough to wrap across a few lines of the detail column, with **bold**, a `code span` and ENG-1234."
         let code = "```\n" + (1...12).map { "line \($0): SELECT account_id, digest_id, sent_at FROM digests WHERE org = 1234 AND sent_at > now() - interval '7 days'" }

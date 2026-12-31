@@ -17,8 +17,8 @@ public enum NoticeKind: String, CaseIterable, Codable, Sendable {
     public var title: String {
         switch self {
         case .newCard: "New cards"
-        case .chloeChat: "Chloe's chat replies"
-        case .cardReply: "Chloe's replies on a card"
+        case .chloeChat: "\(AgentName.current)'s chat replies"
+        case .cardReply: "\(AgentName.current)'s replies on a card"
         case .sendFailed: "Failed sends"
         case .watcherStale: "A stale watcher"
         case .meetingPrep: "Meeting prep, 15 minutes before"
@@ -26,7 +26,7 @@ public enum NoticeKind: String, CaseIterable, Codable, Sendable {
     }
 }
 
-/// The sound a notification plays: one of Chloe's three chimes (square-wave arpeggios made
+/// The sound a notification plays: one of Fleet's three chimes (square-wave arpeggios made
 /// by scripts/make-chimes.py and shipped in the app), or the Mac's own.
 public enum NoticeSound: String, CaseIterable, Codable, Sendable {
     case rise, coin, level, system
@@ -136,7 +136,7 @@ public extension Hotkey {
         ]
         if reserved.contains(self) { return "\(display) belongs to macOS." }
         if let s = Shortcuts.all.first(where: { $0.key == .character(key) && $0.modifiers == keyModifiers }) {
-            return "\(display) is \(s.title) in Chloe's own menus."
+            return "\(display) is \(s.title) in Fleet's own menus."
         }
         if let s = Shortcuts.reserved.first(where: { $0.0 == .character(key) && $0.1 == keyModifiers }) {
             return "\(display) is a standard Mac shortcut (\(Shortcuts.keyText(s.0, s.1)))."

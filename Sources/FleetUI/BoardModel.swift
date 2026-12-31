@@ -62,25 +62,25 @@ public final class BoardModel {
     /// A card's Activity is unfolded. Folded at launch and never saved, so it holds for one session
     /// and every card.
     public var activityOpen = false
-    /// The window is too narrow for the full sidebar, the list, a readable card and Tell Chloe
+    /// The window is too narrow for the full sidebar, the list, a readable card and the Tell panel
     /// side by side. Set by the root view from the window's width.
     public var windowNarrow = false
-    /// The sidebar shows as a rail: folded by the user, or while Tell Chloe is turned on in a narrow
-    /// window. It unfolds by itself when the user closes Tell Chloe or the window widens. It stays a
-    /// rail on the views that have no Tell Chloe (the chat, a project), so going from a card to
+    /// The sidebar shows as a rail: folded by the user, or while the Tell panel is turned on in a narrow
+    /// window. It unfolds by itself when the user closes the Tell panel or the window widens. It stays a
+    /// rail on the views that have no Tell panel (the chat, a project), so going from a card to
     /// the chat and back does not fold and unfold it, which cost 40 ms each way.
     public var railShown: Bool { sidebarRail || (windowNarrow && showInspector) }
     /// True while Command is held for a moment: the sidebar shows each view's key.
     public var showingKeyHints = false
-    /// Tell Chloe's width on screen, 0 when it is closed, so the title bar's status pill can stay
+    /// The Tell panel's width on screen, 0 when it is closed, so the title bar's status pill can stay
     /// left of it. The app reads it from the window's split view after each layout, so it moves
     /// through the panel's slide.
     public var inspectorWidth: CGFloat = 0
-    /// The width Tell Chloe opens at: the last one the user dragged it to.
+    /// The width the Tell panel opens at: the last one the user dragged it to.
     public var tellChloeWidth: CGFloat = TellChloeWidth.standard
     public var onTellChloeWidth: (CGFloat) -> Void = { _ in }
 
-    /// The user dragged Tell Chloe's left edge: the panel opens at this width next time, and after
+    /// The user dragged the Tell panel's left edge: the panel opens at this width next time, and after
     /// a relaunch. The app calls this only for their drag, never for a width the layout passes
     /// through (a narrow window, the panel sliding in).
     public func tellChloeDragged(to width: CGFloat) {
@@ -94,13 +94,13 @@ public final class BoardModel {
     public var detailOffset: CGFloat = 0
     /// The detail's top inset (under the toolbar). `scrollTo(y:)` counts from above it, the offset from below.
     public var detailInset: CGFloat = 0
-    /// Card actions, draft edits and the boxes to Chloe.
+    /// Card actions, draft edits and the boxes to the agent.
     public let actions = ActionsModel()
     /// The draft box the user is typing in, so Cmd+Return and Cmd+S act on that item.
     public var focusedDraft: DraftField?
-    /// The box to Chloe the user is typing in, so Cmd+Return sends it.
+    /// The box to the agent the user is typing in, so Cmd+Return sends it.
     public var focusedComposer: Conversation?
-    /// Asks a box to Chloe to take the keyboard. The number changes with each ask.
+    /// Asks a box to the agent to take the keyboard. The number changes with each ask.
     public private(set) var composerFocusRequest: (conversation: Conversation, serial: Int)?
     /// The snooze picker is open: 1 to 5 pick a time.
     public var snoozePicking = false
@@ -210,7 +210,7 @@ public final class BoardModel {
         if from.view != view || from.selection != selection { history.visit(from: from, to: place) }
     }
 
-    /// Goes back to a place as it was left: its view, item, scroll and Tell Chloe.
+    /// Goes back to a place as it was left: its view, item, scroll and the Tell panel.
     private func restore(_ p: NavPlace) {
         if view != p.view { view = p.view; onView(p.view) }
         setSelection(p.selection)
@@ -465,7 +465,7 @@ public final class BoardModel {
         return EdgeLook(card: card, actionRunning: actions.inFlight.busy(d.id), reply: reply)
     }
 
-    /// Where Tell Chloe writes for the selection, and the card its notes travel on.
+    /// Where the Tell panel writes for the selection, and the card its notes travel on.
     public var conversation: (Conversation, cardID: String?)? {
         switch detail {
         case .card(let d): (.card(d.id), d.id)
@@ -489,14 +489,14 @@ public final class BoardModel {
         Task { await actions.run(.snooze(until: until), on: card.id) }
     }
 
-    /// Hides the Tell Chloe panel. The detail takes the keyboard if the panel had it.
+    /// Hides the Tell panel. The detail takes the keyboard if the panel had it.
     public func hideTellChloe() {
         showInspector = false
         if focus == .inspector { focus = .detail }
     }
 
     /// Esc in a text box: the box gives up the keyboard (the window does that) and its text
-    /// stays. Leaving a Tell Chloe box puts the keyboard on the panel, so the next Esc hides it.
+    /// stays. Leaving a Tell panel box puts the keyboard on the panel, so the next Esc hides it.
     public func leaveTextBox() {
         if let c = focusedComposer, c != .chat, inspectorAvailable { focus = .inspector }
         focusedComposer = nil
@@ -609,7 +609,7 @@ public final class BoardModel {
         view == .chat ? [.chat] : sections.flatMap(\.rows).compactMap(\.selection)
     }
 
-    /// Whether there is a Tell Chloe log to show beside the detail.
+    /// Whether there is a Tell panel log to show beside the detail.
     public var inspectorAvailable: Bool {
         guard showInspector else { return false }
         switch selection {
@@ -685,7 +685,7 @@ public final class BoardModel {
 }
 
 /// The search palette's state: the query, its results by group and the highlighted one.
-/// Tell Chloe's width: dragged by its left edge between these sizes, 270 points to start.
+/// The Tell panel's width: dragged by its left edge between these sizes, 270 points to start.
 public enum TellChloeWidth {
     public static let range: ClosedRange<CGFloat> = 260...520
     public static let standard: CGFloat = 270

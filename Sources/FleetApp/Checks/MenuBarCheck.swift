@@ -34,7 +34,7 @@ struct MenuBarCheck {
         func compare(_ step: String) {
             let bell = native.model.needsYou.count
             let dock = NSApp.dockTile.badgeLabel ?? "none", label = menuBar.item.button?.accessibilityLabel() ?? ""
-            let want = Unseen.badge(bell) ?? "none", wantLabel = bell == 0 ? "Chloe" : "Chloe, \(bell) need you"
+            let want = Unseen.badge(bell) ?? "none", wantLabel = bell == 0 ? AgentName.current : "\(AgentName.current), \(bell) need you"
             compared.append("\(step) \(bell)")
             if dock != want || label != wantLabel { mismatched.append("\(step): bell \(bell), Dock \(dock), menu bar \"\(label)\"") }
         }
@@ -49,14 +49,14 @@ struct MenuBarCheck {
         try await waitUntil("count of 3") { attention.unseen.count == 3 }
         compare("three new")
         let label = menuBar.item.button?.accessibilityLabel() ?? ""
-        report.expect(NSApp.dockTile.badgeLabel == "\(waiting + 3)" && label == "Chloe, \(waiting + 3) need you", "count goes up",
+        report.expect(NSApp.dockTile.badgeLabel == "\(waiting + 3)" && label == "\(AgentName.current), \(waiting + 3) need you", "count goes up",
                       "two new cards and a chat reply on top of \(waiting) waiting: menu bar \"\(label)\", Dock badge \(NSApp.dockTile.badgeLabel ?? "none")")
 
         // The menu lists what the count is, newest first, and a pick opens it.
         guard let menu = menuBar.item.menu else { throw CheckError.timedOut("menu") }
         menuBar.menuNeedsUpdate(menu)
         let top = menu.items.prefix(4).map { [$0.title, $0.subtitle].compactMap { $0 }.joined(separator: " / ") }
-        report.expect(top == ["Needs you", "A reply / Chloe in chat", "Second new card / New card", "First new card / New card"],
+        report.expect(top == ["Needs you", "A reply / \(AgentName.current) in chat", "Second new card / New card", "First new card / New card"],
                       "the menu lists what needs the user, newest first", top.joined(separator: "; "))
         menu.performActionForItem(at: 2)
         let pickedCard = native.model.selection
@@ -108,7 +108,7 @@ struct MenuBarCheck {
         let quest = titles.drop { $0 != "Quest log" }
         report.expect(titles.first == "Needs you" && Array(titles.dropFirst().prefix(waitingTitles.count)) == waitingTitles && !waitingTitles.isEmpty
                       && Array(quest.prefix(4)) == ["Quest log", "Reply to Dana", "Approve the plan", "Read the brief"]
-                      && titles.suffix(3) == ["Ask Chloe…", "Open Board", "Quit Chloe"],
+                      && titles.suffix(3) == ["Ask \(AgentName.midSentence)…", "Open Board", "Quit Fleet"],
                       "menu lists what waits on the user, then the Quest log", "\(titles)")
         if let index = menu.items.firstIndex(where: { $0.title == "Approve the plan" }) {
             menu.performActionForItem(at: index)

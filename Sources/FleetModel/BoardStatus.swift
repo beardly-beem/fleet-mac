@@ -94,10 +94,10 @@ public enum Connection: Equatable, Sendable {
     }
 }
 
-/// Chloe's chat replies the user has not seen in the chat view: the Chat row's "N new from Chloe"
+/// The agent's chat replies the user has not seen in the chat view: the Chat row's "N new from the agent"
 /// and the chat button's badge (9+ cap).
 public enum ChatUnread {
-    /// Counts Chloe's messages after the last one seen. With nothing seen yet, history counts as read.
+    /// Counts the agent's messages after the last one seen. With nothing seen yet, history counts as read.
     public static func count(_ messages: [ChatMessage], lastSeen: String?) -> Int {
         let chloe = messages.filter { $0.from == .known(.chloe) }
         guard let lastSeen else { return 0 }
@@ -105,7 +105,7 @@ public enum ChatUnread {
         return chloe.count - 1 - i
     }
 
-    /// What to remember as seen: Chloe's newest message.
+    /// What to remember as seen: the agent's newest message.
     public static func newestSeen(_ messages: [ChatMessage]) -> String? {
         messages.last { $0.from == .known(.chloe) }?.id
     }

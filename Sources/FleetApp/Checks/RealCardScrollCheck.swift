@@ -4,9 +4,9 @@ import FleetUI
 import Foundation
 
 /// Scrolling up a long real card holds: a card from the running board (read at run time, never
-/// saved) is copied into the sandbox, and in both its body and its Tell Chloe log the user's finger
+/// saved) is copied into the sandbox, and in both its body and its Tell panel log the user's finger
 /// scrolls up partway, then lets go. The log must stay where they left it for 3 seconds while the
-/// board refreshes, once with the card file rewritten and once with a new note from Chloe.
+/// board refreshes, once with the card file rewritten and once with a new note from the agent.
 @MainActor
 struct RealCardScrollCheck {
     static let liveBoard = URL(string: "http://127.0.0.1:4317/api/cards")!
@@ -39,7 +39,7 @@ struct RealCardScrollCheck {
             switch tick {
             case 10:  // the card file rewritten as it was: a fetch that changes nothing the user sees
                 try write()
-            case 30:  // a new note from Chloe on the card
+            case 30:  // a new note from the agent on the card
                 var thread = card["thread"] as? [[String: Any]] ?? []
                 refresh += 1
                 thread.append(["at": Date().formatted(.iso8601), "text": "A new note while the user reads, \(refresh)."])
@@ -59,7 +59,7 @@ struct RealCardScrollCheck {
 
         // A trackpad scroll runs as a live scroll (SwiftUI sees the user's scroll phase). A mouse
         // wheel moves the clip view with no live scroll and no phase.
-        let targets: [(String, () -> NSScrollView?)] = [("the card body", { Self.detail(in: window) }), ("Tell Chloe", { ChatScrollCheck.tellChloeLog(in: window) })]
+        let targets: [(String, () -> NSScrollView?)] = [("the card body", { Self.detail(in: window) }), ("Tell \(AgentName.midSentence)", { ChatScrollCheck.tellChloeLog(in: window) })]
         for wheel in [false, true] {
             for (name, find) in targets {
                 let what = "\(name) with a \(wheel ? "mouse wheel" : "trackpad")"
@@ -115,7 +115,7 @@ struct RealCardScrollCheck {
     }
 
     /// The card's detail: of the outermost scroll views on screen that are not text boxes, the one
-    /// just left of Tell Chloe's log.
+    /// just left of the Tell panel's log.
     static func detail(in window: NSWindow) -> NSScrollView? {
         func all(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(all) }
         let logs = window.contentView.map(all)?

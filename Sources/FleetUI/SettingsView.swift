@@ -122,7 +122,7 @@ public struct SettingsView: View {
                 Text("Cmd+= and Cmd+- change it from the board, Cmd+0 goes back to the default.").font(.callout).foregroundStyle(.secondary)
             }
             Section("Startup") {
-                Toggle("Start Chloe at login", isOn: Binding(get: { model.settings.launchAtLogin },
+                Toggle("Start Fleet at login", isOn: Binding(get: { model.settings.launchAtLogin },
                                                              set: { on in model.change { $0.launchAtLogin = on } }))
                 note(model.feedback.login, failed: model.feedback.loginFailed)
             }

@@ -112,7 +112,7 @@ struct SettingsCheck {
                       "starting at login takes effect at once", model.feedback.login ?? "")
 
         // Hotkey: a new key works at once, a clash with another holder is reported and the old
-        // key stays, and a key Chloe's menus use is refused before it is tried.
+        // key stays, and a key Fleet's menus use is refused before it is tried.
         let f19 = Hotkey(key: "f19", modifiers: [.control, .option, .shift])
         let f18 = Hotkey(key: "f18", modifiers: [.control, .option, .shift])
         model.change { $0.quickCommand = f19 }

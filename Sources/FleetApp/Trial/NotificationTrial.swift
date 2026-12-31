@@ -19,7 +19,7 @@ enum NotificationTrial {
                     return TrialCheck(name: "notifications", result: .fail, detail: "permission was not granted")
                 }
                 let content = UNMutableNotificationContent()
-                content.title = "Chloe trial"
+                content.title = "Fleet trial"
                 content.body = mode == .first ? "Notifications work." : "Notifications still work after a rebuild."
                 try await center.add(UNNotificationRequest(identifier: "trial-\(mode.rawValue)", content: content, trigger: nil))
                 return TrialCheck(name: "notifications", result: .pass,

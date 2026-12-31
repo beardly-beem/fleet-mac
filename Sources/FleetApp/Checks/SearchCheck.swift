@@ -74,7 +74,7 @@ struct SearchCheck {
         report.expect(ctrlOpens && escCloses && model.search == nil, "Ctrl+K opens, Esc and Cmd+K again close", "")
 
         // The cursor is in the search field as soon as the palette shows, from wherever the
-        // keyboard was: the list, the detail, or Tell Chloe's box (a text view itself, so the
+        // keyboard was: the list, the detail, or the Tell panel's box (a text view itself, so the
         // field's own editor must have it). Two frames at most, never a wait.
         func searchHasCursor() -> Bool {
             guard let editor = window.firstResponder as? NSTextView, editor.isFieldEditor else { return false }
@@ -86,14 +86,14 @@ struct SearchCheck {
         defer { NSApp.mainMenu = oldMenu }
         window.makeKey()
         var places: [String] = []
-        for place in ["list", "detail", "Tell Chloe's box", "just after Cmd+R"] {
+        for place in ["list", "detail", "Tell \(AgentName.midSentence)'s box", "just after Cmd+R"] {
             model.open(card: "fx-slack-thread")
             rig.render()
             switch place {
             case "detail": press(.return)
-            case "Tell Chloe's box":
+            case "Tell \(AgentName.midSentence)'s box":
                 _ = model.perform(.replyToChloe)
-                try? await waitUntil("Tell Chloe's box", timeout: .seconds(3)) { rig.render(); return window.firstResponder is MessageTextView }
+                try? await waitUntil("Tell \(AgentName.midSentence)'s box", timeout: .seconds(3)) { rig.render(); return window.firstResponder is MessageTextView }
             case "just after Cmd+R":
                 // The box's ask for the keyboard is still pending when Cmd+K lands.
                 model.hideTellChloe()

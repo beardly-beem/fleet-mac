@@ -1,6 +1,6 @@
 import Foundation
 
-/// A file going with a message to Chloe.
+/// A file going with a message to the agent.
 public struct Attachment: Hashable, Sendable {
     public var name: String
     public var data: Data

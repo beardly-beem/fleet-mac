@@ -6,7 +6,7 @@ import SwiftUI
 @MainActor
 final class TrialRunner {
     private static let checkTitles: [(name: String, title: String)] = [
-        ("menu_bar", "Menu bar item with Chloe and a count"),
+        ("menu_bar", "Menu bar item with a picture and a count"),
         ("hotkey", "Global hotkey \(GlobalHotkey.quickCommand.display)"),
         ("notifications", "Notification permission and a test notification"),
         ("secure_enclave", "Secure Enclave key with Touch ID"),
@@ -98,7 +98,7 @@ final class TrialRunner {
         do {
             let saved = try report.save()
             print("trial report: \(saved.path)")
-            footer = "Done. The results are saved. Chloe closes this window in a few seconds."
+            footer = "Done. The results are saved. Fleet closes this window in a few seconds."
         } catch {
             print("trial report not saved: \(error)")
             footer = "Done, but the results could not be saved: \(error)"
@@ -114,7 +114,7 @@ final class TrialRunner {
     private func showWindow() {
         let hosting = NSHostingController(rootView: checklist())
         let window = NSWindow(contentViewController: hosting)
-        window.title = "Chloe platform trial"
+        window.title = "Fleet platform trial"
         window.center()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate()
@@ -138,7 +138,7 @@ final class TrialRunner {
             }
             return TrialRow(title: entry.title, state: state, detail: check.detail)
         }
-        let heading = mode == .rebuild ? "Chloe trial after a rebuild" : "Chloe platform trial"
+        let heading = mode == .rebuild ? "Fleet trial after a rebuild" : "Fleet platform trial"
         return TrialChecklistView(heading: heading, rows: rows, footer: footer)
     }
 }

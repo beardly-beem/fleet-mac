@@ -13,8 +13,8 @@ public struct EdgeLook: Sendable, Equatable {
     public static let plain = EdgeLook()
 
     /// Working while one of the user's actions on the card is in flight (a send, a save, a choice, a
-    /// snooze), while the board is still sending it, and while a Tell Chloe note is on its way or
-    /// Chloe has it. A note she has not picked up yet (Queued) is waiting, not work.
+    /// snooze), while the board is still sending it, and while a Tell panel note is on its way or
+    /// the agent has it. A note the agent has not picked up yet (Queued) is waiting, not work.
     public init(card: Card, actionRunning: Bool, reply: ReplyState?) {
         if case .known(let effort) = card.effort { self.effort = effort } else { effort = nil }
         working = actionRunning || card.status == .known(.sending) || reply == .sending || reply == .chloeHasIt

@@ -21,7 +21,7 @@ struct EdgeLookTests {
         #expect(EdgeLook(card: Self.card(status: "sending"), actionRunning: false, reply: nil).working)
         #expect(EdgeLook(card: quick, actionRunning: false, reply: .sending).working)
         #expect(EdgeLook(card: quick, actionRunning: false, reply: .chloeHasIt).working)
-        // A note Chloe has not picked up yet is waiting, not work.
+        // A note the agent has not picked up yet is waiting, not work.
         #expect(!EdgeLook(card: quick, actionRunning: false, reply: .queued).working)
         #expect(!EdgeLook(card: Self.card(status: "sent"), actionRunning: false, reply: nil).working)
     }

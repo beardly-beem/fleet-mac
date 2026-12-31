@@ -4,7 +4,7 @@ import FleetUI
 import Foundation
 
 /// The text size: Cmd+=, Cmd+- and Cmd+0 change every text the board draws, and at the
-/// largest step a long card, the chat, Tell Chloe and the list still lay out whole. The long
+/// largest step a long card, the chat, the Tell panel and the list still lay out whole. The long
 /// card is ev_f99a40's real text, read from the user's fleet folder into the sandbox at run time
 /// (never committed), or a long sample when that card is gone.
 @MainActor
@@ -25,7 +25,7 @@ struct TextSizeCheck {
         }
         let id = "size-long"
         try rig.sandbox.dropCard(id: id, title: "A long card at every text size", extra: long)
-        try rig.sandbox.dropCard(id: "size-thread", title: "A card with a Tell Chloe thread", extra: [
+        try rig.sandbox.dropCard(id: "size-thread", title: "A card with a Tell \(AgentName.midSentence) thread", extra: [
             "reply": RerenderSettlesCheck.long, "effort": "quick",
         ])
         for n in 0..<6 {
@@ -63,7 +63,7 @@ struct TextSizeCheck {
             problems += clipped("the long card", in: window, sizes: &drawn)
             model.open(card: "size-thread")
             try await settle(rig)
-            problems += clipped("Tell Chloe", in: window, sizes: &drawn)
+            problems += clipped("Tell \(AgentName.midSentence)", in: window, sizes: &drawn)
             problems += try await listClipped(rig)
             model.openChat()
             try await settle(rig)
@@ -76,7 +76,7 @@ struct TextSizeCheck {
             try await settle(rig)
             try? Snapshot.save(window, to: picture)
             report.expect(problems.isEmpty, "at \(TextSize.label(step)) nothing clips",
-                          problems.isEmpty ? "\(source), Tell Chloe, the chat and the list lay out whole, all text at \(Int(want)) pt (\(picture.lastPathComponent))"
+                          problems.isEmpty ? "\(source), Tell \(AgentName.midSentence), the chat and the list lay out whole, all text at \(Int(want)) pt (\(picture.lastPathComponent))"
                                            : problems.joined(separator: "; "))
         }
     }

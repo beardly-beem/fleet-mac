@@ -3,7 +3,7 @@ import FleetModel
 import FleetUI
 
 /// No key plays the macOS error sound. Each place the user can be (the list, the detail, Tell
-/// Chloe, a text box, the chat, search, the help sheet) gets the keys he might press there,
+/// the agent, a text box, the chat, search, the help sheet) gets the keys he might press there,
 /// and every key that would play the sound is a fail with its name. A shortcut whose menu
 /// item is switched off also plays it, so those count too. Copy with nothing selected and Undo
 /// with nothing to undo sound as in every Mac app, and are left out.
@@ -89,15 +89,15 @@ struct BeepCheck {
 
         try await place("the list") { reset() }
         try await place("the detail") { reset(); model.perform(.focusDetail) }
-        try await place("Tell Chloe") {
+        try await place("Tell \(AgentName.midSentence)") {
             reset()
             model.showInspector = true
             while model.focus != .inspector { model.perform(.nextPane) }
         }
-        try await place("the Tell Chloe box") {
+        try await place("the Tell \(AgentName.midSentence) box") {
             reset()
             if let cardID = model.selection?.cardID { model.focusComposer(.card(cardID)) }
-            try await waitUntil("the Tell Chloe box has the cursor", timeout: .seconds(3)) {
+            try await waitUntil("the Tell \(AgentName.midSentence) box has the cursor", timeout: .seconds(3)) {
                 rig.render(); return window.firstResponder is MessageTextView
             }
         }
